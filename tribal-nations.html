@@ -149,14 +149,12 @@
   <style>/* readable headline over the industry hero photo */
   .hero-photo::after{background-image:linear-gradient(180deg,rgba(15,23,42,.34) 0%,rgba(15,23,42,.48) 40%,rgba(15,23,42,.5) 62%,rgba(15,23,42,.9) 100%)}</style>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo">
-    <img srcset="images/hero-tribal-nations-mobile.webp?v=3 800w, images/hero-tribal-nations.webp?v=3 1672w" sizes="100vw" src="images/hero-tribal-nations.webp?v=3" alt="Central Council of the Tlingit and Haida Indian Tribes of Alaska building" fetchpriority="high" decoding="async" width="1672" height="941">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -193,11 +191,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Tribal Nations</span>
-      <h1>Sovereign Data Stays Under Sovereign Jurisdiction</h1>
-      <p>Cloud AI routes tribal data through corporate infrastructure governed by federal law and third-party terms. We build the agents, orchestration and models on servers you own, and none of it leaves tribal land.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for Tribal Nations</span>
+        <h1>Sovereign Data Stays Under Sovereign Jurisdiction</h1>
+        <p>A Tribal emergency manager picks what the next exercise has to test. If a road closes or a shelter fills, the Nation decides which report a county partner can see and what's kept within its own incident record.</p>
+      </div>
+      <figure class="em-evidence"><img srcset="images/hero-tribal-nations-mobile.webp?v=3 800w, images/hero-tribal-nations.webp?v=3 1672w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-tribal-nations.webp?v=3" alt="Central Council of the Tlingit and Haida Indian Tribes of Alaska building" fetchpriority="high" decoding="async" width="1672" height="941"></figure>
     </div>
   </section>
 
@@ -214,6 +215,11 @@
         <h2>The Cloud AI Problem for Tribal Governments</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>In a proposed mutual-aid exercise, have the liaison hand over the agreed shelter status and ask the county to repeat back who'll send the next update. If the county didn't get the report, the Nation names the fix in its after-action work.</p>
+          <p><a href="/forward-deployed-ai-engineering.html">See how Island Mountain scopes an exercise</a></p>
+        </div>
+        <figure class="em-evidence" style="margin-top:20px"><a href="/images/klamath-river-estuary.webp"><img src="/images/klamath-river-estuary.webp" alt="Aerial view of the mouth of the Klamath River" width="1200" height="799" loading="lazy" decoding="async"></a><figcaption>Mouth of the Klamath River, California. Photograph by the U.S. Army Corps of Engineers, public domain. <a href="https://www.fws.gov/media/aerial-view-mouth-klamath-river">U.S. Fish and Wildlife Service source</a>.</figcaption></figure>
         <p class="body-lg">Every prompt to cloud AI leaves the tribal network for <a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html">a corporate data center</a>, where the <a href="cloud-act-tribal-data.html" class="clr-copper">CLOUD Act</a> can compel the provider to disclose it no matter what tribal law says. On servers you own, it stays on your network, under your authority, and it&#39;ll run air-gapped.</p>
       </div>
     </div>
@@ -461,7 +467,7 @@
   <section class="section section-dark text-center">
     <div class="container fade-in">
       <h2>Ready to Talk About Your Nation's AI Needs?</h2>
-      <p class="cta-sub-wrap">Tell us what your nation runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Bring the report your Nation wants to keep and the update it'll need to share. We'll start with who can authorize the handoff.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

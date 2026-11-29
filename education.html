@@ -125,14 +125,12 @@
   <style>/* readable headline over the industry hero photo */
   .hero-photo::after{background-image:linear-gradient(180deg,rgba(15,23,42,.34) 0%,rgba(15,23,42,.48) 40%,rgba(15,23,42,.5) 62%,rgba(15,23,42,.9) 100%)}</style>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo">
-    <img srcset="images/hero-education-mobile.webp?v=2 800w, images/hero-education.webp?v=2 1536w" sizes="100vw" src="images/hero-education.webp?v=2" alt="College campus with students" fetchpriority="high" decoding="async" width="1536" height="1024">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -169,11 +167,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Education</span>
-      <h1>Student Data Privacy Isn't Optional. Your AI Architecture Shouldn't Treat It That Way.</h1>
-      <p>Every prompt sent to a cloud AI service hands student records to a third party. We&#39;ll build the agents and models on your own hardware instead, and none of it leaves your network.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for higher learning</span>
+        <h1>Student Data Privacy Isn't Optional. Your AI Architecture Shouldn't Treat It That Way.</h1>
+        <p>A campus emergency coordinator needs to know which buildings can receive people and who's handling reunification. The city or county EOC needs those decisions. Protected student records still go through the campus's approved channels.</p>
+      </div>
+      <figure class="em-evidence"><img srcset="images/hero-education-mobile.webp?v=2 800w, images/hero-education.webp?v=2 1536w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-education.webp?v=2" alt="College campus with students" fetchpriority="high" decoding="async" width="1536" height="1024"></figure>
     </div>
   </section>
 
@@ -190,6 +191,11 @@
         <h2>The Cloud AI Problem for Educational Institutions</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>In a campus exercise, hand the jurisdiction a route and building status, then confirm who'll update it when a road closes. The image below is exercise geography outside the campus example.</p>
+          <p><a href="/broadwing-eoc/download.html#screens">Explore the route and facility screens in Broadwing</a></p>
+        </div>
+        <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s19.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s19-480.webp" width="480" height="270" alt="Exercise street map with route segments in red and green" decoding="async"></a><figcaption>Exercise map of an urban corridor. Red and green segments illustrate what a route status looks like.</figcaption></figure>
         <p class="body-lg">FERPA (20 U.S.C. &sect; 1232g) requires institutional control over student records, and COPPA and state laws like SOPIPA restrict what third parties get. A cloud AI vendor is a third party running under its own terms. On hardware you own the records stay on your network, and it&#39;ll run air-gapped.</p>
       </div>
     </div>
@@ -384,7 +390,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Keep Student Data on Campus?</h2>
-      <p class="cta-sub-wrap">Tell us what your institution runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Bring the campus desk that'll make the reunification call and the jurisdiction that'll receive it. We'll work out what they should rehearse.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

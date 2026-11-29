@@ -125,14 +125,12 @@
   <style>/* readable headline over the industry hero photo */
   .hero-photo::after{background-image:linear-gradient(180deg,rgba(15,23,42,.34) 0%,rgba(15,23,42,.48) 40%,rgba(15,23,42,.5) 62%,rgba(15,23,42,.9) 100%)}</style>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo">
-    <img srcset="images/hero-government-mobile.webp?v=2 800w, images/hero-government.webp?v=2 1448w" sizes="100vw" src="images/hero-government.webp?v=2" alt="Municipal City Hall building" fetchpriority="high" decoding="async" width="1448" height="1086">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -169,11 +167,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Government</span>
-      <h1>Government Data Stays on Government Hardware. Full Stop.</h1>
-      <p>A constituent record pasted into a cloud AI tool goes to a company that answers to its shareholders, not your voters. We&#39;ll build the agents, orchestration and models on hardware you own instead.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for local government</span>
+        <h1>Government Data Stays on Government Hardware. Full Stop.</h1>
+        <p>The duty officer's handing over a road closure, a resource request still waiting on a truck and the name of the department that owes the next update. The incoming shift needs all three before it can act.</p>
+      </div>
+      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s18.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s18-960.webp" srcset="/images/broadwing/broadwing-eoc-s18-480.webp 480w, /images/broadwing/broadwing-eoc-s18-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="580" alt="Cabin Fault exercise map with roads and closed reports" decoding="async"></a><figcaption>Cabin Fault earthquake and tsunami exercise. The street network and closed reports remain visible.</figcaption></figure>
     </div>
   </section>
 
@@ -190,6 +191,11 @@
         <h2>The Cloud AI Problem for Government Agencies</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>In the separate Caballero Fire exercise, the Caltrans liaison recorded the affected stretch of SR-27 and the last update. For volunteer intake, decide who's receiving the first field report and who'll verify it. <a href='/broadwing-eoc/download.html#shot-s22'>See a report awaiting verification in the gallery</a>.</p>
+          <p><a href="/broadwing-eoc/download.html#exercise-brief">Read the simulated SR-27 closure brief</a></p>
+        </div>
+        <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s24.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s24-960.webp" srcset="/images/broadwing/broadwing-eoc-s24-480.webp 480w, /images/broadwing/broadwing-eoc-s24-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="527" alt="Topanga Canyon Boulevard closure record and map" decoding="async"></a><figcaption>Separate exercise: Caballero Fire. The SR-27 record shows the closure and the last update.</figcaption></figure>
         <p class="body-lg">Even a FedRAMP-authorized cloud keeps government data on infrastructure run by private companies and subprocessors. CUI sits under NIST SP 800-171, criminal justice information under CJIS and Federal Tax Information under IRS Publication 1075, and each asks where it&#39;s processed and who can reach it. On hardware you own, none of it leaves your network, and it&#39;ll run <a href="air-gapped-ai-inference.html" class="clr-copper">air-gapped</a>.</p>
       </div>
     </div>
@@ -419,7 +425,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Keep Government Data on Government Hardware?</h2>
-      <p class="cta-sub-wrap">Tell us what your agency runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">If the next shift can't tell who owns an open request, bring the duty officer and the desk that's meant to answer it.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

@@ -125,14 +125,12 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo hero-photo--lit">
-    <img srcset="images/hero-medical-practices-mobile.webp?v=2 800w, images/hero-medical-practices.webp?v=2 1448w" sizes="100vw" src="images/hero-medical-practices.webp?v=2" alt="A community health clinic on a neighborhood street" fetchpriority="high" decoding="async" width="1448" height="1086">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -169,11 +167,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Medical Practices</span>
-      <h1>PHI Stays on Your Hardware. No Cloud AI Vendor in the Chain.</h1>
-      <p>Cloud AI services want a Business Associate Agreement and create breach exposure every time PHI moves. We&#39;ll build the agents, orchestration and models on your hardware instead.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for medical practices</span>
+        <h1>PHI Stays on Your Hardware. No Cloud AI Vendor in the Chain.</h1>
+        <p>When the power goes out, the practice manager needs to know which appointments can go ahead and who's receiving the patients the practice can't see. Share the service update with partners. Keep patient information on the proper clinical channel.</p>
+      </div>
+      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s33.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s33-960.webp" srcset="/images/broadwing/broadwing-eoc-s33-480.webp 480w, /images/broadwing/broadwing-eoc-s33-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="517" alt="Albuquerque Respiratory Outbreak exercise map with facilities and layer panel" decoding="async"></a><figcaption>Albuquerque Respiratory Outbreak exercise. The facility layer and map support the planning question.</figcaption></figure>
     </div>
   </section>
 
@@ -190,6 +191,10 @@
         <h2>The Cloud AI Problem for Medical Practices</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>Ask the incoming hospital liaison which part of SR-27 is closed and when the status changed. The answer's in the simulated road record, so transport staff can check the affected stretch without opening a patient chart.</p>
+          <p><a href="/broadwing-eoc/download.html#exercise-brief">Read the hospital liaison’s SR-27 exercise brief</a></p>
+        </div>
         <p class="body-lg">A cloud AI prompt carrying PHI leaves your network, and that vendor becomes your business associate. A "HIPAA-eligible" tier adds a BAA, not control: a breach on their servers can still be reportable under <a href="hipaa-local-ai-compliance.html" class="clr-copper">45 CFR 164.402</a>. On hardware you own, behind your firewall, PHI doesn&#39;t leave the building, and it&#39;ll run with no internet at all.</p>
       </div>
     </div>
@@ -423,7 +428,7 @@
   <section class="section section-dark text-center">
     <div class="container fade-in">
       <h2>Ready to Keep PHI Where It Belongs?</h2>
-      <p class="cta-sub-wrap">Tell us what your practice runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">If your plan doesn't say who reports service availability after an outage, bring the practice manager and the partner who'll take the call.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

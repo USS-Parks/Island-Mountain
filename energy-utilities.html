@@ -123,14 +123,12 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo">
-    <img srcset="images/hero-energy-utilities-mobile.webp?v=2 800w, images/hero-energy-utilities.webp?v=2 1447w" sizes="100vw" src="images/hero-energy-utilities.webp?v=2" alt="An energy and utilities company building at dusk, flags at the entrance" fetchpriority="high" decoding="async" width="1447" height="1087">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -167,11 +165,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Energy &amp; Utilities</span>
-      <h1>Critical Infrastructure Data Doesn't Leave the Facility. Period.</h1>
-      <p>NERC CIP and IEC 62443 exist because the bulk electric system can&#39;t tolerate data walking out the door. We&#39;ll build the agents and models inside your perimeter, and operational data never leaves your network.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for energy and utilities</span>
+        <h1>Critical Infrastructure Data Doesn't Leave the Facility. Period.</h1>
+        <p>A utility liaison tells the EOC what won't be restored in time for its next briefing, what comes first and when the next update's due. Restricted operating details stay on the utility's approved channel.</p>
+      </div>
+      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-04-map-critical-facilities-inundation.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s08-960.webp" srcset="/images/broadwing/broadwing-eoc-s08-480.webp 480w, /images/broadwing/broadwing-eoc-s08-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="510" alt="Alcova Dam Emergency exercise map with hatched inundation" decoding="async"></a><figcaption>Alcova Dam Emergency exercise. The hatched overlay marks the exercise inundation area.</figcaption></figure>
     </div>
   </section>
 
@@ -188,6 +189,11 @@
         <h2>The Cloud AI Problem for Critical Infrastructure Operators</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>In the Beartooth Front Flood exercise, look at the sewer lift station field report. Decide who's reporting the effect on service, which restoration priority the EOC needs and when the liaison will check back.</p>
+          <p><a href="/broadwing-eoc/download.html#shot-s09">See the Energy lifeline example</a></p>
+        </div>
+        <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s11.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s11-480.webp" width="480" height="238" alt="Beartooth Front Flood exercise field report for a sewer lift station" decoding="async"></a><figcaption>Beartooth Front Flood exercise. The field report concerns a sewer lift station.</figcaption></figure>
         <p class="body-lg">IEC 62443 sets security levels for OT zones, and at SL-3 or SL-4 it&#39;s hard to justify a cloud AI connection. Every external connection out of your electronic security perimeter also lands under NERC CIP-005. A system you own sits inside the perimeter, and it&#39;ll run fully air-gapped.</p>
       </div>
     </div>
@@ -382,7 +388,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Keep Operational Data Inside the Perimeter?</h2>
-      <p class="cta-sub-wrap">Tell us what your utility runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Bring the utility liaison and the EOC desk that needs the update. We'll scope the handoff around what they can share.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>
