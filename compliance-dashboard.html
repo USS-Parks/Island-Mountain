@@ -224,7 +224,7 @@
     <div class="hero-inner">
       <span class="hero-badge">Lamprey MAI</span>
       <h1>Compliance Dashboard</h1>
-      <p>Seven operator views. Audit trails, policy enforcement, runtime monitoring, air-gap verification, and trust manifold status - all in one console. No data leaves your hardware.</p>
+      <p>Seven operator views, shown with static demonstration data. This is a Lamprey MAI console preview, not a Broadwing dashboard or a connection to your systems.</p>
     </div>
   </section>
 
@@ -232,8 +232,8 @@
   <section class="section section-first">
     <div class="container">
       <div class="content-block fade-in content-max-800">
-        <p class="body-lg">The Lamprey MAI Compliance Dashboard is an operator console that ships with every Island Mountain server. It reads live data from the MAI compliance and trust APIs - the dashboard itself stores nothing. What you see below is an interactive preview showing the seven views your compliance team will use to monitor, audit, and enforce policy on your local AI infrastructure.</p>
-        <p class="body-lg">Core views (Overview, Audit, Reports, Alerts, Health) are functional in the current build. The Monitoring and Policy views are in active development, with additional panels and industry-specific templates expanding through Q3 2026.</p>
+        <p class="body-lg">A records officer reviewing a shared briefing needs to know who approved it and which copy went out. The technical operator's going to need evidence of the action. I'd use that question to review an audit view with the team, rather than treating a green status as the answer.</p>
+        <p class="body-lg">You can switch between all seven views below. Their values, LIVE labels and endpoint examples are part of the demonstration; they aren't live telemetry. Search, report generation and policy changes are disabled here. For operational reports and requests, <a href="/broadwing-eoc/download.html">see Broadwing</a>.</p>
       </div>
     </div>
   </section>
@@ -556,8 +556,8 @@
       <div class="fade-in content-narrow">
         <p class="body-lg"><strong>Tamper-evident audit trails.</strong> Every compliance decision - allow, deny, or flag - is recorded with cryptographic verification. The audit chain is append-only and verifiable on every read. Search by module, decision type, tenant, or time range.</p>
         <p class="body-lg"><strong>Industry-specific policy templates.</strong> Apply pre-configured compliance profiles for healthcare (HIPAA audit controls), defense (ITAR/CMMC data residency), or tribal government (OCAP data sovereignty). Each template activates the right modules at the right priority. Financial services and energy/utilities templates are in development.</p>
-        <p class="body-lg"><strong>Air-gap verification.</strong> The monitoring console confirms your server's network isolation status in real time. Power state, connectivity posture, cloud route blocking, and local-only enforcement are all visible in a single panel. If your air gap breaks, the dashboard shows it before anything leaks.</p>
-        <p class="body-lg"><strong>Stateless architecture.</strong> The dashboard stores nothing locally. It reads from the MAI compliance and trust APIs on every page load. This means your compliance data has exactly one source of truth: the server itself. No sync issues, no stale caches, no data living where it shouldn't.</p>
+        <p class="body-lg"><strong>Air-gap verification.</strong> The monitoring console confirms your server's network isolation status in real time. Power state, connectivity posture, cloud route blocking, and local-only enforcement are all visible in a single panel. A status panel can't guarantee that it detects a failure before information leaves. That needs testing against the deployed network boundary.</p>
+        <p class="body-lg"><strong>Stateless architecture.</strong> The intended operator console reads from MAI APIs. This public preview uses static sample values and doesn't query a deployment. The operator must verify collection times and failed reads in the installed system.</p>
         <p class="body-lg"><strong>Prometheus-compatible metrics.</strong> Fourteen metric families are exposed for integration with existing monitoring infrastructure. GPU utilization, inference latency, scheduler queue depth, compliance decision counts, and trust claim status are all available as standard Prometheus exposition format.</p>
       </div>
     </div>
@@ -568,7 +568,7 @@
     <div class="container" style="text-align:center;">
       <div class="fade-in">
         <h2>See the Dashboard Running on Real Hardware</h2>
-        <p class="body-lg" style="max-width:680px;margin:0 auto 1.5rem;">The compliance dashboard ships pre-installed on every on-premise AI deployment server. Reach us and we'll walk you through a live demonstration.</p>
+        <p class="body-lg" style="max-width:680px;margin:0 auto 1.5rem;">We'll discuss the deployed version and the evidence you'd need to see with your technical operator. <a href="/contact.html">Bring a specific audit or information-custody question</a>; the preview alone doesn't answer it.</p>
         <div class="btn-group">
           <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         </div>
@@ -579,7 +579,7 @@
 
   <!-- AEO Summary -->
   <div style="border-left:3px solid var(--copper);padding:16px 20px;margin:32px 0;background:rgba(217,119,6,0.05);border-radius:0 8px 8px 0;">
-  <strong>Summary:</strong> The Lamprey MAI Compliance Dashboard is an operator console included with Island Mountain deployments. It provides seven views: system overview with trust manifold status, searchable audit logs with cryptographic verification, compliance report generation in multiple formats, industry-specific policy templates (healthcare, defense, tribal government), real-time alert feeds, six-panel runtime monitoring covering health probes, scheduler, power, air-gap, trust, and Prometheus metrics, and a machine-readable health endpoint. The dashboard is stateless and reads all data from the MAI compliance API. Core views are functional; monitoring and policy features are expanding through Q3 2026. There is no catalog SKU; pricing is quoted to the deployment. Call 1-341-441-8740.
+  <strong>Summary:</strong> This Lamprey MAI dashboard preview contains seven switchable views and static sample data. It illustrates audit, policy and monitoring questions for a technical operator. It does not establish a deployment's controls or compliance. Broadwing is the separate emergency-operations product.
   </div>
 
   <!-- Footer -->
