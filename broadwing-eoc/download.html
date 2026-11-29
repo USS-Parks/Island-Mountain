@@ -30,15 +30,15 @@
   <meta name="date" content="2026-09-25">
   <meta name="robots" content="noindex">
   <title>Broadwing EOC | Island Mountain</title>
-  <meta name="description" content="Download the Broadwing 3.7.0 demo for Windows, and Open Source EOC 2.5.2 for macOS. Verify the SHA-256 checksum before you run it.">
+  <meta name="description" content="Emergency operations software for practice and activation. Watch Broadwing and find the Windows and macOS downloads.">
   <link rel="canonical" href="https://islandmountain.io/broadwing-eoc/download">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Broadwing 3.7.0 Demo Download">
-  <meta property="og:description" content="The Broadwing 3.7.0 demo for Windows, and 2.5.2 for macOS.">
+  <meta property="og:title" content="Broadwing EOC | Island Mountain">
+  <meta property="og:description" content="Emergency operations software for practice and activation. Watch Broadwing and find the Windows and macOS downloads.">
   <meta property="og:image" content="https://islandmountain.io/images/im-badge.webp">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Broadwing 3.7.0 Demo Download">
-  <meta name="twitter:description" content="The Broadwing 3.7.0 demo for Windows, and 2.5.2 for macOS.">
+  <meta name="twitter:title" content="Broadwing EOC | Island Mountain">
+  <meta name="twitter:description" content="Emergency operations software for practice and activation. Watch Broadwing and find the Windows and macOS downloads.">
   <meta name="twitter:image" content="https://islandmountain.io/images/im-badge.webp">
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=4">
@@ -109,6 +109,35 @@
     .eoc-card { padding: 28px 20px 20px; }
     .eoc-hero { padding-top: 40px; }
   }
+  .eoc-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 56px); text-align: left; }
+  .eoc-intro p { margin: 14px 0; line-height: 1.6; }
+  .eoc-signature { display: inline-block; background: var(--au-ink); border-radius: var(--border-radius); }
+  .eoc-signature img { display: block; width: 150px; height: 150px; }
+  .eoc-intro .au-eyebrow-c { display: block; margin-top: 14px; }
+  .eoc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+  .eoc-text-link { color: var(--copper-light); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  #downloads, #watch-broadwing, #screens, #exercise-brief { scroll-margin-top: calc(var(--nav-height, 68px) + 16px); }
+  #downloads h2.eoc-file-title { font-size: 1.2rem; margin: 0 0 14px; text-align: left; }
+  #downloads .eoc-h2 { color: var(--copper-light); }
+  #watch-broadwing video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--au-ink); border-radius: var(--border-radius); }
+  .eoc-gallery { max-width: 1140px; }
+  .eoc-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .eoc-gallery figure, .eoc-intro figure { margin: 0; }
+  .eoc-gallery figure img, .eoc-intro figure img { display: block; width: 100%; height: auto; border: 1px solid var(--card-border); border-radius: var(--border-radius); }
+  .eoc-gallery figcaption, .eoc-intro figcaption { margin-top: 9px; line-height: 1.55; color: var(--text-muted); font-size: .92rem; }
+  .eoc-brief { max-width: 820px; margin: 32px auto; }
+  .eoc-brief .au-eyebrow-c { text-align: left; }
+  .eoc-brief h3, .eoc-brief p { margin: 10px 0 14px; }
+  .eoc-disclosure { margin: 12px 0; border: 1px solid var(--card-border); border-radius: var(--border-radius); background: var(--card-bg); }
+  .eoc-disclosure summary { padding: 14px 16px; color: var(--text-light); font-weight: 700; cursor: pointer; }
+  .eoc-disclosure[open] summary { border-bottom: 1px solid var(--card-border); }
+  .eoc-disclosure > div { padding: 16px; }
+  .eoc-transcript p + p { margin-top: 1em; }
+  @media (max-width: 760px) {
+    .eoc-intro, .eoc-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+    .eoc-signature img { width: 112px; height: 112px; }
+    .eoc-dl { white-space: normal; padding-inline: 12px; }
+  }
   </style>
 </head>
 <body>
@@ -120,52 +149,290 @@
 
   <main>
     <section class="eoc-hero">
-      <div class="container eoc-narrow">
-        <span class="au-eyebrow-c">Broadwing EOC &middot; Version 2.5</span>
-        <h1 class="eoc-h1">Broadwing EOC</h1>
-        <h2 class="eoc-h2">v3.7.0</h2>
-        <div class="eoc-hrule" aria-hidden="true"></div>
-        <p class="eoc-sub">Downloads for Windows and macOS. Each opens on a menu of two modes: Training &amp; Exercise, with exercise incidents on synthetic data, four built in and ten more for each state served, and every page open, and Real-life Operational, your organization's own records behind an email and password.</p>
+      <div class="container eoc-intro">
+        <div>
+          <div class="eoc-signature"><img src="/images/broadwing/broadwing-signature.webp" alt="Broadwing" width="512" height="512"></div>
+          <span class="au-eyebrow-c">Emergency operations software</span>
+          <h1 class="eoc-h1">Broadwing EOC</h1>
+          <p>Try a Broadwing exercise with two shelters asking for the last bus. Let the players decide who gets it and see what the next shift can reconstruct from their notes.</p>
+          <p>In <strong>Training &amp; Exercise</strong>, the bus request and its incident are simulated. When you're handling a real activation, sign in to <strong>Real-life Operational</strong>. That's where your organization's own reports and requests go.</p>
+          <div class="eoc-actions">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">Get it from the Microsoft Store</a>
+            <a class="eoc-text-link" href="#downloads">Direct downloads</a>
+            <a class="eoc-text-link" href="#watch-broadwing">Watch Broadwing &middot; 1:25</a>
+            <a class="eoc-text-link" href="#screens">Inside Broadwing</a>
+          </div>
+        </div>
+          <figure>
+            <a href="/images/broadwing/broadwing-eoc-01-map-terrain-davis-county.webp" aria-label="Open full image: Davis County Spring Runoff, dark oblique terrain with facility symbols"><img src="/images/broadwing/broadwing-eoc-s01-960.webp" srcset="/images/broadwing/broadwing-eoc-s01-480.webp 480w, /images/broadwing/broadwing-eoc-s01-960.webp 960w" sizes="(max-width: 760px) 90vw, 560px" fetchpriority="high" decoding="async" alt="Davis County Spring Runoff, dark oblique terrain with facility symbols" width="960" height="507"></a>
+            <figcaption>Davis County Spring Runoff exercise. The terrain shows the team what’s downhill before it decides where to send a crew.</figcaption>
+          </figure>
+      </div>
+    </section>
 
+    <section class="eoc-section" id="watch-broadwing">
+      <div class="container eoc-narrow">
+        <h2 id="watch-title">Watch Broadwing</h2>
+        <video aria-labelledby="watch-title" controls playsinline preload="none" poster="/images/broadwing/broadwing-film-poster.webp" width="960" height="540">
+          <source src="/video/broadwing-eoc.mp4" type="video/mp4">
+          <track kind="captions" src="/video/broadwing-eoc.en.vtt" srclang="en" label="English" default>
+          <a href="/video/broadwing-eoc.mp4">Download the Broadwing film</a>
+        </video>
+        <details class="eoc-disclosure">
+          <summary>Read the film transcript</summary>
+          <div class="eoc-transcript">
+            <p>Welcome to Broadwing EOC.</p>
+            <p>When a hospital needs to move a patient during a wildfire, which stretch of the canyon road is closed? In Broadwing, you rehearse that call in your command role, using the same maps you&#x27;ll open in a real incident. Exercises span eleven Western states.</p>
+            <p>Preload your county&#x27;s terrain and buildings on a computer you control. If the internet fails, your team still has access to the reports over a local area network. Save reports on a phone until it reconnects. With over 100 data layers, the map is rich and robust.</p>
+            <p>Anticipate the water&#x27;s projected reach and the intervals at which it will arrive. At briefing, see how full the shelters are and who&#x27;s handling a request for cots. Open the Energy lifeline for the latest power assessment.</p>
+            <p>The log tells the next shift who changed what. Operations can acknowledge and update in its channel, while partner agencies choose which boards to share from their own servers.</p>
+            <p>Welcome to the next generation in situational awareness and emergency response. This is Broadwing.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="eoc-section" id="downloads">
+      <div class="container eoc-narrow">
+        <span class="au-eyebrow-c">Windows direct download</span>
+        <h2 class="eoc-h2">v3.7.0</h2>
         <div class="eoc-card">
           <div class="eoc-file">
             <h2 class="eoc-file-title">Microsoft Store</h2>
-            <p class="eoc-file-note">The recommended way to install on Windows. The Store installs the same signed installer without the SmartScreen prompt a direct download can show. A new version can reach the Store a few days after it appears on this page.</p>
+            <p class="eoc-file-note">The Windows listing for Broadwing EOC is free on the Microsoft Store.</p>
             <a class="btn btn-primary eoc-dl" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b"><i class="ri-windows-line" aria-hidden="true"></i> Get it from the Microsoft Store</a>
           </div>
           <div class="eoc-file">
             <h2 class="eoc-file-title">Windows installer</h2>
-            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing%20EOC%20v3.7.0.exe" download><i class="ri-download-cloud-line" aria-hidden="true"></i> Download installer (.exe)</a>
+            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing%20EOC%20v3.7.0.exe" download><i class="ri-download-cloud-line" aria-hidden="true"></i> Download Windows installer (.exe)</a>
             <dl class="eoc-meta">
               <dt>File</dt>
               <dd>Broadwing EOC v3.7.0.exe</dd>
               <dt>Size</dt>
-              <dd>1.74 GB (1,870,360,216 bytes)</dd>
+              <dd>1,870,360,216 bytes</dd>
               <dt>SHA-256</dt>
               <dd class="eoc-hash">BAA4554A2DF370FDB97BF75D622B15C461C8739727631DF2A258BA2030508385</dd>
             </dl>
           </div>
           <div class="eoc-file">
             <h2 class="eoc-file-title">macOS app</h2>
-            <p class="eoc-file-note">Version 2.5.2, under the earlier name Open Source EOC. macOS 13 or later, Apple silicon or Intel. It carries its own database and needs no other program.</p>
-            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Open-Source-EOC-2.5.2-macOS-unsigned.dmg" download><i class="ri-download-cloud-line" aria-hidden="true"></i> Download disk image (.dmg)</a>
+            <p class="eoc-file-note">Version 2.5.2, released as Open Source EOC. This disk image is unsigned.</p>
+            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Open-Source-EOC-2.5.2-macOS-unsigned.dmg" download><i class="ri-download-cloud-line" aria-hidden="true"></i> Download for macOS (.dmg)</a>
             <dl class="eoc-meta">
               <dt>File</dt>
               <dd>Open-Source-EOC-2.5.2-macOS-unsigned.dmg</dd>
               <dt>Size</dt>
-              <dd>3.93 GB (4,219,506,688 bytes)</dd>
+              <dd>4,219,506,688 bytes</dd>
               <dt>SHA-256</dt>
               <dd class="eoc-hash">FC849EBE438DA87753E9E1980FEF7BF724FABCA87397327192EA953C3552F6B4</dd>
             </dl>
           </div>
           <div class="eoc-file">
+            <p class="eoc-file-note">iOS App Store &middot; planned</p>
+          </div>
+          <div class="eoc-file">
             <h2 class="eoc-file-title">County map data</h2>
-            <p class="eoc-file-note">The installer and the Mac app carry coarse elevation for the whole world, the statewide layers and the Humboldt, Del Norte and Siskiyou county packets, installed and checked on the first start. Every other California, Oregon, Washington, Idaho, Nevada, Arizona, Utah, Montana, Wyoming, Colorado and New Mexico county comes as its own signed packet, with detailed imagery and elevation, buildings by use, raised at their heights when the map is tilted, county roads, street address search, and fire, flood, fault and weather zone layers. An administrator adds counties in Settings, Map data, or carries them in on a drive for a computer with no connection. Data releases ca-2026.6, or-2026.2, wa-2026.1, id-2026.1, nv-2026.1, az-2026.1, ut-2026.1, mt-2026.1, wy-2026.1, co-2026.1 and nm-2026.1.</p>
+            <p class="eoc-file-note">Load the maps your team will need before the exercise or activation.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="eoc-section" id="screens">
+      <div class="container eoc-gallery">
+        <h2>Inside Broadwing</h2>
+        <div class="eoc-gallery-grid eoc-gallery-previews">
+          <figure>
+            <a href="/images/broadwing/broadwing-eoc-03-community-lifelines.webp" aria-label="Open full image: Eight Community Lifelines cards with the degraded Energy detail open"><img src="/images/broadwing/broadwing-eoc-s09-480.webp" loading="lazy" decoding="async" alt="Eight Community Lifelines cards with the degraded Energy detail open" width="480" height="238"></a>
+            <figcaption>Community Lifelines, with the condition of Energy open.</figcaption>
+          </figure>
+          <figure>
+            <a href="/images/broadwing/broadwing-eoc-09-field-reports-situation-manual.webp" aria-label="Open full image: Yellowstone River Flood Situation Manual open beside exercise Field Reports"><img src="/images/broadwing/broadwing-eoc-s12-480.webp" loading="lazy" decoding="async" alt="Yellowstone River Flood Situation Manual open beside exercise Field Reports" width="480" height="241"></a>
+            <figcaption>Yellowstone River Flood exercise: the Situation Manual beside Field Reports.</figcaption>
+          </figure>
+          <figure>
+            <a href="/images/broadwing/broadwing-eoc-s22.webp" aria-label="Open full image: Cabin Fault exercise field report about masonry damage, with verification actions"><img src="/images/broadwing/broadwing-eoc-s22-480.webp" loading="lazy" decoding="async" alt="Cabin Fault exercise field report about masonry damage, with verification actions" width="480" height="238"></a>
+            <figcaption>Cabin Fault exercise: a masonry damage report awaiting verification.</figcaption>
+          </figure>
+        </div>
+        <article id="exercise-brief" aria-labelledby="brief-title" class="eoc-card eoc-brief">
+          <span class="au-eyebrow-c">Simulated exercise record</span>
+          <h3 id="brief-title">Can the hospital still use SR-27?</h3>
+          <p>It's shift change. The hospital liaison's on the phone about SR-27. Somebody marked the road closed, so you open the exercise record to see which part. It's the stretch from Pacific Coast Highway to Mulholland Drive. The Caltrans District 7 liaison updated it on Nov 24 at 12:05.</p>
+          <p>The incoming shift can tell transport staff which stretch to avoid. They don’t have to start over when somebody calls with a different account. There’s a source they can check.</p>
+          <figure>
+            <a href="/images/broadwing/broadwing-eoc-s24.webp" aria-label="Open full image: Topanga Canyon Boulevard / SR-27 closure with its details panel open"><img src="/images/broadwing/broadwing-eoc-s24-960.webp" srcset="/images/broadwing/broadwing-eoc-s24-480.webp 480w, /images/broadwing/broadwing-eoc-s24-960.webp 960w" sizes="(max-width: 760px) 90vw, 700px" loading="lazy" decoding="async" alt="Topanga Canyon Boulevard / SR-27 closure with its details panel open" width="960" height="527"></a>
+            <figcaption>Simulated Caballero Fire record. Critical closure on Topanga Canyon Boulevard / SR-27, Pacific Coast Highway to Mulholland Drive. Source: Caballero Fire: Road Closures. Last updated Nov 24, 12:05 by the Caltrans District 7 liaison.</figcaption>
+          </figure>
+          <div class="eoc-actions">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">Get Broadwing free for Windows</a>
+            <a class="eoc-text-link" href="/contact.html">Arrange a team demo</a>
+          </div>
+        </article>
+        <details class="eoc-disclosure">
+          <summary>Terrain and facilities</summary>
+          <div class="eoc-gallery-grid">
+            <figure id="shot-s01">
+              <a href="/images/broadwing/broadwing-eoc-01-map-terrain-davis-county.webp" aria-label="Open full image: Davis County Spring Runoff, dark oblique terrain with facility symbols"><img src="/images/broadwing/broadwing-eoc-s01-480.webp" loading="lazy" decoding="async" alt="Davis County Spring Runoff, dark oblique terrain with facility symbols" width="480" height="253"></a>
+              <figcaption>Davis County Spring Runoff, dark oblique terrain with facility symbols</figcaption>
+            </figure>
+            <figure id="shot-s02">
+              <a href="/images/broadwing/broadwing-eoc-05-map-hazard-areas.webp" aria-label="Open full image: Davis County developed area with highlighted buildings and map features"><img src="/images/broadwing/broadwing-eoc-s02-480.webp" loading="lazy" decoding="async" alt="Davis County developed area with highlighted buildings and map features" width="480" height="254"></a>
+              <figcaption>Davis County developed area with highlighted buildings and map features</figcaption>
+            </figure>
+            <figure id="shot-s10">
+              <a href="/images/broadwing/broadwing-eoc-02-map-buildings-by-use.webp" aria-label="Open full image: Urban waterfront, streets and facility symbols in a map-only view"><img src="/images/broadwing/broadwing-eoc-s10-480.webp" loading="lazy" decoding="async" alt="Urban waterfront, streets and facility symbols in a map-only view" width="480" height="268"></a>
+              <figcaption>Urban waterfront, streets and facility symbols in a map-only view</figcaption>
+            </figure>
+            <figure id="shot-s26">
+              <a href="/images/broadwing/broadwing-eoc-s26.webp" aria-label="Open full image: Oblique urban interchange with facility markers"><img src="/images/broadwing/broadwing-eoc-s26-480.webp" loading="lazy" decoding="async" alt="Oblique urban interchange with facility markers" width="480" height="270"></a>
+              <figcaption>Oblique urban interchange with facility markers</figcaption>
+            </figure>
+            <figure id="shot-s27">
+              <a href="/images/broadwing/broadwing-eoc-s27.webp" aria-label="Open full image: Wider view of the developed street network and facility markers"><img src="/images/broadwing/broadwing-eoc-s27-480.webp" loading="lazy" decoding="async" alt="Wider view of the developed street network and facility markers" width="480" height="268"></a>
+              <figcaption>Wider view of the developed street network and facility markers</figcaption>
+            </figure>
+            <figure id="shot-s28">
+              <a href="/images/broadwing/broadwing-eoc-s28.webp" aria-label="Open full image: Oblique view across the edge of town into agricultural land"><img src="/images/broadwing/broadwing-eoc-s28-480.webp" loading="lazy" decoding="async" alt="Oblique view across the edge of town into agricultural land" width="480" height="270"></a>
+              <figcaption>Oblique view across the edge of town into agricultural land</figcaption>
+            </figure>
+            <figure id="shot-s29">
+              <a href="/images/broadwing/broadwing-eoc-s29.webp" aria-label="Open full image: Overhead view of community facilities and streets surrounded by farmland"><img src="/images/broadwing/broadwing-eoc-s29-480.webp" loading="lazy" decoding="async" alt="Overhead view of community facilities and streets surrounded by farmland" width="480" height="270"></a>
+              <figcaption>Overhead view of community facilities and streets surrounded by farmland</figcaption>
+            </figure>
+            <figure id="shot-s30">
+              <a href="/images/broadwing/broadwing-eoc-s30.webp" aria-label="Open full image: River canyon terrain"><img src="/images/broadwing/broadwing-eoc-s30-480.webp" loading="lazy" decoding="async" alt="River canyon terrain" width="480" height="270"></a>
+              <figcaption>River canyon terrain</figcaption>
+            </figure>
+            <figure id="shot-s31">
+              <a href="/images/broadwing/broadwing-eoc-s31.webp" aria-label="Open full image: Reservoir, ridgeline and nearby communities"><img src="/images/broadwing/broadwing-eoc-s31-480.webp" loading="lazy" decoding="async" alt="Reservoir, ridgeline and nearby communities" width="480" height="270"></a>
+              <figcaption>Reservoir, ridgeline and nearby communities</figcaption>
+            </figure>
+            <figure id="shot-s32">
+              <a href="/images/broadwing/broadwing-eoc-s32.webp" aria-label="Open full image: Oblique urban district with colored buildings, points and mountain backdrop"><img src="/images/broadwing/broadwing-eoc-s32-480.webp" loading="lazy" decoding="async" alt="Oblique urban district with colored buildings, points and mountain backdrop" width="480" height="270"></a>
+              <figcaption>Oblique urban district with colored buildings, points and mountain backdrop</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="eoc-disclosure">
+          <summary>Hazards and closures</summary>
+          <div class="eoc-gallery-grid">
+            <figure id="shot-s08">
+              <a href="/images/broadwing/broadwing-eoc-04-map-critical-facilities-inundation.webp" aria-label="Open full image: Alcova Dam Emergency exercise terrain with hatched inundation and selected layers"><img src="/images/broadwing/broadwing-eoc-s08-480.webp" loading="lazy" decoding="async" alt="Alcova Dam Emergency exercise terrain with hatched inundation and selected layers" width="480" height="255"></a>
+              <figcaption>Alcova Dam Emergency exercise terrain with hatched inundation and selected layers</figcaption>
+            </figure>
+            <figure id="shot-s14">
+              <a href="/images/broadwing/broadwing-eoc-10-map-evacuation-order-feed.webp" aria-label="Open full image: Wildfire map with a training evacuation-order popup for the US-12 corridor"><img src="/images/broadwing/broadwing-eoc-s14-480.webp" loading="lazy" decoding="async" alt="Wildfire map with a training evacuation-order popup for the US-12 corridor" width="480" height="239"></a>
+              <figcaption>Wildfire map with a training evacuation-order popup for the US-12 corridor</figcaption>
+            </figure>
+            <figure id="shot-s15">
+              <a href="/images/broadwing/broadwing-eoc-s15.webp" aria-label="Open full image: Torrington tornado exercise with purple hazard areas on oblique terrain"><img src="/images/broadwing/broadwing-eoc-s15-480.webp" loading="lazy" decoding="async" alt="Torrington tornado exercise with purple hazard areas on oblique terrain" width="480" height="233"></a>
+              <figcaption>Torrington tornado exercise with purple hazard areas on oblique terrain</figcaption>
+            </figure>
+            <figure id="shot-s18">
+              <a href="/images/broadwing/broadwing-eoc-s18.webp" aria-label="Open full image: Cabin Fault earthquake/tsunami exercise map with closed reports and the street network"><img src="/images/broadwing/broadwing-eoc-s18-480.webp" loading="lazy" decoding="async" alt="Cabin Fault earthquake/tsunami exercise map with closed reports and the street network" width="480" height="290"></a>
+              <figcaption>Cabin Fault earthquake/tsunami exercise map with closed reports and the street network</figcaption>
+            </figure>
+            <figure id="shot-s19">
+              <a href="/images/broadwing/broadwing-eoc-s19.webp" aria-label="Open full image: Urban road corridor with red and green segments in the map-only view"><img src="/images/broadwing/broadwing-eoc-s19-480.webp" loading="lazy" decoding="async" alt="Urban road corridor with red and green segments in the map-only view" width="480" height="270"></a>
+              <figcaption>Urban road corridor with red and green segments in the map-only view</figcaption>
+            </figure>
+            <figure id="shot-s23">
+              <a href="/images/broadwing/broadwing-eoc-s23.webp" aria-label="Open full image: Wildfire perimeter and nearby structures in a full-map view"><img src="/images/broadwing/broadwing-eoc-s23-480.webp" loading="lazy" decoding="async" alt="Wildfire perimeter and nearby structures in a full-map view" width="480" height="270"></a>
+              <figcaption>Wildfire perimeter and nearby structures in a full-map view</figcaption>
+            </figure>
+            <figure id="shot-s24">
+              <a href="/images/broadwing/broadwing-eoc-s24.webp" aria-label="Open full image: Topanga Canyon Boulevard / SR-27 closure with its details panel open"><img src="/images/broadwing/broadwing-eoc-s24-480.webp" loading="lazy" decoding="async" alt="Topanga Canyon Boulevard / SR-27 closure with its details panel open" width="480" height="263"></a>
+              <figcaption>Topanga Canyon Boulevard / SR-27 closure with its details panel open</figcaption>
+            </figure>
+            <figure id="shot-s25">
+              <a href="/images/broadwing/broadwing-eoc-s25.webp" aria-label="Open full image: Caballero Fire exercise, coastal closure with road legend and buildings visible"><img src="/images/broadwing/broadwing-eoc-s25-480.webp" loading="lazy" decoding="async" alt="Caballero Fire exercise, coastal closure with road legend and buildings visible" width="480" height="290"></a>
+              <figcaption>Caballero Fire exercise, coastal closure with road legend and buildings visible</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="eoc-disclosure">
+          <summary>Lifelines and recovery</summary>
+          <div class="eoc-gallery-grid">
+            <figure id="shot-s09">
+              <a href="/images/broadwing/broadwing-eoc-03-community-lifelines.webp" aria-label="Open full image: Eight Community Lifelines cards with the degraded Energy detail open"><img src="/images/broadwing/broadwing-eoc-s09-480.webp" loading="lazy" decoding="async" alt="Eight Community Lifelines cards with the degraded Energy detail open" width="480" height="238"></a>
+              <figcaption>Eight Community Lifelines cards with the degraded Energy detail open</figcaption>
+            </figure>
+            <figure id="shot-s13">
+              <a href="/images/broadwing/broadwing-eoc-s13.webp" aria-label="Open full image: Damage Assessment dashboard with zero totals"><img src="/images/broadwing/broadwing-eoc-s13-480.webp" loading="lazy" decoding="async" alt="Damage Assessment dashboard with zero totals" width="480" height="239"></a>
+              <figcaption>Damage Assessment dashboard with zero totals</figcaption>
+            </figure>
+            <figure id="shot-s21">
+              <a href="/images/broadwing/broadwing-eoc-s21.webp" aria-label="Open full image: Cabin Fault Damage Assessment dashboard with zero counts"><img src="/images/broadwing/broadwing-eoc-s21-480.webp" loading="lazy" decoding="async" alt="Cabin Fault Damage Assessment dashboard with zero counts" width="480" height="266"></a>
+              <figcaption>Cabin Fault Damage Assessment dashboard with zero counts</figcaption>
+            </figure>
+            <figure id="shot-s33">
+              <a href="/images/broadwing/broadwing-eoc-s33.webp" aria-label="Open full image: Albuquerque Respiratory Outbreak exercise map, facility symbols and layer panel"><img src="/images/broadwing/broadwing-eoc-s33-480.webp" loading="lazy" decoding="async" alt="Albuquerque Respiratory Outbreak exercise map, facility symbols and layer panel" width="480" height="259"></a>
+              <figcaption>Albuquerque Respiratory Outbreak exercise map, facility symbols and layer panel</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="eoc-disclosure">
+          <summary>Reports and boards</summary>
+          <div class="eoc-gallery-grid">
+            <figure id="shot-s05">
+              <a href="/images/broadwing/broadwing-eoc-s05.webp" aria-label="Open full image: North Coast Storm Field Reports queue with reports awaiting verification"><img src="/images/broadwing/broadwing-eoc-s05-480.webp" loading="lazy" decoding="async" alt="North Coast Storm Field Reports queue with reports awaiting verification" width="480" height="254"></a>
+              <figcaption>North Coast Storm Field Reports queue with reports awaiting verification</figcaption>
+            </figure>
+            <figure id="shot-s06">
+              <a href="/images/broadwing/broadwing-eoc-s06.webp" aria-label="Open full image: North Coast Storm Board with its context panel open"><img src="/images/broadwing/broadwing-eoc-s06-480.webp" loading="lazy" decoding="async" alt="North Coast Storm Board with its context panel open" width="480" height="255"></a>
+              <figcaption>North Coast Storm Board with its context panel open</figcaption>
+            </figure>
+            <figure id="shot-s07">
+              <a href="/images/broadwing/broadwing-eoc-08-board-field-reports.webp" aria-label="Open full image: The same Board at full width, with its context panel closed"><img src="/images/broadwing/broadwing-eoc-s07-480.webp" loading="lazy" decoding="async" alt="The same Board at full width, with its context panel closed" width="480" height="255"></a>
+              <figcaption>The same Board at full width, with its context panel closed</figcaption>
+            </figure>
+            <figure id="shot-s11">
+              <a href="/images/broadwing/broadwing-eoc-s11.webp" aria-label="Open full image: Beartooth Front Flood exercise field report about a sewer lift station, with the exercise controls visible"><img src="/images/broadwing/broadwing-eoc-s11-480.webp" loading="lazy" decoding="async" alt="Beartooth Front Flood exercise field report about a sewer lift station, with the exercise controls visible" width="480" height="238"></a>
+              <figcaption>Beartooth Front Flood exercise field report about a sewer lift station, with the exercise controls visible</figcaption>
+            </figure>
+            <figure id="shot-s22">
+              <a href="/images/broadwing/broadwing-eoc-s22.webp" aria-label="Open full image: Cabin Fault exercise field report about masonry damage, with verification actions"><img src="/images/broadwing/broadwing-eoc-s22-480.webp" loading="lazy" decoding="async" alt="Cabin Fault exercise field report about masonry damage, with verification actions" width="480" height="238"></a>
+              <figcaption>Cabin Fault exercise field report about masonry damage, with verification actions</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="eoc-disclosure">
+          <summary>Roles and communications</summary>
+          <div class="eoc-gallery-grid">
+            <figure id="shot-s03">
+              <a href="/images/broadwing/broadwing-eoc-06-job-aid-deputy-eoc-director.webp" aria-label="Open full image: Deputy EOC Director job aid open over the map"><img src="/images/broadwing/broadwing-eoc-s03-480.webp" loading="lazy" decoding="async" alt="Deputy EOC Director job aid open over the map" width="480" height="254"></a>
+              <figcaption>Deputy EOC Director job aid open over the map</figcaption>
+            </figure>
+            <figure id="shot-s04">
+              <a href="/images/broadwing/broadwing-eoc-07-messages-ics-channels.webp" aria-label="Open full image: Light-mode General channel with the exercise channel list"><img src="/images/broadwing/broadwing-eoc-s04-480.webp" loading="lazy" decoding="async" alt="Light-mode General channel with the exercise channel list" width="480" height="254"></a>
+              <figcaption>Light-mode General channel with the exercise channel list</figcaption>
+            </figure>
+            <figure id="shot-s20">
+              <a href="/images/broadwing/broadwing-eoc-s20.webp" aria-label="Open full image: Planning channel with position membership visible in the light interface"><img src="/images/broadwing/broadwing-eoc-s20-480.webp" loading="lazy" decoding="async" alt="Planning channel with position membership visible in the light interface" width="480" height="339"></a>
+              <figcaption>Planning channel with position membership visible in the light interface</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="eoc-disclosure">
+          <summary>Exercise materials</summary>
+          <div class="eoc-gallery-grid">
+            <figure id="shot-s12">
+              <a href="/images/broadwing/broadwing-eoc-09-field-reports-situation-manual.webp" aria-label="Open full image: Yellowstone River Flood Situation Manual open beside exercise Field Reports"><img src="/images/broadwing/broadwing-eoc-s12-480.webp" loading="lazy" decoding="async" alt="Yellowstone River Flood Situation Manual open beside exercise Field Reports" width="480" height="241"></a>
+              <figcaption>Yellowstone River Flood Situation Manual open beside exercise Field Reports</figcaption>
+            </figure>
+            <figure id="shot-s16">
+              <a href="/images/broadwing/broadwing-eoc-s16.webp" aria-label="Open full image: Santa Luisa Del Mar exercise reference map with grid, legend and attribution"><img src="/images/broadwing/broadwing-eoc-s16-480.webp" loading="lazy" decoding="async" alt="Santa Luisa Del Mar exercise reference map with grid, legend and attribution" width="480" height="321"></a>
+              <figcaption>Santa Luisa Del Mar exercise reference map with grid, legend and attribution</figcaption>
+            </figure>
+            <figure id="shot-s17">
+              <a href="/images/broadwing/broadwing-eoc-s17.webp" aria-label="Open full image: Detail of the same reference map showing inundation bands and time labels"><img src="/images/broadwing/broadwing-eoc-s17-480.webp" loading="lazy" decoding="async" alt="Detail of the same reference map showing inundation bands and time labels" width="480" height="310"></a>
+              <figcaption>Detail of the same reference map showing inundation bands and time labels</figcaption>
+            </figure>
+          </div>
+        </details>
+      </div>
+    </section>
     <section class="eoc-section">
       <div class="container eoc-narrow">
         <span class="au-eyebrow-c">Before you install</span>
@@ -180,11 +447,11 @@
           </div>
           <div class="eoc-step">
             <h3><i class="ri-error-warning-line" aria-hidden="true"></i> If SmartScreen prompts</h3>
-            <p>The Windows installer is code-signed, and Windows names Basho Parks as its publisher. SmartScreen may still flag a new release downloaded from this page as unrecognized; an install from the Microsoft Store does not. Once the hash matches, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+            <p>If Windows displays a SmartScreen prompt, check that the filename and checksum match the release card. Confirm with your IT administrator before proceeding on a managed device.</p>
           </div>
           <div class="eoc-step eoc-step--wide">
             <h3><i class="ri-error-warning-line" aria-hidden="true"></i> On a Mac, expect a Gatekeeper prompt</h3>
-            <p>Drag Open Source EOC into Applications and open it. The app isn't signed by an Apple developer yet, so the first time, macOS says it couldn't check it: choose <strong>Done</strong>, then in System Settings, Privacy &amp; Security, choose <strong>Open Anyway</strong> beside the line saying Open Source EOC was blocked. macOS asks only once. The first time you choose each mode, it takes a minute or two to set up.</p>
+            <p>The Open Source EOC 2.5.2 disk image is unsigned. Check the checksum before opening it. Follow your organization’s policy for unsigned software.</p>
           </div>
         </div>
       </div>
@@ -192,12 +459,11 @@
 
     <section class="eoc-section" id="release-notes">
       <div class="container eoc-narrow">
-        <span class="au-eyebrow-c">Version 3.7.0</span>
         <h2>Read me</h2>
         <div class="eoc-notes">
-          <p>Broadwing EOC is open source and built for local and tribal governments, healthcare providers, and NGOs where smaller groups staff the EOC and a single incident can cut internet connectivity for an already isolated jurisdiction. It runs on a Windows or macOS computer owned by the jurisdiction, using its own database, and is built to operate without an internet connection. Maps, imagery and elevation data are stored on the machine, and field forms can be filled out on a phone or tablet without a signal and sent once the connection comes back. A mobile version will be released in November, 2026.</p>
-          <p>Broadwing covers the day-to-day work of an EOC during a major emergency: incident boards, ICS positions and forms, and a map-centered common operating picture. A user manual is built in: press F1 on any screen to read that section's chapter, and Training &amp; Exercise walks through each section step by step. Its tabletop exercises follow HSEEP, with player, controller, evaluator and observer roles, evaluation guides by core capability, a hotwash and participant feedback, and the after-action report and each exercise's documents as PDFs; every state's exercises come with the app, each to explore whole or to play turn by turn. A county's map data downloaded in Settings shows on the map at once. Messages work as you expect, with a channel for each ICS section and unit and standing meeting rooms that join Teams, Zoom or Jitsi meetings. It also handles email and SMS notification with contact lists and call-down, reports, damage assessment, resources, JIC review, a record of every change, and federation, so two jurisdictions can share one incident while each runs its own server. It uses the standards EOCs exchange data in (CAP, EDXL, CoT, HAVE and GeoJSON). An IPAWS alert doesn't go out until a second administrator confirms it. Broadwing EOC is released under the Apache-2.0 license with no per-seat fees, and read-only viewers cost nothing. A Tribe's records and a county's incident history stay on hardware they control, not in a vendor's cloud data center.</p>
-          <p>Broadwing has no public-facing side. Every record is treated as For Official Use Only, so there's no anonymous map, public dashboard or citizen intake form. Mutual-aid partners get in through a guest grant that expires. It runs as one server process against one database rather than a load-balanced cluster. Live hazard feeds connect only when an administrator adds them; everything else on the map is stored on the machine. What a small to medium size Tribal, county, or municipality EOC gets today is an operations center it can install, own and run without a contract or a connection, along with a written record of what has been tested and what hasn't.</p>
+          <p>With maps loaded in advance and an organization-controlled Windows host up on the local network, staff can share reports and requests over that network when the internet drops. Fresh external feeds and outbound services won’t work without their own connections and the right configuration.</p>
+          <p>The exercise library spans eleven Western states. If you’re choosing the first one for your team, pick the decision you’ll want to talk through at the debrief. What didn’t go to plan last time? Bring the person who had to straighten it out. We’ll start there.</p>
+          <p><a class="eoc-text-link" href="/contact.html">Arrange a team demo with Basho Parks</a> &middot; <a class="eoc-text-link" href="#terms">Terms of use</a> &middot; <a class="eoc-text-link" href="#privacy">Privacy policy</a></p>
         </div>
       </div>
     </section>
