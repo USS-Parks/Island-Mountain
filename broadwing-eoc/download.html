@@ -43,6 +43,7 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png?v=4">
+  <link rel="preload" as="image" href="/images/broadwing/broadwing-film-poster.webp" fetchpriority="high">
   <link rel="stylesheet" href="../css/style.min.css?v=16">
   <link rel="stylesheet" href="../css/aurora.min.css?v=13">
   <link rel="stylesheet" href="../icons/remixicon.css" media="print" onload="this.media='all'">
@@ -119,7 +120,18 @@
   #downloads, #watch-broadwing, #screens, #exercise-brief { scroll-margin-top: calc(var(--nav-height, 68px) + 16px); }
   #downloads h2.eoc-file-title { font-size: 1.2rem; margin: 0 0 14px; text-align: left; }
   #downloads .eoc-h2 { color: var(--copper-light); }
-  #watch-broadwing video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--au-ink); border-radius: var(--border-radius); }
+  .eoc-feature { margin: 24px auto clamp(24px, 5vw, 64px); }
+  .eoc-feature video {
+    display: block; width: min(100%, 1920px); height: auto; aspect-ratio: 16 / 9;
+    margin-inline: auto; background: var(--au-ink); object-fit: contain;
+  }
+  @media (max-width: 1024px) {
+    html:has(.page-broadwing) { scrollbar-gutter: auto; }
+    .eoc-feature video { width: 100vw; margin-inline: calc((100% - 100vw) / 2); }
+  }
+  @media (max-height: 560px) and (orientation: landscape) {
+    .eoc-feature video { max-height: 100svh; }
+  }
   .eoc-gallery { max-width: 1140px; }
   .eoc-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .eoc-gallery figure, .eoc-intro figure { margin: 0; }
@@ -141,7 +153,7 @@
   </style>
   <link rel="stylesheet" href="/css/site-identity.css?v=2">
 </head>
-<body>
+<body class="page-broadwing">
   <nav class="navbar">
     <div class="container">
       <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><img class="site-emblem" src="/images/island-mountain-ems-emblem.webp" alt="" width="44" height="44"><span>Island Mountain</span></a>
@@ -174,36 +186,35 @@
   </div>
 
   <main>
-    <section class="eoc-hero">
+    <section class="eoc-hero" aria-labelledby="broadwing-title">
+      <div class="container">
+        <h1 class="eoc-h1" id="broadwing-title">Broadwing EOC</h1>
+      </div>
+      <div class="eoc-feature" id="watch-broadwing">
+        <video aria-label="Broadwing EOC overview film" controls muted playsinline preload="none" data-play-on-view poster="/images/broadwing/broadwing-film-poster.webp" width="1920" height="1080">
+          <source src="/video/broadwing-eoc.mp4?v=2" type="video/mp4">
+          <track kind="captions" src="/video/broadwing-eoc.en.vtt" srclang="en" label="English" default>
+          <a href="/video/broadwing-eoc.mp4?v=2">Download the Broadwing film</a>
+        </video>
+      </div>
       <div class="container eoc-intro">
         <div>
           <div class="eoc-signature"><img src="/images/broadwing/broadwing-hawk-navy.webp" alt="" width="480" height="266"></div>
-          <span class="au-eyebrow-c">Emergency operations software</span>
-          <h1 class="eoc-h1">Broadwing EOC</h1>
+          <h2 class="eoc-h2">Emergency operations software</h2>
           <p>Broadwing EOC is Emergency Operations Center software for Local Governments, Tribal Nations, Health &amp; Human Services facilities, NGOs, and Higher Education campuses.</p>
           <p>In <strong>Training &amp; Exercise</strong>, the bus request and its incident are simulated. When you're handling a real activation, sign in to <strong>Real-life Operational</strong>. That's where your organization's own reports and requests go.</p>
           <div class="eoc-actions">
             <a class="btn btn-primary" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">Get it from the Microsoft Store</a>
             <a class="eoc-text-link" href="#downloads">Direct downloads</a>
-            <a class="eoc-text-link" href="#watch-broadwing">Watch Broadwing &middot; 1:25</a>
             <a class="eoc-text-link" href="#screens">Inside Broadwing</a>
           </div>
         </div>
           <figure>
-            <a href="/images/broadwing/broadwing-eoc-01-map-terrain-davis-county.webp" aria-label="Open full image: Davis County Spring Runoff, dark oblique terrain with facility symbols"><img src="/images/broadwing/broadwing-eoc-s01-960.webp" srcset="/images/broadwing/broadwing-eoc-s01-480.webp 480w, /images/broadwing/broadwing-eoc-s01-960.webp 960w" sizes="(max-width: 760px) 90vw, 560px" fetchpriority="high" decoding="async" alt="Davis County Spring Runoff, dark oblique terrain with facility symbols" width="960" height="507"></a>
+            <a href="/images/broadwing/broadwing-eoc-01-map-terrain-davis-county.webp" aria-label="Open full image: Davis County Spring Runoff, dark oblique terrain with facility symbols"><img src="/images/broadwing/broadwing-eoc-s01-960.webp" srcset="/images/broadwing/broadwing-eoc-s01-480.webp 480w, /images/broadwing/broadwing-eoc-s01-960.webp 960w" sizes="(max-width: 760px) 90vw, 560px" loading="lazy" decoding="async" alt="Davis County Spring Runoff, dark oblique terrain with facility symbols" width="960" height="507"></a>
             <figcaption>Davis County Spring Runoff exercise. The terrain shows the team what’s downhill before it decides where to send a crew.</figcaption>
           </figure>
       </div>
-    </section>
-
-    <section class="eoc-section" id="watch-broadwing">
       <div class="container eoc-narrow">
-        <h2 id="watch-title">Watch Broadwing</h2>
-        <video aria-labelledby="watch-title" controls playsinline preload="none" poster="/images/broadwing/broadwing-film-poster.webp" width="960" height="540">
-          <source src="/video/broadwing-eoc.mp4?v=2" type="video/mp4">
-          <track kind="captions" src="/video/broadwing-eoc.en.vtt" srclang="en" label="English" default>
-          <a href="/video/broadwing-eoc.mp4">Download the Broadwing film</a>
-        </video>
         <details class="eoc-disclosure">
           <summary>Read the film transcript</summary>
           <div class="eoc-transcript">
@@ -636,6 +647,7 @@
     </div>
   </footer>
 
+  <script defer src="../js/lazy-video.js?v=2"></script>
   <script defer src="../js/main.min.js?v=4"></script>
 </body>
 </html>
