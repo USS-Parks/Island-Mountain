@@ -1,0 +1,19 @@
+.hero-backdrop img { object-position:25% 75%; }
+.hero-backdrop::after { background:linear-gradient(180deg,rgba(8,13,24,.65),rgba(13,20,36,.28) 60%,rgba(8,13,24,.72)); }
+.home-film { margin:0; }
+.home-film-link { display:block; border-radius:16px; overflow:hidden; background:var(--primary-dark); }
+.home-film-link > img { display:block; width:100%; height:auto; }
+.home-film-signature { display:flex; align-items:center; justify-content:center; gap:18px; padding:12px 20px; color:var(--text-light); font-weight:700; }
+.home-film-signature img { width:140px; height:140px; object-fit:contain; }
+.home-film figcaption { margin-top:14px; color:var(--slate-300); font-size:.95rem; line-height:1.6; }
+.home-film-link:focus-visible { outline:3px solid var(--copper-light); outline-offset:5px; }
+@media(max-width:600px) {
+  .hero-backdrop img { object-position:25% 75%; }
+  .credo-card { background:var(--secondary-dark); padding:24px 16px; gap:12px; }
+  .credo-card > div:last-child { min-width:0; }
+  .credo-ic img { width:56px; height:56px; }
+  .credo-h1 { font-size:clamp(1rem,4.6vw,1.5rem); }
+  .credo-h1::after { max-width:100%; }
+  .home-film-signature { gap:12px; padding:10px 14px; }
+  .home-film-signature img { width:110px; height:110px; }
+}
