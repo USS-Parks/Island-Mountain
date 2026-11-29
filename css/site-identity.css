@@ -1,0 +1,90 @@
+.site-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light, #f1f5f9);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar .site-identity {
+  transform: none;
+}
+
+.site-identity .site-emblem {
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.site-signature-panel {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 16px;
+  padding: 8px;
+  background: var(--text-light, #f1f5f9);
+  border-radius: var(--border-radius, 12px);
+}
+
+.site-signature-panel img {
+  display: block;
+  width: min(240px, 100%);
+  height: auto;
+}
+
+.site-route {
+  color: var(--text-light, #f1f5f9);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 600;
+}
+
+.site-route-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.site-route-group--compact {
+  padding: 8px 16px;
+}
+
+.site-route-group--end {
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.site-route-group--map {
+  background: var(--panel, #0f172a);
+  font: 600 0.95rem/1.4 system-ui, sans-serif;
+}
+
+.site-identity:focus-visible,
+.site-route:focus-visible,
+.nav-links a[href="/broadwing-eoc/download.html"]:focus-visible,
+.mobile-sidebar a[href="/broadwing-eoc/download.html"]:focus-visible,
+.footer-links a[href="/broadwing-eoc/download.html"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.mobile-sidebar a[aria-current="page"] {
+  color: var(--copper-light, #fbbf24);
+  font-weight: 700;
+}
+
+body .eoc-hero {
+  padding-top: calc(var(--nav-height, 80px) + 32px);
+}
+
+@media (min-width: 1241px) {
+  .navbar .site-identity {
+    margin-right: 18px;
+  }
+}

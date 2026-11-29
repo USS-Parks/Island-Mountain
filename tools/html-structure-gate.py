@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # desktop navbar and the mobile sidebar of every page. Point it at whichever nav
 # item is stable. It was careers.html until Careers came out of the nav; Home is
 # the one link every nav carries, including the reduced nav on lamprey/index.html.
-NAV_ANCHOR_HREF = re.compile(r"^(?:\.\./)?index\.html$")
+NAV_ANCHOR_HREF = re.compile(r"^(?:\.\./|/)?index\.html$")
 FULL_DOCUMENT = re.compile(r"<!doctype html|<html\b", re.IGNORECASE)
 UNQUOTED_HREF = re.compile(r"\bhref\s*=\s*(?![\"'])[^\s>]", re.IGNORECASE)
 KNOWN_CORRUPTION = (
@@ -267,6 +267,11 @@ def self_test() -> int:
 
     cases = {
         "clean": ("fixture:clean", clean, False),
+        "root-relative Home anchors": (
+            "404.html",
+            clean.replace('href="index.html"', 'href="/index.html"'),
+            False,
+        ),
         "known corruption": ("fixture:known-corruption", corrupt, True),
         "missing nav anchor": ("fixture:missing-nav-anchor", missing, True),
         "duplicate nav anchor": ("fixture:duplicate-nav-anchor", duplicate, True),

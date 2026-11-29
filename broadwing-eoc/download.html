@@ -139,13 +139,39 @@
     .eoc-dl { white-space: normal; padding-inline: 12px; }
   }
   </style>
+  <link rel="stylesheet" href="/css/site-identity.css">
 </head>
 <body>
-  <header class="eoc-top">
+  <nav class="navbar">
     <div class="container">
-      <a href="../index.html"><img src="../images/logo-nav-new.webp" alt="Island Mountain" width="205" height="65"></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><img class="site-emblem" src="/images/island-mountain-ems-emblem.webp" alt="" width="44" height="44"><span>Island Mountain</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="/broadwing-eoc/download.html" class="active" aria-current="page">Broadwing</a></li>
+        <li><a href="../forward-deployed-ai-engineering.html">Forward Deployed</a></li>
+        <li><a href="../lamprey-woven-security-governance.html">Security Fabric</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html" class="nav-cta">Start a Scoping Call</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-  </header>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+  <div class="mobile-sidebar">
+    <a href="../index.html">Home</a>
+    <a href="/broadwing-eoc/download.html" class="active" aria-current="page">Broadwing</a>
+    <a href="../forward-deployed-ai-engineering.html">Forward Deployed</a>
+    <a href="../lamprey-woven-security-governance.html">Security Fabric</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../resources.html">Resources</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-cta">Start a Scoping Call</a>
+  </div>
 
   <main>
     <section class="eoc-hero">
@@ -508,14 +534,98 @@
         </div>
       </div>
     </section>
+    <div class="eoc-foot">
+      <div class="container">
+        <p>Questions about the demo: <a href="mailto:basho@islandmountain.io">basho@islandmountain.io</a></p>
+        <p class="mt-8"><a href="#terms">Terms of use</a> &middot; <a href="#privacy">Privacy policy</a></p>
+        <p class="mt-8">&copy; 2026 Island Mountain AI Inc.</p>
+      </div>
+    </div>
   </main>
 
-  <footer class="eoc-foot">
+  <footer class="footer au-footer">
     <div class="container">
-      <p>Questions about the demo: <a href="mailto:basho@islandmountain.io">basho@islandmountain.io</a></p>
-      <p class="mt-8"><a href="#terms">Terms of use</a> &middot; <a href="#privacy">Privacy policy</a></p>
-      <p class="mt-8">&copy; 2026 Island Mountain AI Inc.</p>
+      <div class="footer-grid footer-grid--verticals">
+        <div class="footer-brand">
+          <div class="site-signature-panel"><img src="/images/island-mountain-ems-signature.webp" alt="Island Mountain Emergency Management Solutions" width="576" height="576" loading="lazy" decoding="async"></div>
+          <p>Forward-deployed AI engineering for regulated organizations. We learn the workflow on-site, then build the independent on-premise system around it, with the Woven Security &amp; Governance Fabric woven through. California built.</p>
+          <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
+          <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
+          <div class="au-social">
+            <a href="https://www.linkedin.com/company/island-mountain-llc/" target="_blank" rel="noopener" aria-label="Island Mountain on LinkedIn"><i class="ri-linkedin-fill"></i></a>
+            <a href="https://x.com/IslandMountain_" target="_blank" rel="noopener" aria-label="Island Mountain on X"><i class="ri-twitter-x-fill"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>What We Do</h3>
+          <ul class="footer-links">
+            <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
+            <li><a href="../forward-deployed-ai-engineering.html">Forward Deployed</a></li>
+            <li><a href="../lamprey-woven-security-governance.html">Lamprey &middot; Security Fabric</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3><a href="../solutions.html">Solutions</a></h3>
+          <ul class="footer-links footer-links--split">
+            <li><a href="../tribal-nations.html">Tribal Nations</a></li>
+            <li><a href="../government.html">Local Government</a></li>
+            <li><a href="../education.html">Higher Learning</a></li>
+            <li><a href="../casino-gaming.html">Casino Gaming</a></li>
+            <li><a href="../law-firms.html">Law Firms</a></li>
+            <li><a href="../medical-practices.html">Medical Practices</a></li>
+            <li><a href="../insurance.html">Insurance</a></li>
+            <li><a href="../financial-services.html">Financial Services</a></li>
+            <li><a href="../defense-contractors.html">Defense Contractors</a></li>
+            <li><a href="../research-labs.html">Research Labs</a></li>
+            <li><a href="../energy-utilities.html">Energy &amp; Utilities</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../partnerships.html">Partnerships</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../resources.html">Resources</a></li>
+            <li><a href="../contact.html">Start a Scoping Call</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="au-linkfarm">
+        <a href="../forward-deployed-ai-engineering.html">Local AI Servers</a>
+        <a href="../air-gapped-ai-inference.html">Air-Gapped AI Inference</a>
+        <a href="../on-premises-ai-cost-comparison.html">On-Premises AI</a>
+        <a href="../hipaa-local-ai-compliance.html">HIPAA-Compliant AI</a>
+        <a href="../itar-cmmc-ai-infrastructure.html">ITAR / CMMC AI</a>
+        <a href="../attorney-client-privilege-ai-risk.html">Attorney-Client Privilege AI</a>
+        <a href="../cloud-act-tribal-data.html">CLOUD Act &amp; Tribal Data</a>
+        <a href="../tribal-nations.html">Tribal Data Sovereignty (OCAP)</a>
+        <a href="../lamprey-woven-security-governance.html">Woven Security &amp; Governance</a>
+        <a href="../lamprey-woven-security-governance.html">Agentic Orchestration Governance</a>
+        <a href="../forward-deployed-ai-engineering.html">On-Prem LLM Deployment</a>
+        <a href="../blog.html">Local AI Blog</a>
+        <a href="../contact.html">Start a Scoping Call</a>
+      </div>
+
+      <p class="au-legal">Island Mountain AI Inc. provides forward-deployed AI engineering services and designs, integrates, and deploys on-premises AI inference systems. Nothing on this site constitutes an offer or sale of securities, or legal, compliance, tax, or investment advice. Compliance with HIPAA, ITAR, DFARS / CMMC, OCAP, and other frameworks depends on your organization's deployment, configuration, policies, and controls; on-premises hardware is one component of a compliant program, not a certification. Product specifications, model availability, and lead times are subject to change. Pricing is quoted by sales on a per-engagement basis. NVIDIA, RTX, and Blackwell, and all other marks are the property of their respective owners.</p>
+
+      <div class="footer-bottom flex-col-center-gap">
+        <p>&copy; 2026 Island Mountain AI Inc. All rights reserved. Hand-built in California by <span class="clr-copper">Basho Parks</span>.</p>
+        <div class="au-legallinks">
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+          <a href="../contact.html">Start a Scoping Call</a>
+          <a href="tel:+13414418740">1-341-441-8740</a>
+          <a href="mailto:basho@islandmountain.io">basho@islandmountain.io</a>
+          <a href="https://www.linkedin.com/company/island-mountain-llc/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/IslandMountain_" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <script defer src="../js/main.min.js?v=4"></script>
 </body>
 </html>
