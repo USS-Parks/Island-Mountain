@@ -17,8 +17,21 @@
 .site-identity .site-emblem {
   display: block;
   flex: none;
-  width: 44px;
-  height: 44px;
+  position: relative;
+  width: 61.6px;
+  height: 61.6px;
+  overflow: hidden;
+}
+
+/* Show the emblem from the lockup beside the existing live wordmark. */
+.site-emblem img {
+  position: absolute;
+  top: -2%;
+  left: 50%;
+  width: 146%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
 }
 
 .site-signature-panel {

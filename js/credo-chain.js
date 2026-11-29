@@ -12,11 +12,13 @@
 
   function paint() {
     frame = 0
-    const readingLine = window.innerHeight * .68
     const centers = cards.map(function (card) {
       const box = card.getBoundingClientRect()
       return box.top + box.height / 2
     })
+
+    // Start the connector at the first card even when the whole sequence fits on screen.
+    const readingLine = Math.min(window.innerHeight * .68, centers[0] + window.scrollY)
 
     let next = 0
     connectors.forEach(function (connector, index) {

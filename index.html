@@ -149,9 +149,9 @@
   .doctrine-panel .doctrine-link:hover{ text-decoration:underline; }
   @media (max-width:600px){ .doctrine-panel{ padding:20px 18px; } }
   </style>
-  <link rel="stylesheet" href="/css/site-identity.css?v=2">
-  <link rel="stylesheet" href="css/home-em.css?v=4">
-  <link rel="stylesheet" href="css/credo-chain.min.css?v=4">
+  <link rel="stylesheet" href="/css/site-identity.css?v=3">
+  <link rel="stylesheet" href="css/home-em.css?v=5">
+  <link rel="stylesheet" href="css/credo-chain.min.css?v=5">
 </head>
 <body>
 
@@ -161,7 +161,7 @@
   <!-- Navbar -->
   <nav class="navbar">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><img class="site-emblem" src="/images/island-mountain-ems-emblem.webp" alt="" width="44" height="44"><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -192,43 +192,28 @@
   </div>
 
   <main>
-    <section class="home-intro" aria-labelledby="home-heading">
-      <div class="container">
-        <div class="home-intro-panel">
-          <p class="home-intro-label">Emergency management solutions</p>
-          <h1 id="home-heading">Broadwing EOC</h1>
-          <p class="home-intro-copy">Run exercises and coordinate incidents with a shared map, field reports, and a clear handoff for the next shift.</p>
-          <div class="home-intro-actions">
-            <a class="btn btn-primary" href="/broadwing-eoc/download.html#watch-broadwing">Watch the demo</a>
-            <a class="btn btn-secondary" href="/broadwing-eoc/download.html#downloads">Get Broadwing</a>
-          </div>
-        </div>
-        <p class="home-map-caption">Caballero Fire exercise map</p>
-      </div>
-    </section>
-
-    <section class="credo" aria-labelledby="credo-heading">
+    <h1 class="sr-only">Island Mountain Emergency Management Solutions</h1>
+    <section class="credo" id="credo-heading" aria-label="The Island Mountain credo">
       <div class="container credo-inner">
-        <h2 class="credo-title" id="credo-heading">The Island Mountain credo</h2>
         <ol class="credo-steps" role="list">
           <li class="credo-card">
             <span class="credo-ic"><img src="images/icons/technology-serves-people-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h3>Technology serves <strong>People.</strong></h3>
+            <h2>Technology serves <strong>People.</strong></h2>
             <span class="credo-connector" aria-hidden="true"></span>
           </li>
           <li class="credo-card">
             <span class="credo-ic"><img src="images/icons/people-serve-missions-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h3>People serve <strong>Missions.</strong></h3>
+            <h2>People serve <strong>Missions.</strong></h2>
             <span class="credo-connector" aria-hidden="true"></span>
           </li>
           <li class="credo-card">
             <span class="credo-ic"><img src="images/icons/missions-serve-communities-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h3>Missions serve <strong>Communities.</strong></h3>
+            <h2>Missions serve <strong>Communities.</strong></h2>
             <span class="credo-connector" aria-hidden="true"></span>
           </li>
           <li class="credo-card">
             <span class="credo-ic"><img src="images/icons/communities-preserve-civilization-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h3>Communities preserve <strong>Civilization.</strong></h3>
+            <h2>Communities preserve <strong>Civilization.</strong></h2>
           </li>
         </ol>
         <a class="credo-doctrine" href="blog/the-island-mountain-doctrine.html">Read the Island Mountain Doctrine &rarr;</a>
@@ -855,7 +840,7 @@
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-ems-signature.webp" alt="Island Mountain Emergency Management Solutions" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain Emergency Management Solutions" width="576" height="576" loading="lazy" decoding="async"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -938,7 +923,7 @@
   <script defer src="js/hero-cinematic.js?v=2"></script>
   <script defer src="js/card-nodes.js?v=2"></script>
   <script defer src="js/blog-scroller.js?v=2"></script>
-  <script defer src="js/credo-chain.js?v=2"></script>
+  <script defer src="js/credo-chain.js?v=3"></script>
   <script defer src="js/lazy-video.js"></script>
   <script defer src="js/main.min.js?v=4"></script>
   <script defer src="js/chat-widget.min.js?v=4"></script>
