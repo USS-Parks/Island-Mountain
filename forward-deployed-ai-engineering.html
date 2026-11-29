@@ -26,8 +26,6 @@
   <link rel="stylesheet" href="css/card-nodes.min.css?v=3">
   <link rel="stylesheet" href="icons/remixicon.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="icons/remixicon.css"></noscript>
-  <link rel="preload" as="image" href="images/summit-product-photo4.webp" fetchpriority="high" media="(min-width:601px)">
-  <link rel="preload" as="image" href="images/summit-product-photo4-mobile.webp" fetchpriority="high" media="(max-width:600px)">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -64,25 +62,32 @@
   /* Balance headings so a lone word doesn't drop to its own last line. */
   .au-h1, .au-h2, .section h2, .hw-reveal-title{ text-wrap:balance; }
 
-  /* Hero image locked as a fixed backdrop (same manner as faq / lamprey / the
-     vertical pages): the emblem-and-hardware render stays put while content
-     scrolls over it, instead of scrolling away with the hero section. Replaces
-     the scrolling image background aurora.css otherwise sets on .au-hero. */
-  .hero-backdrop{ position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:#070c16 url('images/summit-product-photo4.webp') center center / cover no-repeat; }
-  /* Phones pull the same scene at 800px wide: identical framing, fewer bytes. */
-  @media (max-width:600px){ .hero-backdrop{ background-image:url('images/summit-product-photo4-mobile.webp'); } }
-  .au-hero{ background:transparent !important; }
-  /* Light hero backdrop: the headline rides in a shaded panel so the white type
-     stays legible, matching the body text panels. */
-  .au-hero .container{ background:rgba(10,16,28,.72); border:1px solid rgba(148,163,184,.16);
-    border-radius:20px; box-shadow:0 22px 54px rgba(0,0,0,.46); padding:clamp(30px,4vw,52px);
-    max-width:900px; margin:50px auto 0; }
+  .hero-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--primary-dark);
+  }
+  .hero-backdrop img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% center;
+  }
+  .hero-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--hero-shade-edge), color-mix(in srgb, var(--primary-dark) 74%, transparent) 36%, var(--hero-shade-edge));
+  }
+  .em-service-hero.forward-hero { background: transparent; }
+  .forward-hero .em-service-choice { max-width: 42rem; padding: clamp(20px, 4vw, 40px); }
+  .forward-hero h1 { font-size: clamp(2rem, 3.6vw, 3.45rem); margin: 0 0 0.45em; }
+  .forward-hero .hero-badge { margin-bottom: 16px; }
 
-  /* Blue scrim dropped: the fixed render persists behind the whole page and each
-     text body rides in its own shaded panel for legibility, instead of a full-page
-     veil. The gold "why this works now" statement and the photo-backed sections
-     stay opaque as natural breaks. */
   .au-section:not(.au-statement){ background:transparent !important; }
   .fd-thesis, .fd-panel{ background:rgba(10,16,28,.72); border:1px solid rgba(148,163,184,.16);
     border-radius:20px; box-shadow:0 22px 54px rgba(0,0,0,.46); padding:clamp(24px,4vw,44px); }
@@ -238,8 +243,9 @@
 </head>
 <body>
 
-  <!-- Hero backdrop: fixed image layer, locked during scroll -->
-  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-backdrop" aria-hidden="true">
+    <img src="/images/broadwing/broadwing-eoc-02-map-buildings-by-use.webp" srcset="/images/broadwing/broadwing-eoc-s10-960.webp 960w, /images/broadwing/broadwing-eoc-02-map-buildings-by-use.webp 1917w" sizes="100vw" width="1917" height="1071" alt="" fetchpriority="high" decoding="async">
+  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -275,9 +281,9 @@
   </div>
 
   <!-- HERO -->
-  <section class="em-service-hero">
-    <div class="container em-service-grid">
-      <div>
+  <section class="em-service-hero forward-hero">
+    <div class="container">
+      <div class="em-service-choice">
         <span class="hero-badge">Forward deployed</span>
         <h1>Deploy Broadwing with your EOC team</h1>
         <p>Basho works with the people who'll run the incident. Together you'll load the maps, set up staff positions and use an exercise to test the handoff before it matters on duty.</p>
@@ -286,12 +292,6 @@
           <a class="btn btn-secondary" href="/broadwing-eoc/download.html#watch-broadwing">See Broadwing in use</a>
         </div>
       </div>
-      <figure class="em-evidence">
-        <a href="/images/broadwing/broadwing-eoc-02-map-buildings-by-use.webp" aria-label="Open the full Broadwing screenshot of Seattle">
-          <img src="/images/broadwing/broadwing-eoc-s10-960.webp" srcset="/images/broadwing/broadwing-eoc-s10-480.webp 480w, /images/broadwing/broadwing-eoc-s10-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="536" alt="Broadwing map of Seattle showing hospitals, schools, response facilities, freeway connections and ferry routes" fetchpriority="high" decoding="async">
-        </a>
-        <figcaption>Broadwing's Seattle map shows the waterfront, hospitals and response facilities. Open the full image to read the street and facility labels.</figcaption>
-      </figure>
     </div>
   </section>
 
