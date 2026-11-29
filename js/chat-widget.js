@@ -70,7 +70,7 @@
   function logMsg(who, text) { chatLog.push({ who: who, text: text }); saveLog(); }
   var chatLog = loadLog();
 
-  var GREETING = 'Hi, I’m the Island Mountain AI specialist. We build private, on-site AI around the way an organization already works. What does your team spend its day on?';
+  var GREETING = 'Hi, I’m Island Mountain’s automated chat. What’s your team working on: an exercise, an activation, or getting ready for one?';
 
   // Remember whether the panel is open, so it stays open across page changes.
   function setOpenFlag(v) { try { sessionStorage.setItem('im_chat_open', v ? '1' : '0'); } catch (e) {} }
@@ -143,8 +143,8 @@
     launcher = document.createElement('button');
     launcher.className = 'imchat-launch';
     launcher.type = 'button';
-    launcher.setAttribute('aria-label', 'Chat with an Island Mountain AI specialist');
-    launcher.innerHTML = CHAT_ICON + '<span>Chat with us</span>';
+    launcher.setAttribute('aria-label', 'Open Island Mountain automated chat');
+    launcher.innerHTML = CHAT_ICON + '<span>Automated chat</span>';
     launcher.addEventListener('click', function () { openPanel(); });
     root.appendChild(launcher);
     document.body.appendChild(root);
@@ -159,11 +159,11 @@
     panel = document.createElement('div');
     panel.className = 'imchat-panel';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'Island Mountain AI specialist chat');
+    panel.setAttribute('aria-label', 'Island Mountain automated chat');
     panel.innerHTML =
       '<div class="imchat-head">' +
         '<span class="imchat-dot" aria-hidden="true"></span>' +
-        '<div><h3>Island Mountain</h3><p>AI specialist · no pressure, no spam</p></div>' +
+        '<div><h3>Island Mountain</h3><p>Automated emergency management chat</p></div>' +
         '<button class="imchat-x" type="button" aria-label="Close chat">&times;</button>' +
       '</div>' +
       '<div class="imchat-msgs" role="log" aria-live="polite" aria-atomic="false"></div>' +
