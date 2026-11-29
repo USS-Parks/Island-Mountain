@@ -91,7 +91,7 @@
         "name": "Does our carrier need dedicated IT staff?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Your people run it by the SOPs we write with them on-site, and tiered support's there if you'd rather keep upkeep off your IT desk."
+          "text": "No. Your people run it by the SOPs we write with them on-site, and tiered support's there if you'd rather keep upkeep off your IT desk. Decide who's maintaining the report queue between shifts and which support questions need an owner before you test the handoff."
         }
       }
     ]
@@ -123,14 +123,12 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo">
-    <img srcset="images/hero-insurance-mobile.webp?v=2 800w, images/hero-insurance.webp?v=2 1448w" sizes="100vw" src="images/hero-insurance.webp?v=2" alt="The Insurance Center, a downtown insurance office building" fetchpriority="high" decoding="async" width="1448" height="1086">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -167,11 +165,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Insurance</span>
-      <h1>Policyholder Data Doesn't Belong in Someone Else's Data Center</h1>
-      <p>Every claims file an adjuster pastes into a cloud model hands policyholder data to a third party, and your state DOI holds you answerable. We&#39;ll build the agents, orchestration and models on your hardware instead.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for insurers</span>
+        <h1>Policyholder Data Doesn't Belong in Someone Else's Data Center</h1>
+        <p>A catastrophe lead has loss reports coming in faster than staff can sort them. Who'll verify the next report, and where will the recovery lead find the requests that are still open?</p>
+      </div>
+      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s22.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s22-960.webp" srcset="/images/broadwing/broadwing-eoc-s22-480.webp 480w, /images/broadwing/broadwing-eoc-s22-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="477" alt="Cabin Fault exercise masonry-damage report with verification controls" decoding="async"></a><figcaption>Cabin Fault exercise. The masonry damage report is awaiting verification.</figcaption></figure>
     </div>
   </section>
 
@@ -188,6 +189,10 @@
         <h2>The Cloud AI Problem for Insurance Carriers</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>Use a proposed response-to-recovery handoff to sort verified losses, reports that haven't been checked and ownerless requests. The recovery lead takes an open list with an owner and a next check for each item.</p>
+          <p><a href="/broadwing-eoc/download.html#shot-s22">Open the exercise field report awaiting verification</a></p>
+        </div>
         <p class="body-lg">A claims file pasted into a cloud AI tool takes health records, driving histories and financials off your network. NAIC Model Law #668, adopted in over 20 states, makes you oversee every vendor touching policyholder data. On a server you own, that data doesn&#39;t leave the building, and it&#39;ll run air-gapped.</p>
       </div>
     </div>
@@ -264,6 +269,7 @@
         <span class="section-badge">Cost Comparison</span>
         <h2>Cloud AI vs. an On-Premise Deployment for a Mid-Size Insurance Carrier</h2>
       </div>
+      <p class="body-lg">For continuity, find out who'll read the open-loss list if the usual claims service is unavailable and what policyholder information that role needs.</p>
       <div class="table-wrapper fade-in">
         <table>
           <thead>
@@ -353,6 +359,7 @@
           <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h4>Does our carrier need dedicated IT staff?</h4>
           <p>No. Your people run it by the SOPs we write with them on-site, and tiered support&#39;s there if you&#39;d rather keep upkeep off your IT desk.</p>
+          <p>Decide who's maintaining the report queue between shifts and which support questions need an owner before you test the handoff.</p>
         </div>
       </div>
       <div class="text-center-mt-32">
@@ -382,7 +389,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Keep Policyholder Data Where It Belongs?</h2>
-      <p class="cta-sub-wrap">Tell us what your carrier runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Tell us where the requests get stuck when response staff hand over to recovery. We'll scope an exercise around that desk.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

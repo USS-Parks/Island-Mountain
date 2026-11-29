@@ -83,7 +83,7 @@
         "name": "Does cloud AI waive attorney-client privilege?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not automatically. Opinion 512 lets lawyers use it, but the vetting and the client consent are yours, and every cloud vendor's another review."
+          "text": "Not automatically. Opinion 512 lets lawyers use it, but the vetting and the client consent are yours, and every cloud vendor's another review. The public handoff doesn't carry the privileged legal analysis. Counsel decides what the team can share and what's reserved for legal review."
         }
       },
       {
@@ -125,14 +125,12 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo hero-photo--lit">
-    <img srcset="images/hero-law-firms-mobile.webp?v=2 800w, images/hero-law-firms.webp?v=2 1536w" sizes="100vw" src="images/hero-law-firms.webp?v=2" alt="A law firm's offices, stone facade and a street-level entrance" fetchpriority="high" decoding="async" width="1536" height="1024">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -169,11 +167,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Law Firms</span>
-      <h1>Attorney-Client Privilege Doesn't Survive a Cloud API Call</h1>
-      <p>Every prompt sent to a cloud AI service hands client data to a third party. We&#39;ll build the models, agents and orchestration on your floor instead, and none of it leaves the building.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for law firms</span>
+        <h1>Attorney-Client Privilege Doesn't Survive a Cloud API Call</h1>
+        <p>Counsel gets a mutual-aid request during a courthouse outage. One deadline's still running, and a partner wants part of an incident record. Which decision needs legal review before the next shift?</p>
+      </div>
+      <figure class="em-evidence"><img srcset="images/hero-law-firms-mobile.webp?v=2 800w, images/hero-law-firms.webp?v=2 1536w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-law-firms.webp?v=2" alt="A law firm's offices, stone facade and a street-level entrance" fetchpriority="high" decoding="async" width="1536" height="1024"></figure>
     </div>
   </section>
 
@@ -190,6 +191,10 @@
         <h2>The Cloud AI Problem for Law Firms</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>In a proposed continuity exercise, counsel records the release decision and deadline for the incident lead. The next person knows who'll act, while the privileged analysis stays with counsel.</p>
+          <p><a href="/attorney-client-privilege-ai-risk.html">Review the privilege and custody guide</a></p>
+        </div>
         <p class="body-lg">Paste a client contract into a cloud AI tool and it&#39;s on a third party&#39;s servers, under their terms instead of your engagement letter. <a href="attorney-client-privilege-ai-risk.html" class="clr-copper">ABA Formal Opinion 512</a> puts the vetting of every AI vendor on you. On your own server the prompts don&#39;t leave the building, and it&#39;ll run with no internet at all.</p>
       </div>
     </div>
@@ -267,6 +272,7 @@
         <span class="section-badge">Cost Comparison</span>
         <h2>Cloud AI vs. an On-Premise Deployment for a 10-Attorney Firm</h2>
       </div>
+      <p class="body-lg">When reviewing any deployment, ask who can reach the firm's privileged work and whether a separate release record can carry only what the incident lead needs.</p>
       <div class="table-wrapper fade-in">
         <table>
           <thead>
@@ -346,6 +352,7 @@
           <div class="risk-icon"><img src="images/icons/attorney-client-priv-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h4>Does cloud AI waive attorney-client privilege?</h4>
           <p>Not automatically. Opinion 512 lets lawyers use it, but the vetting and the client consent are yours, and every cloud vendor&#39;s another review.</p>
+          <p>The public handoff doesn't carry the privileged legal analysis. Counsel decides what the team can share and what's reserved for legal review.</p>
         </div>
         <div class="risk-card">
           <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
@@ -417,7 +424,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Keep Client Data Where It Belongs?</h2>
-      <p class="cta-sub-wrap">Tell us what your firm runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Bring the next deadline and the person who'll authorize a release. We'll start with those two decisions.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

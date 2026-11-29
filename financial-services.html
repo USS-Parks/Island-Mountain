@@ -83,7 +83,7 @@
         "name": "Do GLBA, PCI DSS or Reg S-P ban cloud AI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Each makes every vendor in the data path yours to document, and fewer vendors means less to defend at an exam."
+          "text": "No. Each makes every vendor in the data path yours to document, and fewer vendors means less to defend at an exam. Keep continuity status separate from the records your privacy and security teams have to govern. Confirm who's allowed to send each kind of update."
         }
       },
       {
@@ -122,14 +122,12 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo">
-    <img srcset="images/hero-financial-services-mobile.webp?v=2 800w, images/hero-financial-services.webp?v=2 1448w" sizes="100vw" src="images/hero-financial-services.webp?v=2" alt="Meridian Trust, a downtown financial institution building on a street corner" fetchpriority="high" decoding="async" width="1448" height="1086">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -166,11 +164,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Financial Services</span>
-      <h1>Your Customers' Financial Data Doesn't Belong on Someone Else's Server</h1>
-      <p>Every cloud AI prompt hands non-public customer data to a third party, and GLBA, the SEC and FINRA put it under your control. We&#39;ll build the agents, orchestration and models on your hardware instead.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for financial services</span>
+        <h1>Your Customers' Financial Data Doesn't Belong on Someone Else's Server</h1>
+        <p>The branch continuity lead's deciding which services can stay open during a disruption. A regional partner needs hours, access and a contact. The customer records stay on the bank's approved channels.</p>
+      </div>
+      <figure class="em-evidence"><img srcset="images/hero-financial-services-mobile.webp?v=2 800w, images/hero-financial-services.webp?v=2 1448w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-financial-services.webp?v=2" alt="Meridian Trust, a downtown financial institution building on a street corner" fetchpriority="high" decoding="async" width="1448" height="1086"></figure>
     </div>
   </section>
 
@@ -187,6 +188,10 @@
         <h2>The Cloud AI Problem for Financial Institutions</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>Run an exercise with the branch on limited power. The lead sends the regional partner an agreed service update, with who's making the next decision and when it'll be made.</p>
+          <p><a href="/forward-deployed-ai-engineering.html">Plan a branch continuity rehearsal</a></p>
+        </div>
         <p class="body-lg">Cloud AI puts NPI on a third party&#39;s servers. GLBA makes you oversee that vendor under the Interagency Guidelines, NCUA Part 748 or the FTC Safeguards Rule; PCI DSS v4.0.1 pulls it into card-data scope; amended Reg S-P has you contract for its breach notice within 72 hours. On your own hardware NPI stays put, and it&#39;ll run air-gapped.</p>
       </div>
     </div>
@@ -263,6 +268,7 @@
         <span class="section-badge">Cost Comparison</span>
         <h2>Cloud AI vs. an On-Premise Deployment for a Mid-Size Financial Institution</h2>
       </div>
+      <p class="body-lg">Compare systems by what the continuity lead can reach during an outage and who'll review access to customer information.</p>
       <div class="table-wrapper fade-in">
         <table>
           <thead>
@@ -347,6 +353,7 @@
           <div class="risk-icon"><img src="images/icons/local-ai-inference-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h4>Do GLBA, PCI DSS or Reg S-P ban cloud AI?</h4>
           <p>No. Each makes every vendor in the data path yours to document, and fewer vendors means less to defend at an exam.</p>
+          <p>Keep continuity status separate from the records your privacy and security teams have to govern. Confirm who's allowed to send each kind of update.</p>
         </div>
         <div class="risk-card">
           <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
@@ -419,7 +426,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Keep Customer Data Where It Belongs?</h2>
-      <p class="cta-sub-wrap">Tell us what your institution runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Bring the branch lead who'll decide what stays open, and the regional desk that'll take the call.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

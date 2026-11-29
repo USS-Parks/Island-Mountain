@@ -88,7 +88,7 @@
         "name": "Does cloud AI create ITAR export risk?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It can. If a provider's infrastructure is reachable by foreign nationals or sits outside the US, processing ITAR technical data may be an unauthorized export under 22 CFR 120-130."
+          "text": "It can. If a provider's infrastructure is reachable by foreign nationals or sits outside the US, processing ITAR technical data may be an unauthorized export under 22 CFR 120-130. Set the approval point before you share information with local partners. The facility status they receive follows the program's release rules."
         }
       },
       {
@@ -126,14 +126,12 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo hero-photo--lit">
-    <img srcset="images/hero-defense-contractors-mobile.webp?v=2 800w, images/hero-defense-contractors.webp?v=2 1535w" sizes="100vw" src="images/hero-defense-contractors.webp?v=2" alt="A defense contractor's headquarters at dusk, US flag at the entrance" fetchpriority="high" decoding="async" width="1535" height="1024">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -170,11 +168,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Defense Contractors</span>
-      <h1>CUI and ITAR Require Infrastructure You Control</h1>
-      <p>Commercial cloud AI APIs aren&#39;t built for CUI handling or ITAR export controls. We&#39;ll build the agents, orchestration and models inside your enclave, and controlled data never leaves hardware you own.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for defense contractors</span>
+        <h1>CUI and ITAR Require Infrastructure You Control</h1>
+        <p>The facility continuity manager's preparing a status report for local responders. They'll need to know whether the entrance is open and when to expect another update. The program's controlled annex stays in its approved environment.</p>
+      </div>
+      <figure class="em-evidence"><img srcset="images/hero-defense-contractors-mobile.webp?v=2 800w, images/hero-defense-contractors.webp?v=2 1535w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-defense-contractors.webp?v=2" alt="A defense contractor's headquarters at dusk, US flag at the entrance" fetchpriority="high" decoding="async" width="1535" height="1024"></figure>
     </div>
   </section>
 
@@ -191,6 +192,10 @@
         <h2>The Cloud AI Problem for Defense Contractors</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>In a facility exercise, the program's designated reviewer approves the shareable status before the continuity manager hands it over. The jurisdiction knows when the next update's due and who'll send it.</p>
+          <p><a href="/itar-cmmc-ai-infrastructure.html">Read the controlled-data infrastructure guide</a></p>
+        </div>
         <p class="body-lg">Send a proposal touching CUI to a cloud AI service and it lands on infrastructure you don&#39;t control. <a href="itar-cmmc-ai-infrastructure.html" class="clr-copper">DFARS 252.204-7012</a> wants any cloud holding it at FedRAMP Moderate or equivalent, and most AI APIs don&#39;t offer that. On hardware you own, the CUI stays on your network and the system runs <a href="air-gapped-ai-inference.html" class="clr-copper">air-gapped</a>.</p>
       </div>
     </div>
@@ -268,6 +273,7 @@
         <span class="section-badge">Comparison</span>
         <h2>Cloud AI vs. an On-Premise Deployment for Defense Contractors</h2>
       </div>
+      <p class="body-lg">Ask which records the partner liaison can see and how the designated reviewer can check a proposed release against the program's controls.</p>
       <div class="table-wrapper fade-in">
         <table>
           <thead>
@@ -348,6 +354,7 @@
           <div class="risk-icon"><img src="images/icons/itarr-cmmc-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h4>Does cloud AI create ITAR export risk?</h4>
           <p>It can. If a provider&#39;s infrastructure is reachable by foreign nationals or sits outside the US, processing ITAR technical data may be an unauthorized export under 22 CFR 120-130.</p>
+          <p>Set the approval point before you share information with local partners. The facility status they receive follows the program's release rules.</p>
         </div>
         <div class="risk-card">
           <div class="risk-icon"><img src="images/icons/compliance-evidence-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
@@ -419,7 +426,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Talk About Compliant AI Infrastructure?</h2>
-      <p class="cta-sub-wrap">Tell us what your program runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Bring the continuity manager and the reviewer who'll sign the release. We'll scope the exercise at that boundary.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>

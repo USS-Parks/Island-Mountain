@@ -83,7 +83,7 @@
         "name": "Does cloud AI risk my unpublished research data?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Third-party processing muddies provenance at patent filing, and under 21 CFR Part 11, IRB protocols or GxP it's a regulatory complication too."
+          "text": "Yes. Third-party processing muddies provenance at patent filing, and under 21 CFR Part 11, IRB protocols or GxP it's a regulatory complication too. Decide which outage details the campus can act on without seeing the underlying research, and who's responsible for the custody record."
         }
       },
       {
@@ -121,14 +121,12 @@
   }
   </script>
   <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/em-service.css">
 </head>
 <body>
 
 
   <!-- Hero background photo -->
-  <div class="hero-photo hero-photo--lit">
-    <img srcset="images/hero-research-labs-mobile.webp?v=2 800w, images/hero-research-labs.webp?v=2 1536w" sizes="100vw" src="images/hero-research-labs.webp?v=2" alt="A research laboratory building, glass atrium under an open sky" fetchpriority="high" decoding="async" width="1536" height="1024">
-  </div>
 
   <!-- Navbar -->
   <nav class="navbar">
@@ -165,11 +163,14 @@
   </div>
 
   <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Local AI for Research Labs</span>
-      <h1>Your Data, Your Models, Your Publication Timeline</h1>
-      <p>Unpublished research run through a cloud API is data you&#39;ve handed to a third party before you&#39;ve published a word. We&#39;ll build agents and models on your hardware, and that data never leaves the building.</p>
+  <section class="em-service-hero">
+    <div class="container em-service-grid">
+      <div>
+        <span class="hero-badge">Emergency management for research labs</span>
+        <h1>Your Data, Your Models, Your Publication Timeline</h1>
+        <p>When the building loses power, the lab manager needs to know what equipment can shut down and who's taking custody of samples and research material. Campus emergency management needs the power requirement and a contact.</p>
+      </div>
+      <figure class="em-evidence"><img srcset="images/hero-research-labs-mobile.webp?v=2 800w, images/hero-research-labs.webp?v=2 1536w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-research-labs.webp?v=2" alt="A research laboratory building, glass atrium under an open sky" fetchpriority="high" decoding="async" width="1536" height="1024"></figure>
     </div>
   </section>
 
@@ -186,6 +187,10 @@
         <h2>The Cloud AI Problem for Research Institutions</h2>
       </div>
       <div class="fade-in content-narrow">
+        <div class="em-service-choice">
+          <p>In a proposed outage exercise, the lab manager hands the campus EOC an equipment status and a restoration priority. The lab keeps its own custody record and confirms when the next update's due.</p>
+          <p><a href="/forward-deployed-ai-engineering.html">Scope a campus and lab continuity exercise</a></p>
+        </div>
         <p class="body-lg">Unpublished data on a provider&#39;s servers is a leak question that gets harder to dismiss the day a competing lab publishes first. NIH, NSF and DoD data management plans also ask where grant-funded data gets processed. On your own server the data stays on your network, there&#39;s no rate limit or token meter, and it&#39;ll run air-gapped.</p>
       </div>
     </div>
@@ -262,6 +267,7 @@
         <span class="section-badge">Cost Comparison</span>
         <h2>Cloud AI vs. an On-Premise Deployment</h2>
       </div>
+      <p class="body-lg">Ask which equipment and custody notes won't be reachable during an outage, and how it'll keep unpublished material within the approved research environment.</p>
       <div class="table-wrapper fade-in">
         <table>
           <thead>
@@ -346,6 +352,7 @@
           <div class="risk-icon"><img src="images/icons/itarr-cmmc-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h4>Does cloud AI risk my unpublished research data?</h4>
           <p>Yes. Third-party processing muddies provenance at patent filing, and under 21 CFR Part 11, IRB protocols or GxP it&#39;s a regulatory complication too.</p>
+          <p>Decide which outage details the campus can act on without seeing the underlying research, and who's responsible for the custody record.</p>
         </div>
         <div class="risk-card">
           <div class="risk-icon"><img src="images/ic-default-access.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
@@ -370,7 +377,7 @@
   <section class="section section-darker text-center">
     <div class="container fade-in">
       <h2>Ready to Keep Your Research Data In-House?</h2>
-      <p class="cta-sub-wrap">Tell us what your lab runs on and what it can't afford to lose. We'll tell you what we'd build, and what we'd lock down first.</p>
+      <p class="cta-sub-wrap">Bring your equipment lead and the campus desk that'll arrange restoration. We'll map the handoff with both of them.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>
