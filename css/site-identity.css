@@ -23,8 +23,8 @@
   overflow: hidden;
 }
 
-/* Show the emblem from the lockup beside the existing live wordmark. */
-.site-emblem img {
+/* Crop the transparent logo to its circular emblem in both placements. */
+:is(.site-emblem, .site-signature-panel) img {
   position: absolute;
   top: -2%;
   left: 50%;
@@ -35,18 +35,12 @@
 }
 
 .site-signature-panel {
-  display: inline-block;
-  max-width: 100%;
-  margin: 0 0 16px;
-  padding: 8px;
-  background: var(--text-light, #f1f5f9);
-  border-radius: var(--border-radius, 12px);
-}
-
-.site-signature-panel img {
   display: block;
-  width: min(240px, 100%);
-  height: auto;
+  position: relative;
+  width: min(160px, 100%);
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin: 0 0 16px;
 }
 
 .site-route {
