@@ -28,8 +28,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-07-25">
-  <title>Field Notes on Emergency Management and Engineering | Island Mountain</title>
-  <meta name="description" content="Start with Island Mountain&#x27;s Doctrine, institutional knowledge and an exercise handoff, then browse the original technical and practice articles.">
+  <title>Broadwing EOC field notes | Island Mountain</title>
+  <meta name="description" content="Field notes on how emergency teams use Broadwing to verify reports, brief the next shift and prepare to work offline.">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=4">
@@ -60,18 +60,18 @@
   <link rel="canonical" href="https://islandmountain.io/blog.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Field Notes on Emergency Management and Engineering | Island Mountain">
-  <meta property="og:description" content="Start with Island Mountain&#x27;s Doctrine, institutional knowledge and an exercise handoff, then browse the original technical and practice articles.">
+  <meta property="og:title" content="Broadwing EOC field notes | Island Mountain">
+  <meta property="og:description" content="Field notes on how emergency teams use Broadwing to verify reports, brief the next shift and prepare to work offline.">
   <meta property="og:url" content="https://islandmountain.io/blog.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/hero-blog.webp">
+  <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s23.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Field Notes on Emergency Management and Engineering | Island Mountain">
-  <meta name="twitter:description" content="Start with Island Mountain&#x27;s Doctrine, institutional knowledge and an exercise handoff, then browse the original technical and practice articles.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/hero-blog.webp">
+  <meta name="twitter:title" content="Broadwing EOC field notes | Island Mountain">
+  <meta name="twitter:description" content="Field notes on how emergency teams use Broadwing to verify reports, brief the next shift and prepare to work offline.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s23.webp">
 
   <!-- Blog Schema -->
   <script type="application/ld+json">
@@ -87,7 +87,7 @@
       "url": "https://islandmountain.io",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://islandmountain.io/images/hero-blog.webp?v=3"
+        "url": "https://islandmountain.io/images/broadwing/broadwing-eoc-s23.webp"
       }
     }
   }
@@ -263,13 +263,13 @@
 }
 </script>
   <link rel="stylesheet" href="/css/site-identity.css?v=2">
+  <link rel="stylesheet" href="/css/em-service.css?v=3">
 </head>
 <body>
 
 
-  <!-- Hero background photo -->
-  <div class="hero-photo">
-    <img srcset="images/hero-blog-mobile.webp?v=3 800w, images/hero-blog.webp?v=3 1915w" sizes="100vw" src="images/hero-blog.webp?v=3" alt="Working at a laptop after dark, city lights and the bay through the window" fetchpriority="high" decoding="async" width="1915" height="897">
+  <div class="em-fixed-backdrop" aria-hidden="true">
+    <img src="/images/broadwing/broadwing-eoc-s23.webp" srcset="/images/broadwing/broadwing-eoc-s23-960.webp 960w, /images/broadwing/broadwing-eoc-s23.webp 1917w" sizes="100vw" width="1917" height="1078" alt="" fetchpriority="high" decoding="async">
   </div>
 
   <!-- Navbar -->
@@ -307,32 +307,48 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <!-- Hero -->
-  <section class="hero hero-page">
-    <div class="hero-inner">
-      <span class="hero-badge">Basho&#39;s Pond</span>
-      <h1>The Island Mountain Blog</h1>
-      <p class="blog-subtitle">Field notes for the team that's preparing an exercise, handing a report over or keeping records it may have to defend later.</p>
+  <section class="em-service-hero em-backdrop-hero">
+    <div class="container">
+      <div class="em-service-choice">
+        <h1>Broadwing EOC field notes</h1>
+        <p>Read how an emergency team can use Broadwing to check a field report, brief the incoming shift and plan for a network outage.</p>
+        <div class="em-topic-links">
+          <a class="btn btn-primary" href="#broadwing-field-notes">Read the field notes</a>
+          <a class="btn btn-secondary" href="#technical-archive">Browse the technical archive</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-dark">
+  <section class="section section-dark em-resource-section" id="broadwing-field-notes">
     <div class="container">
-      <p>Start with the Doctrine, then see what a team can lose when the person who knows the work leaves. From there, try a handoff you'll have to run again.</p>
-      <ul>
-        <li><a href="/blog/the-island-mountain-doctrine.html">Read the distilled Island Mountain Doctrine</a></li>
-        <li><a href="/blog/capturing-institutional-knowledge-without-surveillance.html">Preserve institutional knowledge</a></li>
-        <li><a href="/blog/a-deployment-should-have-an-ending.html">Read the deployment handoff</a> or <a href="/broadwing-eoc/download.html#exercise-brief">try the exercise brief</a></li>
-        <li><a href="/blog/surveillance-expertise-is-institutional-memory.html">Read Surveillance Expertise Is Institutional Memory</a></li>
-      </ul>
+      <div class="section-header"><h2>From the incident desk</h2></div>
+      <div class="card-grid card-grid-3">
+        <article class="card">
+          <h3>Brief a road closure the next shift can verify</h3>
+          <p>In the simulated Caballero Fire, the hospital liaison needs to know which part of SR-27 is closed. Open the Broadwing record, check both endpoints and read back the update time and source.</p>
+          <a href="/broadwing-eoc/download.html#exercise-brief">Work through the SR-27 example</a>
+        </article>
+        <article class="card">
+          <h3>Give the incoming shift a decision to trace</h3>
+          <p>Have the incoming planning chief find one open item on the board and trace it to the field report. During the debrief, assign someone to fix the first gap they hit and set a date to try again.</p>
+          <a href="/forward-deployed-ai-engineering.html">See how a Broadwing handoff is rehearsed</a>
+        </article>
+        <article class="card">
+          <h3>Test what stays reachable when internet drops</h3>
+          <p>Load local maps ahead of time, keep the host and local network up, then ask a partner desk to open a report. Write down which outside feeds or notifications need their own connection.</p>
+          <a href="/resources.html#get-started">Prepare a local map and host</a>
+        </article>
+      </div>
+      <p class="mt-16">For the reasoning behind the field notes, read <a href="/blog/the-island-mountain-doctrine.html">the distilled Doctrine</a>, <a href="/blog/capturing-institutional-knowledge-without-surveillance.html">the piece on institutional knowledge</a> and <a href="/blog/a-deployment-should-have-an-ending.html">the deployment handoff</a>.</p>
     </div>
   </section>
 
   <!-- Pinned: agent security -->
-  <section class="section section-first">
+  <section class="section section-dark em-resource-section" id="technical-archive">
     <div class="container">
       <div class="section-header">
-        <h2>Start here: agent security</h2>
+        <h2>Technical archive</h2>
       </div>
       <div class="blog-grid fade-in">
         <div class="blog-card beam-card">
@@ -973,8 +989,8 @@
   <!-- CTA -->
   <section class="section section-darker text-center">
     <div class="container fade-in">
-      <h2>Have a Question This Blog Doesn't Answer?</h2>
-      <p class="cta-sub-wrap">Tell us whose desk the work runs through and what hurts about it. We'll give you a straight answer about whether we can help.</p>
+      <h2>Have a Broadwing question for your team?</h2>
+      <p class="cta-sub-wrap">Bring the workflow you want to practice, the desks involved and where the handoff gets stuck.</p>
       <div class="btn-group">
         <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
         <a href="faq.html" class="btn btn-secondary">See the FAQ</a>

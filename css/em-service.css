@@ -103,3 +103,38 @@
   .about-team-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .about-team-intro img { width: min(6.5rem, 100%); }
 }
+
+body:has(> .em-fixed-backdrop) { isolation: isolate; }
+.em-fixed-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--primary-dark);
+}
+.em-fixed-backdrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.em-fixed-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--hero-shade-edge), color-mix(in srgb, var(--primary-dark) 74%, transparent) 42%, var(--hero-shade-edge));
+}
+.em-service-hero.em-backdrop-hero { background: transparent; }
+.em-backdrop-hero .em-service-choice {
+  max-width: 42rem;
+  padding: clamp(20px, 4vw, 40px);
+}
+.em-backdrop-hero h1 {
+  font-size: clamp(2rem, 3.6vw, 3.45rem);
+  margin: 0 0 0.45em;
+}
+.em-backdrop-hero .btn { text-decoration: none; }
+.em-reference-maps { margin-top: 32px; }
+#claim-slot { scroll-margin-top: calc(var(--nav-height) + 16px); }

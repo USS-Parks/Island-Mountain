@@ -29,8 +29,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-07-04">
-  <title>Broadwing and Emergency Management FAQs | Island Mountain</title>
-  <meta name="description" content="Find who Broadwing serves, how you'll try an exercise, what works on the local network and when to discuss deployment support.">
+  <title>Broadwing EOC FAQ | Island Mountain</title>
+  <meta name="description" content="Find out how to install Broadwing, run a training exercise, use operational records, work offline and coordinate with partner jurisdictions.">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=4">
@@ -48,18 +48,18 @@
   <link rel="canonical" href="https://islandmountain.io/faq.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Broadwing and Emergency Management FAQs | Island Mountain">
-  <meta property="og:description" content="Find who Broadwing serves, how you'll try an exercise, what works on the local network and when to discuss deployment support.">
+  <meta property="og:title" content="Broadwing EOC FAQ | Island Mountain">
+  <meta property="og:description" content="Find out how to install Broadwing, run a training exercise, use operational records, work offline and coordinate with partner jurisdictions.">
   <meta property="og:url" content="https://islandmountain.io/faq.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/summit-shot5.webp">
+  <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s32.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Broadwing and Emergency Management FAQs | Island Mountain">
-  <meta name="twitter:description" content="Find who Broadwing serves, how you'll try an exercise, what works on the local network and when to discuss deployment support.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/summit-shot5.webp">
+  <meta name="twitter:title" content="Broadwing EOC FAQ | Island Mountain">
+  <meta name="twitter:description" content="Find out how to install Broadwing, run a training exercise, use operational records, work offline and coordinate with partner jurisdictions.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s32.webp">
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
@@ -113,6 +113,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "If you’re still deciding who updates the map or briefs the incoming shift, bring those desks to a scoping call. We’ll agree on the exercise, staff onboarding and the debrief before we plan the engagement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do I find help in Broadwing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Press F1 on the screen you're using to open that chapter of the manual. You'll find additional examples in the Broadwing resources."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can partner agencies work from the same incident?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With federation configured, jurisdictions can share an incident while keeping their own servers. Decide which boards and records each partner can share before the activation."
         }
       },
       {
@@ -287,11 +303,6 @@
      Body MUST stay transparent (the site default) so the z-index:-1 backdrop is
      not painted over; the dark base is a fallback on the backdrop itself. */
   body.faq-aurora{ background:transparent; }
-  .faq-backdrop{ position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:#070c16 url('images/summit-shot5.webp') center 28% / cover no-repeat; }
-  .faq-backdrop::after{ content:''; position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(8,13,24,.50) 0%, rgba(8,13,24,.68) 55%, rgba(8,13,24,.80) 100%); }
-  @media (max-width:600px){ .faq-backdrop{ background-position:56% 26%; } }
 
   /* Hero + section bands go translucent so the fixed backdrop persists through the scroll */
   .faq-aurora .au-hero{ background:linear-gradient(180deg, rgba(8,13,24,.42) 0%, rgba(8,13,24,.12) 45%, rgba(8,13,24,.55) 100%); }
@@ -339,15 +350,12 @@
   .faq-final .cta-subtitle{ margin-top:22px; }
   </style>
   <link rel="stylesheet" href="/css/site-identity.css?v=2">
-  <link rel="stylesheet" href="/css/em-service.css?v=2">
-<style>
-  .faq-aurora .em-service-hero { background: var(--primary-dark); }
-  .eoc-faq #broadwing-questions { margin-inline: 0; }
-  .eoc-faq #broadwing-questions dd { margin: 0; padding: 0 0 20px; }
-  .eoc-faq #broadwing-questions p { margin-top: 6px; }
-  </style>
+  <link rel="stylesheet" href="/css/em-service.css?v=3">
 </head>
 <body class="faq-aurora">
+  <div class="em-fixed-backdrop" aria-hidden="true">
+    <img src="/images/broadwing/broadwing-eoc-s32.webp" srcset="/images/broadwing/broadwing-eoc-s32-960.webp 960w, /images/broadwing/broadwing-eoc-s32.webp 1917w" sizes="100vw" width="1917" height="1078" alt="" fetchpriority="high" decoding="async">
+  </div>
 
 
   <!-- Navbar -->
@@ -385,20 +393,22 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <section class="em-service-hero">
+  <section class="em-service-hero em-backdrop-hero">
     <div class="container">
-      <h1>Broadwing and local AI FAQ</h1>
-      <p>Find out how to get Broadwing, run an exercise or work through an internet outage. For on-site AI, start with the deployment and data custody questions.</p>
-      <nav class="em-topic-links" aria-label="FAQ topics">
-        <a class="btn btn-primary" href="#broadwing-questions">Broadwing and emergency management</a>
-        <a class="btn btn-secondary" href="#topics">Local AI and deployment</a>
-      </nav>
+      <div class="em-service-choice">
+        <h1>Broadwing EOC FAQ</h1>
+        <p>Find answers about installing Broadwing, working from the right incident mode and keeping your team's maps and reports available during an outage.</p>
+        <div class="em-topic-links">
+          <a class="btn btn-primary" href="#broadwing-questions">Find answers about Broadwing</a>
+          <a class="btn btn-secondary" href="/broadwing-eoc/download.html#downloads">Get Broadwing</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section section-dark em-resource-section" id="broadwing-questions">
     <div class="container">
-      <h2>Using Broadwing</h2>
+      <h2>Install, practice and operate</h2>
       <div class="card-grid">
         <article class="card">
           <h3>Who is Broadwing for?</h3>
@@ -424,6 +434,14 @@
           <h3>When should we bring in on-site support?</h3>
           <p>If you’re still deciding who updates the map or briefs the incoming shift, bring those desks to a <a href="/contact.html">scoping call</a>. We’ll agree on the exercise, staff onboarding and the debrief before we plan the engagement.</p>
         </article>
+        <article class="card">
+          <h3>Where do I find help in Broadwing?</h3>
+          <p>Press <kbd>F1</kbd> on the screen you're using to open that chapter of the manual. You'll find additional examples in the <a href="/resources.html">Broadwing resources</a>.</p>
+        </article>
+        <article class="card">
+          <h3>Can partner agencies work from the same incident?</h3>
+          <p>With federation configured, jurisdictions can share an incident while keeping their own servers. Decide which boards and records each partner can share before the activation.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -432,7 +450,7 @@
   <section class="au-section" id="topics">
     <div class="container">
       <span class="au-eyebrow-c au-reveal">Start Here</span>
-      <h2 class="au-h2 au-reveal">Local AI and deployment</h2>
+      <h2 class="au-h2 au-reveal">More questions about local AI</h2>
       <div class="faq-ways au-stagger">
         <div class="au-card beam-card" style="--i:0">
           <span class="au-ways-eyebrow">The Configuration</span>
