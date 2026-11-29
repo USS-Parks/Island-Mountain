@@ -962,3 +962,15 @@
     transition: none;
   }
 }
+
+.careers-page .career-eyebrow,
+.careers-page .career-breadcrumb a,
+.careers-page .career-filter-reset,
+.careers-page .nav-links a:hover,
+.careers-page .nav-links a[aria-current="page"],
+.careers-page main a[href^="mailto:"] {
+  color: var(--document-link);
+}
+.careers-page :is(.career-eyebrow, .career-breadcrumb li, .career-filter-reset) {
+  font-size: 1rem;
+}

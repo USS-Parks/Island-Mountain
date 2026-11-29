@@ -506,3 +506,24 @@ body::before {
     font-size: 1.15rem;
   }
 }
+
+body::before {
+  background-image:
+    linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 45%, var(--hero-shade-edge)),
+    url('../images/hero-blog.webp?v=3');
+}
+@media (max-width: 600px) {
+  body::before {
+    background-image:
+      linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 45%, var(--hero-shade-edge)),
+      url('../images/hero-blog-mobile.webp?v=3');
+  }
+}
+.article-body :is(p, li) { font-size: 1.125rem; line-height: 1.75; }
+.article-body .disclaimer { font-size: 1rem; }
+.article-meta :is(.article-date, .article-read-time), .article-author, .article-back {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.share-links span { color: var(--text-muted); font-size: 1rem; }

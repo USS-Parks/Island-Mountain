@@ -17,3 +17,46 @@
   .home-film-signature { gap:12px; padding:10px 14px; }
   .home-film-signature img { width:110px; height:110px; }
 }
+
+.hero-backdrop::after {
+  background: linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 54%, var(--hero-shade-edge));
+}
+.credo .credo-kicker {
+  background: var(--primary-dark);
+  color: var(--copper-light);
+  border-color: var(--copper-light);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+.credo .credo-card {
+  background: color-mix(in srgb, var(--text-light) 85%, var(--cc));
+  border: 1px solid var(--cc);
+  border-inline-start-width: 6px;
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--primary-dark) 75%, transparent);
+}
+.credo .credo-ic {
+  padding: clamp(6px, 1vw, 12px);
+  border-radius: var(--border-radius);
+  background: var(--primary-dark);
+}
+.credo .credo-ic img { width: clamp(56px, 8vw, 108px); height: auto; }
+.credo .credo-h1 {
+  color: var(--primary-dark);
+  text-transform: none;
+  line-height: 1.16;
+}
+.credo .credo-h1::after { background: var(--cc); }
+.home-film-signature {
+  background: var(--primary-dark);
+  flex-wrap: wrap;
+  font-size: 1.125rem;
+  text-align: center;
+}
+.home-film-signature img { width: min(10rem, 100%); height: auto; border-radius: 4px; }
+.home-film figcaption { font-size: 1rem; }
+@media (max-width: 600px) {
+  .credo .credo-kicker { padding-inline: 14px; max-width: 100%; }
+  .credo .credo-card { align-items: flex-start; }
+  .credo .credo-h1 { font-size: clamp(1.25rem, 5vw, 1.6rem); overflow-wrap: anywhere; }
+}

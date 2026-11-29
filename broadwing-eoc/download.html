@@ -43,7 +43,7 @@
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="../css/style.min.css?v=15">
+  <link rel="stylesheet" href="../css/style.min.css?v=16">
   <link rel="stylesheet" href="../css/aurora.min.css?v=13">
   <link rel="stylesheet" href="../icons/remixicon.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="../icons/remixicon.css"></noscript>
@@ -112,7 +112,7 @@
   .eoc-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 56px); text-align: left; }
   .eoc-intro p { margin: 14px 0; line-height: 1.6; }
   .eoc-signature { display: inline-block; background: var(--au-ink); border-radius: var(--border-radius); }
-  .eoc-signature img { display: block; width: 150px; height: 150px; }
+  .eoc-signature img { display: block; width: 164px; height: auto; border-radius: var(--border-radius-sm); }
   .eoc-intro .au-eyebrow-c { display: block; margin-top: 14px; }
   .eoc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
   .eoc-text-link { color: var(--copper-light); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
@@ -135,11 +135,11 @@
   .eoc-transcript p + p { margin-top: 1em; }
   @media (max-width: 760px) {
     .eoc-intro, .eoc-gallery-grid { grid-template-columns: minmax(0, 1fr); }
-    .eoc-signature img { width: 112px; height: 112px; }
+    .eoc-signature img { width: 132px; height: auto; }
     .eoc-dl { white-space: normal; padding-inline: 12px; }
   }
   </style>
-  <link rel="stylesheet" href="/css/site-identity.css">
+  <link rel="stylesheet" href="/css/site-identity.css?v=2">
 </head>
 <body>
   <nav class="navbar">
@@ -177,10 +177,10 @@
     <section class="eoc-hero">
       <div class="container eoc-intro">
         <div>
-          <div class="eoc-signature"><img src="/images/broadwing/broadwing-signature.webp" alt="Broadwing" width="512" height="512"></div>
+          <div class="eoc-signature"><img src="/images/broadwing/broadwing-hawk-navy.webp" alt="" width="480" height="266"></div>
           <span class="au-eyebrow-c">Emergency operations software</span>
           <h1 class="eoc-h1">Broadwing EOC</h1>
-          <p>Try a Broadwing exercise with two shelters asking for the last bus. Let the players decide who gets it and see what the next shift can reconstruct from their notes.</p>
+          <p>Broadwing EOC is Emergency Operations Center software for Local Governments, Tribal Nations, Health &amp; Human Services facilities, NGOs, and Higher Education campuses.</p>
           <p>In <strong>Training &amp; Exercise</strong>, the bus request and its incident are simulated. When you're handling a real activation, sign in to <strong>Real-life Operational</strong>. That's where your organization's own reports and requests go.</p>
           <div class="eoc-actions">
             <a class="btn btn-primary" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">Get it from the Microsoft Store</a>
@@ -200,7 +200,7 @@
       <div class="container eoc-narrow">
         <h2 id="watch-title">Watch Broadwing</h2>
         <video aria-labelledby="watch-title" controls playsinline preload="none" poster="/images/broadwing/broadwing-film-poster.webp" width="960" height="540">
-          <source src="/video/broadwing-eoc.mp4" type="video/mp4">
+          <source src="/video/broadwing-eoc.mp4?v=2" type="video/mp4">
           <track kind="captions" src="/video/broadwing-eoc.en.vtt" srclang="en" label="English" default>
           <a href="/video/broadwing-eoc.mp4">Download the Broadwing film</a>
         </video>
@@ -221,7 +221,7 @@
     <section class="eoc-section" id="downloads">
       <div class="container eoc-narrow">
         <span class="au-eyebrow-c">Windows direct download</span>
-        <h2 class="eoc-h2">v3.7.0</h2>
+        <h2 class="eoc-h2">v4.0.1</h2>
         <div class="eoc-card">
           <div class="eoc-file">
             <h2 class="eoc-file-title">Microsoft Store</h2>
@@ -230,14 +230,14 @@
           </div>
           <div class="eoc-file">
             <h2 class="eoc-file-title">Windows installer</h2>
-            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing%20EOC%20v3.7.0.exe" download><i class="ri-download-cloud-line" aria-hidden="true"></i> Download Windows installer (.exe)</a>
+            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing%20EOC%20v4.0.1.exe" download><i class="ri-download-cloud-line" aria-hidden="true"></i> Download Windows installer (.exe)</a>
             <dl class="eoc-meta">
               <dt>File</dt>
-              <dd>Broadwing EOC v3.7.0.exe</dd>
+              <dd>Broadwing EOC v4.0.1.exe</dd>
               <dt>Size</dt>
-              <dd>1,870,360,216 bytes</dd>
+              <dd>2,056,233,968 bytes</dd>
               <dt>SHA-256</dt>
-              <dd class="eoc-hash">BAA4554A2DF370FDB97BF75D622B15C461C8739727631DF2A258BA2030508385</dd>
+              <dd class="eoc-hash">F0A1E46AF176BAD2EF071A96ED94EF41C965DB7F1921FDFC9BB2FAD297140A3F</dd>
             </dl>
           </div>
           <div class="eoc-file">
@@ -261,6 +261,16 @@
             <p class="eoc-file-note">Load the maps your team will need before the exercise or activation.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="eoc-section" id="about-broadwing">
+      <div class="container eoc-narrow eoc-notes">
+        <h2>What you can do in Broadwing</h2>
+        <p>Open Training &amp; Exercise to practice an incident from a Command or General Staff position. In Real-life Operational, staff sign in to work from your organization’s incident records. Broadwing runs with its own database on a Windows or Mac computer you control. Preload the maps, imagery and elevation data to work on your local network during an outage. External feeds and notifications depend on connectivity.</p>
+        <p>Build an incident board, open ICS job aids and forms, and prepare Incident Action Plans. The common operating picture combines 3D terrain and role-colored buildings with incident data. Download exercise maps by county or incident, then track resources, damage assessments, situation reports and Community Lifelines against the same map.</p>
+        <p>Staff can use ICS section and unit messaging channels, direct messages and standing meeting rooms. With federation configured, jurisdictions can share an incident while keeping their own servers. Broadwing exchanges data in CAP, EDXL, CoT, HAVE and GeoJSON.</p>
+        <p>Press F1 on any screen to open the relevant chapter of the manual. Broadwing is released under the Apache License 2.0. <a class="eoc-text-link" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">View the Microsoft Store listing</a>.</p>
       </div>
     </section>
 
@@ -467,7 +477,7 @@
           <div class="eoc-step">
             <h3><i class="ri-shield-check-line" aria-hidden="true"></i> Verify the download</h3>
             <p>Open PowerShell in the folder you saved it to and run the line below, with the file name of whatever you downloaded. The output has to match that file's SHA-256 above, character for character.</p>
-            <code class="eoc-code">Get-FileHash '.\Broadwing EOC v3.7.0.exe' -Algorithm SHA256</code>
+            <code class="eoc-code">Get-FileHash '.\Broadwing EOC v4.0.1.exe' -Algorithm SHA256</code>
             <p class="eoc-step-alt">On a Mac, in Terminal:</p>
             <code class="eoc-code">shasum -a 256 Open-Source-EOC-2.5.2-macOS-unsigned.dmg</code>
           </div>

@@ -2430,3 +2430,95 @@ a.risk-card--link:hover {
 .footer-links--split{columns:2;column-gap:24px}
 .footer-links--split li{break-inside:avoid}
 @media (min-width:993px){.footer-grid--verticals{grid-template-columns:1.8fr 1.2fr 1.8fr 1.2fr}}
+
+/* Keep reading and action text legible over both photos and dark surfaces. */
+html:root {
+  --document-link: color-mix(in srgb, var(--copper-darker) 70%, var(--text-dark));
+  --text-muted: var(--slate-300);
+  --au-muted: var(--slate-300);
+  --hero-shade: color-mix(in srgb, var(--primary-dark) 81%, transparent);
+  --hero-shade-edge: color-mix(in srgb, var(--primary-dark) 94%, transparent);
+  font-size: 100%;
+  background: var(--primary-dark);
+}
+
+body { font-size: 1.125rem; }
+body .navbar { background: var(--primary-dark); }
+body .hero-photo::after {
+  background: linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 45%, var(--hero-shade-edge));
+}
+
+.nav-links > li > a { font-size: 1rem; }
+.nav-links .nav-dropdown-menu a { font-size: 0.95rem; }
+.hamburger { min-width: 44px; min-height: 44px; justify-content: center; }
+@media (max-width: 1320px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+body :is(.nav-cta, .btn-primary),
+body :is(.nav-cta, .btn-primary):hover {
+  color: var(--primary-dark) !important;
+  -webkit-text-fill-color: var(--primary-dark) !important;
+}
+body .btn-primary {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper));
+}
+body :is(.hero, .hero-page) .btn-secondary,
+body .btn-secondary {
+  background: var(--primary-dark);
+  border: 1px solid var(--slate-400);
+  color: var(--text-light);
+}
+body .btn-secondary:hover,
+body .btn-secondary:focus-visible {
+  background: var(--secondary-dark);
+  border-color: var(--copper-light);
+  color: var(--copper-light);
+}
+
+body :is(.hero-badge, .section-badge, .au-badge, .feature-tag, .article-tag) {
+  background: var(--primary-dark);
+  border: 1px solid var(--slate-400);
+  color: var(--copper-light);
+  font-size: 0.95rem;
+  letter-spacing: 0.045em;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+:where(p, dd, figcaption, .article-body li) > a:not(.btn, .nav-cta, .article-back, .blog-rail-btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+body :is(.section-header, .card, .risk-card, .au-card, .info-panel) p,
+body :is(.body-md, .muted-body, .body-lg, .hero-page p) {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+body :is(.breadcrumb, .breadcrumb-list, .cta-subtitle, .role-label) {
+  font-size: 1rem;
+}
+body .footer :is(h3, .footer-links a, .footer-brand p, .footer-bottom p, .au-legal, .au-linkfarm a, .au-legallinks a),
+body .footer.au-footer .footer-brand p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+body .footer :is(h3, .footer-links a:hover, .au-linkfarm a:hover, .au-legallinks a:hover) {
+  color: var(--text-light);
+}
+body :is(.breadcrumb span, .breadcrumb-list [aria-current="page"]) { color: var(--text-muted); }
+body .table-wrapper :is(th, td) { font-size: 1rem; }
+body .footer a { overflow-wrap: anywhere; }
+body .footer .footer-links--split {
+  columns: 1;
+}
+@media (min-width: 1440px) {
+  body .footer .footer-links--split { columns: 2; }
+}

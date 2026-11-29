@@ -88,3 +88,19 @@ body .eoc-hero {
     margin-right: 18px;
   }
 }
+
+.careers-page .site-identity { color: var(--careers-ink); }
+
+body .eoc-sub { font-size: 1.125rem; }
+body :is(.eoc-file-note, .eoc-meta, .eoc-step p, .eoc-gallery figcaption, .eoc-intro figcaption, .eoc-hash) {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+body .eoc-dl { flex-wrap: wrap; }
+
+body :is(.blog-rail-tag, .blog-card-tag) {
+  color: var(--copper-light);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+body :is(.blog-rail-date, .blog-rail-excerpt, .blog-rail-read, .blog-card-read) { font-size: 1rem; }

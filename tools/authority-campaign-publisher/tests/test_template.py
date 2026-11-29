@@ -25,8 +25,8 @@ def test_extracted_template_preserves_canonical_shell(repository_root: Path) -> 
     assert "googletagmanager.com/gtag/js?id=G-R674E394D4" in template
     assert '<nav class="navbar">' in template
     assert '<footer class="footer au-footer">' in template
-    assert '../../../css/style.min.css?v=12' in template
-    assert '../../../css/blog.css?v=3' in template
+    assert '../../../css/style.min.css?v=16' in template
+    assert '../../../css/blog.css?v=4' in template
     assert '../../../js/chat-widget.min.js?v=4' in template
     assert '"@type": "BlogPosting"' in template
     assert '"@type": "BreadcrumbList"' in template

@@ -31,3 +31,75 @@
 @media (max-width: 760px) {
   .em-service-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.em-service-hero { background: var(--primary-dark); }
+.em-evidence figcaption { font-size: 1rem; }
+.em-service-choice { background: var(--card-bg-solid); border: 1px solid var(--card-border); }
+
+.em-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 0;
+}
+.em-topic-links .btn { padding: 10px 16px; }
+.em-resource-section { padding: clamp(44px, 5.5vw, 72px) 0; }
+.em-resource-section .section-header { margin-bottom: 32px; }
+.em-resource-section h2 { margin-bottom: 16px; }
+.em-resource-section .em-service-grid { align-items: start; }
+.em-resource-section .risk-card h3 { font-size: 1.2rem; margin-bottom: 0.5em; }
+:is(.em-resource-section, .faq-aurora .au-section)[id] { scroll-margin-top: calc(var(--nav-height) + 16px); }
+
+.about-team-hero {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(48px, 9vw, 128px);
+}
+.about-team-map {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 43%;
+}
+.about-team-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, var(--hero-shade-edge), transparent 34%, transparent 66%, var(--primary-dark));
+}
+.about-team-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 42rem;
+  padding: clamp(20px, 4vw, 36px);
+}
+.about-team-intro img { width: 100%; height: auto; border-radius: var(--border-radius-sm); }
+.about-team-intro h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+.about-team-intro .about-team-role { font-weight: 650; color: var(--copper-light); margin: 4px 0 16px; }
+
+.faq-aurora .faq-topics a {
+  background: var(--primary-dark);
+  border-color: var(--slate-400);
+  color: var(--text-light);
+  font-size: 1rem;
+}
+.faq-aurora .faq-topics a:hover { background: var(--secondary-dark); color: var(--copper-light); }
+.faq-aurora .faq-item { background: var(--card-bg-solid); }
+.faq-aurora .faq-answer p { font-size: 1.125rem; }
+.faq-aurora .faq-answer { padding-inline: clamp(16px, 4vw, 26px); }
+.faq-aurora .faq-item h3 { padding-inline: clamp(16px, 4vw, 26px); }
+.faq-aurora #broadwing-questions .card h3 { margin: 0 0 12px; }
+.faq-aurora #broadwing-questions .card p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .about-team-hero { padding-top: calc(var(--nav-height) + 124px); }
+  .about-team-map { height: 20rem; object-position: center 40%; }
+  .about-team-hero::after { height: 20rem; }
+  .about-team-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .about-team-intro img { width: min(6.5rem, 100%); }
+}

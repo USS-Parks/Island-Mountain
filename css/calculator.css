@@ -157,3 +157,20 @@
   .im-calc .imc-matrix .imc-dim{width:28%}
 }
 @media (prefers-reduced-motion:reduce){.im-calc .imc-a1,.im-calc .imc-a2{animation:none}}
+
+.im-calc {
+  --imc-muted: var(--slate-300);
+  --imc-dim: var(--slate-300);
+}
+.im-calc .imc-card { background: var(--card-bg-solid); }
+.im-calc :is(.imc-sub, .imc-steps button, .imc-temp .imc-lab, .imc-field label, .imc-field input, .imc-note, .imc-rows) {
+  font-size: 1rem;
+}
+.im-calc :is(.imc-steps, .imc-emailrow) { flex-wrap: wrap; }
+
+.im-calc :is(.imc-eyebrow, .imc-steps button .imc-k, .imc-presetline, .imc-reset, .imc-val, .imc-ticks,
+  .imc-dk, .imc-dv, .imc-tag, .imc-head, .imc-big small, .imc-caption, .imc-micro, .imc-matrix td, .imc-matrix th,
+  .imc-clab, .imc-legend, .imc-adv summary, .imc-btn, .imc-emailrow button) {
+  font-size: 0.95rem;
+}
+.im-calc .imc-ticks { flex-wrap: wrap; gap: 4px 10px; }

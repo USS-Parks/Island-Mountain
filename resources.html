@@ -33,7 +33,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="css/style.min.css?v=15">
+  <link rel="stylesheet" href="css/style.min.css?v=16">
   <link rel="stylesheet" href="css/card-nodes.min.css?v=3">
   <link rel="stylesheet" href="icons/remixicon.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="icons/remixicon.css"></noscript>
@@ -100,8 +100,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/css/site-identity.css">
-  <link rel="stylesheet" href="/css/em-service.css">
+  <link rel="stylesheet" href="/css/site-identity.css?v=2">
+  <link rel="stylesheet" href="/css/em-service.css?v=2">
 </head>
 <body>
 
@@ -141,21 +141,28 @@
   <section class="em-service-hero">
     <div class="container em-service-grid">
       <div>
-        <span class="hero-badge">Field references for emergency management</span>
-        <h1>AI Compliance and Regulatory Resources</h1>
-        <p>A planner's looking at a hazard map, a closed route and a briefing that's already started. Where's the source, and what may they pass to the partner desk? Start with the map, then follow the guide that answers the question in front of you.</p>
+        <h1>Emergency management resources</h1>
+        <p>Use the Broadwing exercise examples to plan a briefing, or go to the guides and tools for a decision about records, access or operating costs.</p>
+        <nav class="em-topic-links" aria-label="Resource topics">
+          <a class="btn btn-primary" href="#broadwing-resource">Exercise references</a>
+          <a class="btn btn-secondary" href="#compliance-guides">Compliance guides</a>
+          <a class="btn btn-secondary" href="#planning-tools">Planning tools</a>
+        </nav>
       </div>
       <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s16.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s16-960.webp" srcset="/images/broadwing/broadwing-eoc-s16-480.webp 480w, /images/broadwing/broadwing-eoc-s16-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="642" alt="Full Santa Luisa Del Mar exercise reference map with grid and legend" decoding="async"></a><figcaption>Santa Luisa Del Mar exercise reference map. Open the complete frame for its grid, legend and attribution.</figcaption></figure>
     </div>
   </section>
 
-  <section class="section section-dark">
+  <section class="section section-dark em-resource-section" id="broadwing-resource">
     <div class="container em-service-grid">
-      <div class="em-service-choice" id="broadwing-resource">
-        <p>On the full Santa Luisa Del Mar exercise map, find the grid and legend. Then use the detail to read the inundation times. You've got a reference for asking who'll need to move first and who'll pass the update on.</p>
-        <p><strong>Broadwing EOC</strong></p>
-        <p>Broadwing gives you an exercise record to work from. Try the road closure example or watch how the software's used in an exercise.</p>
-        <p><a href="/broadwing-eoc/download.html#exercise-brief">Read the exercise brief</a> &middot; <a href="/broadwing-eoc/download.html#watch-broadwing">Watch Broadwing &middot; 1:25</a></p>
+      <div>
+        <h2>Exercise references</h2>
+        <p>Find the grid and legend on the full Santa Luisa Del Mar map above. Open the detail to read the inundation times, then use them to ask which areas need to move first.</p>
+        <p>The SR-27 example works through another common briefing question. Find the source and update time for a simulated road closure before you hand it off to the next shift.</p>
+        <div class="em-topic-links">
+          <a class="btn btn-primary" href="/broadwing-eoc/download.html#exercise-brief">Read the SR-27 exercise brief</a>
+          <a class="btn btn-secondary" href="/broadwing-eoc/download.html#watch-broadwing">Watch Broadwing &middot; 1:25</a>
+        </div>
       </div>
       <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s17.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s17-960.webp" srcset="/images/broadwing/broadwing-eoc-s17-480.webp 480w, /images/broadwing/broadwing-eoc-s17-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="620" alt="Detail of Santa Luisa Del Mar exercise map with inundation bands and time labels" decoding="async"></a><figcaption>Detail from the same map. Inundation bands and time labels remain in view.</figcaption></figure>
     </div>
@@ -170,50 +177,63 @@
     </div>
   </nav>
 
-  <section class="section section-dark">
+  <section class="section section-dark em-resource-section" id="compliance-guides">
     <div class="container">
       <div class="section-header fade-in">
-        <span class="section-badge">Regulatory Guides</span>
-        <h2>Compliance Questions, Answered Directly</h2>
+        <h2>Compliance guides</h2>
       </div>
       <div class="risk-grid fade-in">
 
         <a href="cloud-act-tribal-data.html" class="risk-card risk-card--link beam-card">
           <div class="risk-icon"><img src="images/icons/CLOUD-tribal-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>CLOUD Act and Tribal Data</h4>
+          <h3>CLOUD Act and Tribal Data</h3>
           <p>18 U.S.C. § 2713 reaches tribal data on a U.S. provider&#39;s servers without tribal consent; OCAP®, CARE and the Indian Health Care Improvement Act apply.</p>
         </a>
 
         <a href="hipaa-local-ai-compliance.html" class="risk-card risk-card--link beam-card">
           <div class="risk-icon"><img src="images/icons/hipaa-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>HIPAA and Local AI</h4>
+          <h3>HIPAA and Local AI</h3>
           <p>Local hardware keeps ePHI off a vendor&#39;s servers, but 45 CFR § 164.312 safeguards still apply.</p>
         </a>
 
         <a href="attorney-client-privilege-ai-risk.html" class="risk-card risk-card--link beam-card">
           <div class="risk-icon"><img src="images/icons/attorney-client-priv-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Attorney-Client Privilege and AI</h4>
+          <h3>Attorney-Client Privilege and AI</h3>
           <p>Cloud AI adds a third party to every confidentiality review under ABA Model Rule 1.6, Formal Opinions 477R and 512 and FRE 502(b); on-premises doesn&#39;t.</p>
         </a>
 
         <a href="itar-cmmc-ai-infrastructure.html" class="risk-card risk-card--link beam-card">
           <div class="risk-icon"><img src="images/icons/itarr-cmmc-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>ITAR/CMMC AI Infrastructure</h4>
+          <h3>ITAR/CMMC AI Infrastructure</h3>
           <p>ITAR and DFARS 252.204-7012 don&#39;t let controlled data reach unauthorized servers, and on-premises supports NIST SP 800-171 and CMMC Level 2+ assessment.</p>
         </a>
 
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-darker em-resource-section" id="planning-tools">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Planning tools</h2>
+      </div>
+      <div class="risk-grid fade-in">
         <a href="on-premises-ai-cost-comparison.html" class="risk-card risk-card--link beam-card">
           <div class="risk-icon"><img src="images/icons/ai-cost-comparison-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>On-Premises AI Cost Comparison</h4>
+          <h3>On-Premises AI Cost Comparison</h3>
           <p>Cloud spend climbs with usage; run your five-year number in the worksheet and we&#39;ll set the owned side beside it.</p>
         </a>
 
         <a href="air-gapped-ai-inference.html" class="risk-card risk-card--link beam-card">
           <div class="risk-icon"><img src="images/icons/local-ai-inference-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Air-Gapped AI Inference</h4>
+          <h3>Air-Gapped AI Inference</h3>
           <p>Models run pre-loaded on local GPUs, so there&#39;s no internet in the loop for SCIFs, classified networks and field work.</p>
         </a>
-
+        <a href="sovereign-cost-worksheet.html" class="risk-card risk-card--link beam-card">
+          <h3>Cloud cost worksheet</h3>
+          <p>Put your usage and rates in one place and compare your five-year cost.</p>
+        </a>
       </div>
     </div>
   </section>
@@ -263,7 +283,7 @@
           <div class="card-icon-im"><img src="images/icons/resources-icon.webp?v=4" alt="" loading="lazy" decoding="async"></div>
           <h3>Resources</h3>
           <p>Briefs on regulation and cost.</p>
-          <a href="resources.html" class="btn btn-secondary mt-16">Browse resources &rarr;</a>
+          <a href="#compliance-guides" class="btn btn-secondary mt-16">Browse the compliance guides</a>
         </div>
         <div class="card beam-card" style="--i:2">
           <div class="card-icon-im"><img src="images/icons/contact-icon.webp?v=4" alt="" loading="lazy" decoding="async"></div>

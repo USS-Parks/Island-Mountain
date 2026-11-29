@@ -34,7 +34,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="css/style.min.css?v=15">
+  <link rel="stylesheet" href="css/style.min.css?v=16">
   <link rel="stylesheet" href="css/aurora.min.css?v=13">
   <link rel="stylesheet" href="css/card-nodes.min.css?v=3">
   <link rel="stylesheet" href="icons/remixicon.css" media="print" onload="this.media='all'">
@@ -72,7 +72,15 @@
         "name": "Who is Broadwing for?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Broadwing is for emergency-management teams and their partners. A county duty officer, a Tribal emergency manager or a hospital liaison can work from the same exercise record. In a real activation, your staff sign in to Real-life Operational and use your own records. That's where the reports you act on belong."
+          "text": "Broadwing is for emergency-management teams and their partners. A county duty officer, a Tribal emergency manager and a hospital liaison can work from the same incident record."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do I get Broadwing for Windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Get it from the Microsoft Store or use the direct Windows installer. The downloads page lists the installer version and checksum."
         }
       },
       {
@@ -80,7 +88,15 @@
         "name": "How can our team try an exercise?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Start in Training & Exercise. You'll work from simulated records, so you can ask the next shift to explain why a route is closed without touching an operational record. Try the SR-27 example before you choose an exercise for your team."
+          "text": "Open Training & Exercise and choose an incident. In the SR-27 exercise, the incoming shift has to explain why a route is closed and find the latest update."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do we keep real incident records?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use Real-life Operational for active incidents. It uses your organization’s records and sign-in. Training & Exercise uses simulated records so your team can practice a decision before it has to make one on duty."
         }
       },
       {
@@ -88,15 +104,15 @@
         "name": "What works if the internet goes down?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Your Windows host needs to stay running, the local network needs to be available, and you'll need to load the relevant maps ahead of time. Staff on that network can still share reports and requests. Fresh external feeds and outbound services won't work without their connections and configuration."
+          "text": "Keep the host and local network running and load the maps ahead of time. Staff on that network can still share reports and requests. Live feeds and outbound services need their own connections."
         }
       },
       {
         "@type": "Question",
-        "name": "When should we talk about on-site support?",
+        "name": "When should we bring in on-site support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you haven't settled who updates the map or who'll brief the incoming shift, bring those desks to a scoping conversation. Basho can show the workflow in a team demo. We'll agree on the scenario, staff onboarding and what comes back from the debrief before we plan an engagement."
+          "text": "If you’re still deciding who updates the map or briefs the incoming shift, bring those desks to a scoping call. We’ll agree on the exercise, staff onboarding and the debrief before we plan the engagement."
         }
       },
       {
@@ -322,8 +338,8 @@
   .faq-final .btn-group{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
   .faq-final .cta-subtitle{ margin-top:22px; }
   </style>
-  <link rel="stylesheet" href="/css/site-identity.css">
-  <link rel="stylesheet" href="/css/em-service.css">
+  <link rel="stylesheet" href="/css/site-identity.css?v=2">
+  <link rel="stylesheet" href="/css/em-service.css?v=2">
 <style>
   .faq-aurora .em-service-hero { background: var(--primary-dark); }
   .eoc-faq #broadwing-questions { margin-inline: 0; }
@@ -369,40 +385,54 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <!-- HERO (Aurora, type-led) -->
   <section class="em-service-hero">
-    <div class="container eoc-faq">
-      <div class="au-eyebrow au-reveal">Emergency management questions</div>
-      <h1 class="au-h1">Straight answers about sovereign AI.</h1>
-      <p class="body-lg">Start with the decision your next shift has to make. What's closed, who's handling the request and where can the crew find the last update?</p>
-      <dl class="faq-list" id="broadwing-questions">
-        <dt><strong>Who is Broadwing for?</strong></dt>
-        <dd class="faq-answer"><p>Broadwing is for emergency-management teams and their partners. A county duty officer, a Tribal emergency manager or a hospital liaison can work from the same exercise record. In a real activation, your staff sign in to Real-life Operational and use your own records. That's where the reports you act on belong.</p></dd>
-        <dt><strong>How can our team try an exercise?</strong></dt>
-        <dd class="faq-answer"><p>Start in Training &amp; Exercise. You'll work from simulated records, so you can ask the next shift to explain why a route is closed without touching an operational record. <a href='/broadwing-eoc/download.html#exercise-brief'>Try the SR-27 example</a> before you choose an exercise for your team.</p></dd>
-        <dt><strong>What works if the internet goes down?</strong></dt>
-        <dd class="faq-answer"><p>Your Windows host needs to stay running, the local network needs to be available, and you'll need to load the relevant maps ahead of time. Staff on that network can still share reports and requests. Fresh external feeds and outbound services won't work without their connections and configuration.</p></dd>
-        <dt><strong>When should we talk about on-site support?</strong></dt>
-        <dd class="faq-answer"><p>If you haven't settled who updates the map or who'll brief the incoming shift, bring those desks to a <a href='/contact.html'>scoping conversation</a>. Basho can show the workflow in a team demo. We'll agree on the scenario, staff onboarding and what comes back from the debrief before we plan an engagement.</p></dd>
-      </dl>
+    <div class="container">
+      <h1>Broadwing and local AI FAQ</h1>
+      <p>Find out how to get Broadwing, run an exercise or work through an internet outage. For on-site AI, start with the deployment and data custody questions.</p>
+      <nav class="em-topic-links" aria-label="FAQ topics">
+        <a class="btn btn-primary" href="#broadwing-questions">Broadwing and emergency management</a>
+        <a class="btn btn-secondary" href="#topics">Local AI and deployment</a>
+      </nav>
     </div>
   </section>
 
-  <!-- Topic marquee -->
-  <div class="au-marquee" aria-label="FAQ topics">
-    <div class="au-marquee__track">
-      <span class="au-mq-item">Air-Gapped AI</span><span class="au-mq-item">HIPAA</span><span class="au-mq-item">Attorney-Client Privilege</span><span class="au-mq-item">ITAR / CMMC</span><span class="au-mq-item">Tribal Sovereignty</span><span class="au-mq-item">Woven Security Fabric</span><span class="au-mq-item">Zero Standing Privilege</span><span class="au-mq-item">Any Open-Weight Model</span><span class="au-mq-item">Quote-Based</span>
+  <section class="section section-dark em-resource-section" id="broadwing-questions">
+    <div class="container">
+      <h2>Using Broadwing</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Who is Broadwing for?</h3>
+          <p>Broadwing is for emergency-management teams and their partners. A county duty officer, a Tribal emergency manager and a hospital liaison can work from the same incident record.</p>
+        </article>
+        <article class="card">
+          <h3>Where do I get Broadwing for Windows?</h3>
+          <p>Get it from the <a href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">Microsoft Store</a> or use the <a href="/broadwing-eoc/download.html#downloads">direct Windows installer</a>. The downloads page lists the installer version and checksum.</p>
+        </article>
+        <article class="card">
+          <h3>How can our team try an exercise?</h3>
+          <p>Open Training &amp; Exercise and choose an incident. In the <a href="/broadwing-eoc/download.html#exercise-brief">SR-27 exercise</a>, the incoming shift has to explain why a route is closed and find the latest update.</p>
+        </article>
+        <article class="card">
+          <h3>Where do we keep real incident records?</h3>
+          <p>Use Real-life Operational for active incidents. It uses your organization’s records and sign-in. Training &amp; Exercise uses simulated records so your team can practice a decision before it has to make one on duty.</p>
+        </article>
+        <article class="card">
+          <h3>What works if the internet goes down?</h3>
+          <p>Keep the host and local network running and load the maps ahead of time. Staff on that network can still share reports and requests. Live feeds and outbound services need their own connections.</p>
+        </article>
+        <article class="card">
+          <h3>When should we bring in on-site support?</h3>
+          <p>If you’re still deciding who updates the map or briefs the incoming shift, bring those desks to a <a href="/contact.html">scoping call</a>. We’ll agree on the exercise, staff onboarding and the debrief before we plan the engagement.</p>
+        </article>
+      </div>
     </div>
-    <div class="au-marquee__track" aria-hidden="true">
-      <span class="au-mq-item">Air-Gapped AI</span><span class="au-mq-item">HIPAA</span><span class="au-mq-item">Attorney-Client Privilege</span><span class="au-mq-item">ITAR / CMMC</span><span class="au-mq-item">Tribal Sovereignty</span><span class="au-mq-item">Woven Security Fabric</span><span class="au-mq-item">Zero Standing Privilege</span><span class="au-mq-item">Any Open-Weight Model</span><span class="au-mq-item">Quote-Based</span>
-    </div>
-  </div>
+  </section>
 
   <!-- Orientation: two halves of a sovereign stack + topic links -->
   <section class="au-section" id="topics">
     <div class="container">
       <span class="au-eyebrow-c au-reveal">Start Here</span>
-      <h2 class="au-h2 au-reveal">Two halves of one sovereign stack.</h2>
+      <h2 class="au-h2 au-reveal">Local AI and deployment</h2>
       <div class="faq-ways au-stagger">
         <div class="au-card beam-card" style="--i:0">
           <span class="au-ways-eyebrow">The Configuration</span>
