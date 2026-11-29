@@ -97,9 +97,9 @@
 .faq-aurora #broadwing-questions .card h3 { margin: 0 0 12px; }
 .faq-aurora #broadwing-questions .card p:last-child { margin-bottom: 0; }
 @media (max-width: 760px) {
-  .about-team-hero { padding-top: calc(var(--nav-height) + 124px); }
-  .about-team-map { height: 20rem; object-position: center 40%; }
-  .about-team-hero::after { height: 20rem; }
+  .about-team-hero { padding-top: calc(var(--nav-height) + 9rem); }
+  .about-team-map { height: 24rem; object-position: center 40%; }
+  .about-team-hero::after { height: 24rem; }
   .about-team-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .about-team-intro img { width: min(6.5rem, 100%); }
 }
@@ -118,13 +118,13 @@ body:has(> .em-fixed-backdrop) { isolation: isolate; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: var(--em-backdrop-position, center);
 }
 .em-fixed-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--hero-shade-edge), color-mix(in srgb, var(--primary-dark) 74%, transparent) 42%, var(--hero-shade-edge));
+  background: linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 36% 68%, var(--hero-shade-edge));
 }
 .em-service-hero.em-backdrop-hero { background: transparent; }
 .em-backdrop-hero .em-service-choice {
@@ -138,3 +138,30 @@ body:has(> .em-fixed-backdrop) { isolation: isolate; }
 .em-backdrop-hero .btn { text-decoration: none; }
 .em-reference-maps { margin-top: 32px; }
 #claim-slot { scroll-margin-top: calc(var(--nav-height) + 16px); }
+
+/* Keep a clear strip of the backdrop below the fixed navigation. */
+.em-service-hero.em-backdrop-hero, .faq-broadwing {
+  padding-top: calc(var(--nav-height, 80px) + clamp(64px, 11svh, 112px));
+}
+body:has(> .em-fixed-backdrop) .section:is(.section-dark, .section-darker, .section-first) {
+  background-color: transparent;
+}
+body:has(> .em-fixed-backdrop) .section:is(.section-dark, .section-darker, .section-first) > .container {
+  padding-block: clamp(18px, 3vw, 32px);
+  border-radius: var(--border-radius-lg);
+  background: rgb(15 23 42 / .86);
+}
+.faq-broadwing-panel {
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius-lg);
+  background: var(--primary-dark);
+}
+.faq-broadwing-panel h1 {
+  font-size: clamp(2.05rem, 4.8vw, 3.45rem);
+  margin-bottom: .25em;
+}
+.faq-broadwing-panel h2 {
+  color: var(--slate-300);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+}

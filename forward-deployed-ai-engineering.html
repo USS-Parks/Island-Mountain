@@ -21,7 +21,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="css/style.min.css?v=16">
+  <link rel="stylesheet" href="css/style.min.css?v=17">
   <link rel="stylesheet" href="css/aurora.min.css?v=13">
   <link rel="stylesheet" href="css/card-nodes.min.css?v=3">
   <link rel="stylesheet" href="icons/remixicon.css" media="print" onload="this.media='all'">
@@ -50,98 +50,26 @@
   /* aurora.css only centers .au-lede as a direct child of .container, so inside
      .fd-thesis it stayed left-flushed at 60ch while its plain siblings ran the
      full 900px. Give every paragraph in the band one measure, centered. */
-  .fd-thesis p, .au-statement .container > p{ margin-left:auto; margin-right:auto; text-align:left; }
-  /* Both thesis paragraphs share one font-independent measure so their left edges
-     align: the lede (1.05rem) and the body p resolve 60ch to different pixel widths,
-     which left the second paragraph looking indented. Same fix on the statement band. */
+  .fd-thesis p{ margin-left:auto; margin-right:auto; text-align:left; }
   .fd-thesis p{ max-width:32rem; }
-  .au-statement .container > p{ max-width:34rem; }
   /* Heading and eyebrow stay centred; only the prose reads left. */
   .fd-thesis .au-h2, .fd-thesis .au-eyebrow-c{ text-align:center; }
-  .range-copy p{ text-align:left; }
   /* Balance headings so a lone word doesn't drop to its own last line. */
-  .au-h1, .au-h2, .section h2, .hw-reveal-title{ text-wrap:balance; }
+  .au-h1, .au-h2, .section h2{ text-wrap:balance; }
 
-  .hero-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--primary-dark);
-  }
-  .hero-backdrop img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 45% center;
-  }
-  .hero-backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, var(--hero-shade-edge), color-mix(in srgb, var(--primary-dark) 74%, transparent) 36%, var(--hero-shade-edge));
-  }
-  .em-service-hero.forward-hero { background: transparent; }
-  .forward-hero .em-service-choice { max-width: 42rem; padding: clamp(20px, 4vw, 40px); }
-  .forward-hero h1 { font-size: clamp(2rem, 3.6vw, 3.45rem); margin: 0 0 0.45em; }
   .forward-hero .hero-badge { margin-bottom: 16px; }
+  .em-fixed-backdrop { --em-backdrop-position: 45% center; }
+  .forward-close {
+    max-width: 780px; text-align: center;
+    background: var(--primary-dark); border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-lg); padding: clamp(24px, 4vw, 44px);
+  }
 
-  .au-section:not(.au-statement){ background:transparent !important; }
-  .fd-thesis, .fd-panel{ background:rgba(10,16,28,.72); border:1px solid rgba(148,163,184,.16);
+  .au-section{ background:transparent !important; }
+  .fd-thesis, .fd-panel{ background:rgba(10,16,28,.86); border:1px solid rgba(148,163,184,.16);
     border-radius:20px; box-shadow:0 22px 54px rgba(0,0,0,.46); padding:clamp(24px,4vw,44px); }
-  .au-howmade .au-hm-step{ background:rgba(10,16,28,.72); border:1px solid rgba(148,163,184,.16);
+  .au-howmade .au-hm-step{ background:rgba(10,16,28,.86); border:1px solid rgba(148,163,184,.16);
     border-radius:14px; }
-  /* Typewriter section: aurora.css paints it as a full-bleed near-black band, darker
-     and wider than the cards. Drop the section fill so the typed line rides in a
-     centered .fd-thesis card, matching the 900px width and 72% shading below it. */
-  .au-manifesto{ background:transparent; }
-
-  /* Why-this-works statement: aurora paints this as a full-bleed solid dark band.
-     Drop the band, let the fixed backdrop show through, and float the copy in a
-     padded, warm-tinted panel so it reads like every other section on the page
-     instead of one flat block of dark. */
-  .au-statement{ background:transparent !important; }
-  .au-statement::after{ display:none; }
-  .au-statement .container{ max-width:900px;
-    background:linear-gradient(180deg,rgba(43,28,8,.82),rgba(14,16,26,.84));
-    border:1px solid rgba(245,158,11,.22); border-radius:20px;
-    box-shadow:0 22px 54px rgba(0,0,0,.46); padding:clamp(28px,4vw,48px); }
-
-  /* Merged from the retired Configs page: photo-backed section treatments. */
-  .specs-bg{background-color:#0b1424;background-image:linear-gradient(rgba(11,20,36,0.66),rgba(11,20,36,0.66)),url('images/summit-front.webp');background-repeat:no-repeat,no-repeat;background-position:center,left top;background-size:cover,cover;}
-  .range-section{background-color:#090d14;background-image:linear-gradient(rgba(6,10,18,0.74),rgba(6,10,18,0.80)),url('images/rtx-blackwell-hands.webp'),url('images/rtx-blackwell-bench.webp');background-repeat:no-repeat,no-repeat,no-repeat;background-position:center,center 24px,center bottom;background-size:cover,100% auto,100% auto;}
-  .range-section .section-badge,.range-section h2{text-shadow:0 2px 14px rgba(0,0,0,0.75);}
-  .range-copy{max-width:760px;margin:0 auto;}
-  .range-copy p{color:#e9eff8;font-size:1.05rem;line-height:1.85;text-shadow:0 1px 10px rgba(0,0,0,0.65);margin:0 0 20px;}
-  .range-copy p:last-child{margin-bottom:0;}
-  .hw-video-section{padding-top:0;}
-  /* Drop the full-bleed dark band: the shading belongs to the video card, not the
-     whole screen. The fixed backdrop then shows around the panel like every other
-     section. */
-  .section.hw-video-section{background-color:transparent;}
-  /* Stack clip (1280x720), 30% larger, sharing one footprint with the typed
-     copy (grid-stacked so the box is as tall as whichever is taller). The clip
-     plays a beat, then fades to a faint backdrop while the copy types in over
-     it. preload="none" so the box is ratio-locked, no 300x150 sliver. */
-  .hw-video-section .container{max-width:1270px;}
-  .hw-reveal{position:relative;display:grid;max-width:1222px;margin:0 auto;
-    background:rgba(15,23,42,.92);border-radius:18px;box-shadow:0 22px 54px rgba(0,0,0,.46);}
-  .hw-video{grid-area:1/1;align-self:center;border-radius:18px;overflow:hidden;
-    box-shadow:0 24px 60px rgba(0,0,0,0.45);transition:opacity .9s ease;}
-  .hw-video video{display:block;width:100%;height:auto;object-fit:cover;background:#000;aspect-ratio:16/9;}
-  .hw-reveal-copy{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;
-    padding:5% 24px;text-align:left;transition:opacity .8s ease;pointer-events:none;
-    text-shadow:0 2px 14px rgba(0,0,0,0.72),0 1px 3px rgba(0,0,0,0.85);}
-  .hw-reveal-title{margin:0;width:100%;max-width:720px;font-family:Space Grotesk,Inter,system-ui,sans-serif;
-    font-weight:700;color:#fff;font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.12;}
-  .hw-reveal-body{margin:0;width:100%;max-width:720px;color:#e7eefb;font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.7;}
-  .hw-reveal.is-armed .hw-reveal-copy{opacity:0;}
-  .hw-reveal.is-revealed .hw-video{opacity:0.14;}
-  .hw-reveal.is-revealed .hw-reveal-copy{opacity:1;}
-  @media (max-width:600px){.hw-reveal-copy{padding:7% 6%;gap:10px;}}
-  @media (prefers-reduced-motion:reduce){.hw-video,.hw-reveal-copy{transition:none;}}
   .risk-grid{grid-template-columns:repeat(3,1fr);}
   @media(max-width:1000px){.risk-grid{grid-template-columns:repeat(2,1fr);}}
   @media(max-width:640px){.risk-grid{grid-template-columns:1fr;}}
@@ -239,11 +167,11 @@
   @media (max-width:600px){ .doctrine-panel{ padding:20px 18px; } }
   </style>
   <link rel="stylesheet" href="/css/site-identity.css?v=2">
-  <link rel="stylesheet" href="/css/em-service.css?v=2">
+  <link rel="stylesheet" href="/css/em-service.css?v=4">
 </head>
 <body>
 
-  <div class="hero-backdrop" aria-hidden="true">
+  <div class="em-fixed-backdrop" aria-hidden="true">
     <img src="/images/broadwing/broadwing-eoc-02-map-buildings-by-use.webp" srcset="/images/broadwing/broadwing-eoc-s10-960.webp 960w, /images/broadwing/broadwing-eoc-02-map-buildings-by-use.webp 1917w" sizes="100vw" width="1917" height="1071" alt="" fetchpriority="high" decoding="async">
   </div>
 
@@ -281,7 +209,7 @@
   </div>
 
   <!-- HERO -->
-  <section class="em-service-hero forward-hero">
+  <section class="em-service-hero em-backdrop-hero forward-hero">
     <div class="container">
       <div class="em-service-choice">
         <span class="hero-badge">Forward deployed</span>
@@ -298,9 +226,9 @@
   <section class="section section-dark em-resource-section">
     <div class="container">
       <div class="section-header">
-        <h2>Build around the work your EOC does</h2>
+        <h2 id="deployment-work">Build around the work your EOC does</h2>
       </div>
-      <div class="card-grid card-grid-3">
+      <div class="card-grid card-grid-3" role="region" aria-labelledby="deployment-work" tabindex="0">
         <article class="card">
           <h3>Prepare the local map</h3>
           <p>Pick the counties and facilities the team needs at briefing. Load the map package in advance, then test whether the host and staff devices can reach it over your local network.</p>
@@ -334,54 +262,6 @@
     </div>
   </section>
 
-  <section class="section section-dark hw-video-section">
-    <div class="container">
-      <div class="hw-reveal fade-in" data-hw-reveal>
-        <div class="hw-video">
-          <video data-lazy muted loop playsinline preload="none"
-                 aria-label="An Island Mountain server stack, exploded to its components">
-            <source src="images/summit-stack-explosion.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="hw-reveal-copy">
-          <h2 class="hw-reveal-title">Examples of local AI infrastructure</h2>
-          <p class="hw-reveal-body">Each one&#39;s sized after Discovery, passes an acceptance test before handover and ships with an evidence package your auditor can read.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-darker specs-bg">
-    <div class="container">
-      <div class="card-grid card-grid-3 fade-in">
-        <div class="card beam-card" style="--i:0">
-          <img src="images/builds/spark-4stack-800.webp" srcset="images/builds/spark-4stack-800.webp 800w, images/builds/spark-4stack-1086.webp 1086w" sizes="(max-width: 760px) 92vw, 360px" width="1086" height="538" alt="Four NVIDIA DGX Spark units stacked on their own network fabric switch" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:16px;">
-          <h3>A 4-stack of DGX Sparks</h3>
-          <p>Four DGX Sparks on their own switched fabric, the pilot on-ramp.</p>
-        </div>
-        <div class="card beam-card" style="--i:1">
-          <img src="images/builds/rtx-5090-frame-520.webp" width="520" height="688" alt="PNY GeForce RTX 5090 cards in a multi-tier open-frame build with a fan wall" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:16px;">
-          <h3>A 6x RTX 5090 estate</h3>
-          <p>Frontier-class open weights, hand-built and run by the institution that owns it.</p>
-        </div>
-        <div class="card beam-card" style="--i:2">
-          <img src="images/builds/accelerator-stack-800.webp" srcset="images/builds/accelerator-stack-800.webp 800w, images/builds/accelerator-stack-1290.webp 1290w" sizes="(max-width: 760px) 92vw, 360px" width="1290" height="1146" alt="Eight NVIDIA RTX PRO 6000 cards on an open frame with a dedicated fan wall" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:16px;">
-          <h3>An 8x RTX PRO 6000 estate</h3>
-          <p>Eight RTX PRO 6000s and a fan wall, sized to the workload.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why now -->
-  <section class="au-section au-statement">
-    <div class="container au-reveal">
-      <span class="au-eyebrow-c" style="color:#ffd9a8">Why this works now</span>
-      <h2 class="au-h2">The hardware stopped being the hard part.</h2>
-      <p class="au-lede" style="color:#efe0c8;">Accelerators and open models turn over every few months, so the honest recommendation moves with them. It runs from a few desktops to a rack-mounted estate, neither end&#39;s the upsell, and the <a href="lamprey-woven-security-governance.html" class="clr-copper">Woven Security &amp; Governance Fabric</a> ships in the crate. We&#39;ll air-gap <a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html" class="clr-copper">gear you already own</a>.</p>
-    </div>
-  </section>
-
   <!-- Onboarding: step 04 at full size -->
   <section class="au-section au-section--alt">
     <div class="container au-reveal">
@@ -396,8 +276,8 @@
 
   <section class="section section-dark em-resource-section">
     <div class="container">
-      <div class="section-header"><h2>Questions before deployment</h2></div>
-      <div class="card-grid card-grid-3">
+      <div class="section-header"><h2 id="deployment-questions">Questions before deployment</h2></div>
+      <div class="card-grid card-grid-3" role="region" aria-labelledby="deployment-questions" tabindex="0">
         <article class="card">
           <h3>Can we start with an exercise?</h3>
           <p>Yes. Use Training &amp; Exercise and simulated incident records to try an exercise before anyone logs a real incident.</p>
@@ -417,7 +297,7 @@
 
   <!-- CTA -->
   <section class="au-section">
-    <div class="container au-reveal" style="max-width:780px;text-align:center;">
+    <div class="container au-reveal forward-close">
       <span class="au-eyebrow-c">Start here</span>
       <h2 class="au-h2" style="margin:10px 0 14px;">Plan a Broadwing exercise with your team</h2>
       <p style="color:#cbd5e1;line-height:1.8;margin:0 0 22px;">Bring the duty roles, hazard and handoff you want to test. We'll agree on the exercise objective and what the team should take away from the debrief.</p>
@@ -496,36 +376,8 @@
 
   <script defer src="js/hero-cinematic.js?v=2"></script>
   <script defer src="js/card-nodes.js?v=2"></script>
-  <script defer src="js/lazy-video.js"></script>
   <script defer src="js/main.min.js?v=4"></script>
   <script defer src="js/chat-widget.min.js?v=4"></script>
-  <script>
-  /* Stack-clip reveal: play a beat, then cross-fade; the clip drops to a faint
-     backdrop while the copy fades in over it, and stays. Runs once. Text lives
-     in the HTML, so no-JS and reduced-motion readers get it plainly too. */
-  (function(){
-    var reveal=document.querySelector('[data-hw-reveal]');
-    if(!reveal||!('IntersectionObserver'in window)) return;
-    var video=reveal.querySelector('video');
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches){reveal.classList.add('is-revealed');return;}
-    reveal.classList.add('is-armed');
-    var started=false;
-    function revealNow(){
-      if(started)return; started=true;
-      reveal.classList.remove('is-armed');
-      reveal.classList.add('is-revealed');
-    }
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(!e.isIntersecting)return;
-        if(video){var p=video.play();if(p&&p.catch)p.catch(function(){});}
-        io.disconnect();
-        setTimeout(revealNow,2500);   /* let the clip play a beat first */
-      });
-    },{threshold:0.5});
-    io.observe(reveal);
-  })();
-  </script>
 
 </body>
 </html>

@@ -34,7 +34,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="css/style.min.css?v=16">
+  <link rel="stylesheet" href="css/style.min.css?v=17">
   <link rel="stylesheet" href="css/aurora.min.css?v=13">
   <link rel="stylesheet" href="css/card-nodes.min.css?v=3">
   <link rel="stylesheet" href="css/blog-scroller.min.css?v=3">
@@ -71,10 +71,11 @@
   body.lamprey-aurora{ background:transparent !important; }
 
   /* Fixed background: the hero pan persists through the whole scroll. */
-  .woven-bg{ position:fixed; inset:0; z-index:-1; overflow:hidden; background:#080d18; }
+  .woven-bg{ position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+    background:#080d18 url(images/woven-hero-poster.webp?v=2) center / cover no-repeat; }
   .woven-bg-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .woven-bg-veil{ position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(180deg, rgba(8,13,24,.84) 0%, rgba(8,13,24,.60) 26%, rgba(8,13,24,.60) 72%, rgba(8,13,24,.90) 100%); }
+    background:linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 30% 72%, var(--hero-shade-edge)); }
   @media (prefers-reduced-motion: reduce){ .woven-bg-video{ display:none; } }
 
   /* Sections go transparent so the video shows through everywhere. */
@@ -84,6 +85,10 @@
   body.lamprey-aurora .au-section--ink,
   body.lamprey-aurora .au-statement{ background:transparent !important; }
   .lamprey-aurora .au-hero{ min-height:88vh; }
+  .lamprey-aurora .woven-hero-copy{ max-width:48rem; margin:0 auto;
+    padding:clamp(18px, 3.35vw, 36px); background:var(--primary-dark); text-align:left; }
+  .lamprey-aurora .woven-hero-copy :is(.au-h1, .au-hrule, .au-sub){ margin-inline:0; }
+  .lamprey-aurora .woven-hero-copy .au-badges{ justify-content:flex-start; }
 
   /* Marquee: translucent strip over the video. */
   .lamprey-aurora .au-marquee{ background:rgba(8,13,24,.72); }
@@ -168,8 +173,6 @@
     .lamprey-aurora .woven-split-text .au-h2,
     .lamprey-aurora .woven-split-text .au-lede{ text-align:center; }
     .lamprey-aurora .woven-split-text .au-lede{ margin-left:auto; margin-right:auto; }
-    .lamprey-aurora .au-hero .container{ text-align:center; }
-    .lamprey-aurora .au-hero .au-h1{ margin-left:auto; margin-right:auto; }
   }
   </style>
   <link rel="canonical" href="https://islandmountain.io/lamprey-woven-security-governance.html">
@@ -270,20 +273,17 @@
   <!-- HERO (Aurora, type-led, over the persistent pan) -->
   <section class="au-hero">
     <div class="container">
-      <div class="au-eyebrow au-reveal">Lamprey &middot; Woven Security &amp; Governance</div>
-      <h1 class="au-h1">Every action identified, approved, and logged.</h1>
-      <div class="au-hrule"></div>
-      <p class="au-sub au-reveal">A planning chief has a briefing ready for neighboring agencies. The attachment includes names that aren't cleared for release. Who can approve the shared copy, and what'll the next shift know about that decision? I'd start there before discussing an AI tool.</p>
-      <p class="au-sub au-reveal">This page describes the Security Fabric architecture for scoped technical work. It isn't a list of Broadwing features or proof that a particular deployment enforces these controls. <a href="/broadwing-eoc/download.html">Broadwing EOC</a> is the separate emergency-operations product.</p>
-      <div class="au-badges au-stagger">
-        <span class="au-badge" style="--i:0">Cloud-Side or Air-Gapped</span>
-        <span class="au-badge" style="--i:1">Zero Standing Privilege</span>
-        <span class="au-badge" style="--i:2">Audit-First</span>
-      </div>
-      <div class="au-reveal">
-        <video class="au-infographic au-stackvid" data-lazy muted loop playsinline preload="none" poster="images/summit-stack-poster.webp?v=2" aria-label="Exploded view of the sovereign stack, from silicon up: Silicon (RTX 6000 Pro), Runtime, an open-source model, the Lamprey Woven Security Fabric, and the Lamprey UI.">
-          <source src="video/summit-stack.mp4" type="video/mp4">
-        </video>
+      <div class="woven-panel woven-hero-copy">
+        <div class="au-eyebrow au-reveal">Lamprey &middot; Woven Security &amp; Governance</div>
+        <h1 class="au-h1">Every action identified, approved, and logged.</h1>
+        <div class="au-hrule"></div>
+        <p class="au-sub au-reveal">A planning chief has a briefing ready for neighboring agencies. The attachment includes names that aren't cleared for release. Who can approve the shared copy, and what'll the next shift know about that decision? I'd start there before discussing an AI tool.</p>
+        <p class="au-sub au-reveal">This page describes the Security Fabric architecture for scoped technical work. It isn't a list of Broadwing features or proof that a particular deployment enforces these controls. <a href="/broadwing-eoc/download.html">Broadwing EOC</a> is the separate emergency-operations product.</p>
+        <div class="au-badges au-stagger">
+          <span class="au-badge" style="--i:0">Cloud-Side or Air-Gapped</span>
+          <span class="au-badge" style="--i:1">Zero Standing Privilege</span>
+          <span class="au-badge" style="--i:2">Audit-First</span>
+        </div>
       </div>
     </div>
   </section>

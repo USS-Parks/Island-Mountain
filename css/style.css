@@ -2436,8 +2436,8 @@ html:root {
   --document-link: color-mix(in srgb, var(--copper-darker) 70%, var(--text-dark));
   --text-muted: var(--slate-300);
   --au-muted: var(--slate-300);
-  --hero-shade: color-mix(in srgb, var(--primary-dark) 81%, transparent);
-  --hero-shade-edge: color-mix(in srgb, var(--primary-dark) 94%, transparent);
+  --hero-shade: color-mix(in srgb, var(--primary-dark) 39%, transparent);
+  --hero-shade-edge: color-mix(in srgb, var(--primary-dark) 65%, transparent);
   font-size: 100%;
   background: var(--primary-dark);
 }
@@ -2521,4 +2521,24 @@ body .footer .footer-links--split {
 }
 @media (min-width: 1440px) {
   body .footer .footer-links--split { columns: 2; }
+}
+
+/* Keep three related cards in one row across breakpoints. */
+:is(.card-grid, .risk-grid, .au-cardgrid, .blog-grid, .eoc-gallery-grid):has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(min(73vw, 14rem), 1fr));
+  gap: clamp(12px, 1.9vw, 24px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-block: .3rem .6rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--slate-400) var(--primary-dark);
+}
+:is(.card-grid, .risk-grid, .au-cardgrid, .blog-grid, .eoc-gallery-grid):has(> :nth-child(3):last-child) > * {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.card-grid[tabindex]:focus-visible {
+  outline: 2px solid var(--copper-light);
+  outline-offset: 3px;
 }
