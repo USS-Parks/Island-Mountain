@@ -137,9 +137,9 @@
   </script>
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="css/home-em.css?v=6">
-  <link rel="stylesheet" href="css/credo-chain.min.css?v=6">
+  <link rel="stylesheet" href="css/credo-dial.css?v=1">
 </head>
-<body>
+<body class="home-credo-dial">
 
   <!-- Hero backdrop: fixed image layer, locked during scroll -->
   <div class="hero-backdrop" aria-hidden="true"><img src="images/broadwing/broadwing-eoc-s25.webp" srcset="images/broadwing/broadwing-eoc-s25-960.webp 960w, images/broadwing/broadwing-eoc-s25.webp 1535w" sizes="100vw" width="1535" height="927" fetchpriority="high" decoding="async" alt=""></div>
@@ -179,8 +179,9 @@
 
   <main>
     <h1 class="sr-only">Island Mountain Emergency Management Solutions</h1>
-    <section class="credo" id="credo-heading" aria-label="The Island Mountain credo">
-      <div class="container credo-inner">
+    <div id="credo-dial">
+      <div class="credo-scroll" id="credo-heading">
+        <div class="credo-sticky">
         <svg class="sr-only" aria-hidden="true" focusable="false">
           <defs>
             <filter id="credo-ink" color-interpolation-filters="sRGB">
@@ -190,29 +191,31 @@
             </filter>
           </defs>
         </svg>
-        <ol class="credo-steps" role="list">
-          <li class="credo-card">
-            <span class="credo-ic"><img src="images/icons/technology-serves-people-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h2>Technology serves <strong>People.</strong></h2>
-            <span class="credo-connector" aria-hidden="true"></span>
-          </li>
-          <li class="credo-card">
-            <span class="credo-ic"><img src="images/icons/people-serve-missions-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h2>People serve <strong>Missions.</strong></h2>
-            <span class="credo-connector" aria-hidden="true"></span>
-          </li>
-          <li class="credo-card">
-            <span class="credo-ic"><img src="images/icons/missions-serve-communities-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h2>Missions serve <strong>Communities.</strong></h2>
-            <span class="credo-connector" aria-hidden="true"></span>
-          </li>
-          <li class="credo-card">
-            <span class="credo-ic"><img src="images/icons/communities-preserve-civilization-icon.webp" alt="" width="156" height="156" loading="lazy" decoding="async"></span>
-            <h2>Communities preserve <strong>Civilization.</strong></h2>
-          </li>
-        </ol>
+          <section class="credo-stage" aria-label="The Island Mountain credo">
+            <canvas class="credo-fan" aria-hidden="true"></canvas>
+            <div class="credo-hub"><img src="/images/broadwing/broadwing-credo-hub.webp" decoding="async" alt="Broadwing" width="384" height="224"></div>
+            <ol class="credo-spokes" role="list">
+              <li class="credo-spoke">
+                <span class="credo-emblem" aria-hidden="true"><img src="/images/icons/technology-serves-people-icon.webp" alt="" width="208" height="208" decoding="async"></span>
+                <h2 class="credo-phrase"><span class="credo-line">Technology</span> <span class="credo-line">serves</span> <strong class="credo-line">People.</strong></h2>
+              </li>
+              <li class="credo-spoke">
+                <span class="credo-emblem" aria-hidden="true"><img src="/images/icons/people-serve-missions-icon.webp" alt="" width="208" height="208" decoding="async"></span>
+                <h2 class="credo-phrase"><span class="credo-line">People serve</span> <strong class="credo-line">Missions.</strong></h2>
+              </li>
+              <li class="credo-spoke">
+                <span class="credo-emblem" aria-hidden="true"><img src="/images/icons/missions-serve-communities-icon.webp" alt="" width="208" height="208" decoding="async"></span>
+                <h2 class="credo-phrase"><span class="credo-line">Missions serve</span> <strong class="credo-line">Communities.</strong></h2>
+              </li>
+              <li class="credo-spoke">
+                <span class="credo-emblem" aria-hidden="true"><img src="/images/icons/communities-preserve-civilization-icon.webp" alt="" width="208" height="208" decoding="async"></span>
+                <h2 class="credo-phrase"><span class="credo-line">Communities</span> <span class="credo-line">preserve</span> <strong class="credo-line">Civilization.</strong></h2>
+              </li>
+            </ol>
+          </section>
+        </div>
       </div>
-    </section>
+    </div>
 
     <div class="home-details">
 
@@ -916,7 +919,7 @@
   <script defer src="js/hero-cinematic.js?v=2"></script>
   <script defer src="js/card-nodes.js?v=2"></script>
   <script defer src="js/blog-scroller.js?v=2"></script>
-  <script defer src="js/credo-chain.js?v=3"></script>
+  <script defer src="js/credo-dial.js?v=1"></script>
   <script defer src="js/lazy-video.js"></script>
   <script defer src="js/main.min.js?v=4"></script>
   <script defer src="js/chat-widget.min.js?v=4"></script>
