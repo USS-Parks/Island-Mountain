@@ -204,9 +204,12 @@ def sitemap_changefreq(relative: PurePosixPath) -> str:
 
 
 def public_loc(relative: PurePosixPath) -> str:
-    if relative.as_posix() == "index.html":
-        return "https://islandmountain.io/"
-    return f"https://islandmountain.io/{relative.as_posix()}"
+    path = relative.as_posix()
+    if path == "index.html":
+        path = ""
+    elif path == "broadwing-eoc/download.html":
+        path = path.removesuffix(".html")
+    return f"https://islandmountain.io/{path}"
 
 
 def validate_api_catalog(path: Path) -> None:
