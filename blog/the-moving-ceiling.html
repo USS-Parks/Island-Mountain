@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) - deferred until user interaction -->
+<script>
+  (function(){
+    var loaded = false;
+    function loadGA(){
+      if(loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R674E394D4';
+      s.async = true;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-R674E394D4');
+    }
+    ['scroll','click','touchstart','keydown'].forEach(function(e){
+      document.addEventListener(e, loadGA, {once:true, passive:true});
+    });
+    setTimeout(loadGA, 5000);
+  })();
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Basho Parks">
+  <meta name="date" content="2026-11-29">
+  <title>The Moving Ceiling | Island Mountain</title>
+  <meta name="description" content="Basho Parks examines how FEMA’s CPG 201 handles AI-augmented threats and makes the case for analog verification in emergency operations.">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png?v=4">
+  <link rel="stylesheet" href="../css/style.min.css?v=17">
+<link rel="stylesheet" href="../css/card-nodes.min.css?v=3">
+  <link rel="stylesheet" href="../icons/remixicon.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../icons/remixicon.css"></noscript>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url('../fonts/space-grotesk-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  </style>
+  <link rel="canonical" href="https://islandmountain.io/blog/the-moving-ceiling.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="The Moving Ceiling">
+  <meta property="og:description" content="Basho Parks examines how FEMA’s CPG 201 handles AI-augmented threats and makes the case for analog verification in emergency operations.">
+  <meta property="og:url" content="https://islandmountain.io/blog/the-moving-ceiling.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Island Mountain">
+  <meta property="og:image" content="https://islandmountain.io/images/hero-mountain.webp">
+  <meta property="og:image:alt" content="Island Mountain, forward-deployed AI engineering for regulated organizations">
+  <meta property="article:published_time" content="2026-11-29">
+  <meta property="article:author" content="Basho Parks">
+  <meta property="article:section" content="Emergency Management">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Moving Ceiling">
+  <meta name="twitter:description" content="Basho Parks examines how FEMA’s CPG 201 handles AI-augmented threats and makes the case for analog verification in emergency operations.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/hero-mountain.webp">
+  <meta name="twitter:image:alt" content="Island Mountain, forward-deployed AI engineering for regulated organizations">
+
+  <!-- Article Schema -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Moving Ceiling",
+  "description": "Basho Parks examines how FEMA’s CPG 201 handles AI-augmented threats and makes the case for analog verification in emergency operations.",
+  "url": "https://islandmountain.io/blog/the-moving-ceiling.html",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "en-US",
+  "keywords": "CPG 201, THIRA, Emergency Management, AI-Augmented Threats",
+  "articleSection": "Emergency Management",
+  "wordCount": 2420,
+  "author": {
+    "@type": "Person",
+    "name": "Basho Parks"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Island Mountain",
+    "url": "https://islandmountain.io",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://islandmountain.io/images/hero-mountain.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://islandmountain.io/blog/the-moving-ceiling.html"
+  },
+  "image": "https://islandmountain.io/images/hero-mountain.webp"
+}
+  </script>
+
+  <link rel="stylesheet" href="../css/blog.css?v=4">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://islandmountain.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://islandmountain.io/blog.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Moving Ceiling",
+      "item": "https://islandmountain.io/blog/the-moving-ceiling.html"
+    }
+  ]
+}
+</script>
+  <link rel="stylesheet" href="/css/site-identity.css?v=4">
+  <style>
+    .paper-access { margin: 0 0 1rem; }
+    .paper-access .btn { white-space: normal; }
+    .paper-text > summary { cursor: pointer; font-weight: 600; color: var(--copper-light); }
+    .paper-text .white-paper { margin: 1rem 0 0; padding: clamp(1.125rem, 5vw, 3rem); overflow-wrap: anywhere; }
+    .paper-pages { display: grid; gap: clamp(.75rem, 2vw, 1.5rem); margin: 1.5rem 0; }
+    .paper-pages figure { margin: 0; background: #fff; box-shadow: 0 8px 28px rgb(0 0 0 / .26); }
+    .paper-pages img { display: block; width: 100%; height: auto; }
+    .paper-reference { margin: 0 0 1.5rem; color: var(--text-muted); font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
+        <li><a href="../forward-deployed-ai-engineering.html">Forward Deployed</a></li>
+        <li><a href="../lamprey-woven-security-governance.html">Security Fabric</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../blog.html" class="active">Blog</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html" class="nav-cta">Start a Scoping Call</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Sidebar -->
+  <div class="sidebar-overlay"></div>
+  <div class="mobile-sidebar">
+    <a href="../index.html">Home</a>
+    <a href="/broadwing-eoc/download.html">Broadwing</a>
+    <a href="../forward-deployed-ai-engineering.html">Forward Deployed</a>
+    <a href="../lamprey-woven-security-governance.html">Security Fabric</a>
+    <a href="../faq.html">FAQ</a>
+    <a href="../resources.html">Resources</a>
+    <a href="../blog.html" class="active">Blog</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html" class="nav-cta">Start a Scoping Call</a>
+  </div>
+
+  <main class="section section-first hero-spacer">
+    <div class="container content-max-840">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a><span aria-hidden="true">&rsaquo;</span><a href="../blog.html">Blog</a><span aria-hidden="true">&rsaquo;</span>The Moving Ceiling
+      </nav>
+      <header class="article-header">
+        <div class="article-meta">
+          <time class="article-date" datetime="2026-11-29">November 29, 2026</time>
+          <span class="article-tag tag-white-paper">White paper</span>
+        </div>
+        <h1 class="text-2xl" id="paper-title">The Moving Ceiling</h1>
+        <p>Why CPG 201 Cannot Assess AI-Augmented Threats and What Practitioners Must Build Instead</p>
+        <p class="article-author">Basho Parks</p>
+      </header>
+      <p class="paper-access"><a class="btn btn-secondary" href="the-moving-ceiling/the-moving-ceiling.docx" download>Download Word document</a></p>
+      <details class="paper-text">
+        <summary>Read as text</summary>
+        <div class="white-paper">
+          <h2>Section 1: INTRODUCTION</h2>
+          <p>In hazard mitigation, the realistic worst-case ceiling is defined by yesterday&#x27;s imagination. <sup>1</sup>CPG 201 is not a deep-future forecasting tool. It is a framework for governing the present through standardized bureaucracy, forcing jurisdictions to extract empirical data and shape capability targets so that grant funding does not vanish into vague, unaccountable projects.</p>
+          <p>CPG 201 anchors readiness to historical recurrence intervals, specifically those 100-year metrics now recurring every decade, and assumes threats are discrete, patterns remain linear, and the worst credible scenario can be identified at a point in time and held there. It cannot, because the environment does not hold and threats do not stay in their lanes. A methodology built on the assumption that they do leaves communities training to fight the last war while the next one assembles itself in real time from components no single THIRA category was designed to capture simultaneously. That is the moving ceiling. </p>
+          <p>The THIRA process reduces every threat to a single deterministic calculation: required capability, delivered within a fixed timeframe, against a defined quantity of impact. That formula assumes a closed system. In an environment featuring adversarial AI or non-linear cascading failures, it breaks down across three operational vectors.</p>
+          <p>First, standard targets assume a static recovery window. Adversarial AI introduces algorithmic adaptation where the threat profile evolves faster than the OODA loop of a human-led Emergency Operations Center, creating a recovery lag where the target timeframe becomes operationally invalid before it can be executed.</p>
+          <p>Second, THIRA targets are typically based on Census data or historical occupancy. Automated misinformation and social engineering can artificially concentrate populations or disrupt evacuation routes, generating surge anomalies that exceed the maximum planned capacity of mass care and medical facilities.</p>
+          <p>Third, CPG 201 assumes the planned capability remains a viable, uninterrupted action. An AI-augmented threat does not just block the action. It compromises the underlying logic of the delivery system entirely, spoofing SCADA data, manipulating logistics manifests, and rendering planned capabilities not merely ineffective but actively counterproductive.</p>
+          <h2>Section 2: Three Structural Faults</h2>
+          <h3>Fault One: Taxonomy Failure</h3>
+          <p><sup>2</sup>The 2019 National THIRA was published three years before Ukraine demonstrated that a single nation could strike targets thousands of miles away using commercially available AI-enabled drone systems. The gap is the taxonomy problem.</p>
+          <p>AI-augmented threats are simultaneously human-caused in origin, technological in execution, and capable of producing cascading effects that cross THIRA categorical boundaries without resolution. The framework offers three threat classifications: natural hazards, technological hazards, and human-caused hazards. An AI-augmented attack that triggers infrastructure failure cascading into mass casualty conditions occupies all three concurrently. THIRA taxonomy has no classification home for a threat that refuses to stay in a single category, which means jurisdictions attempting to assess it are forced to artificially constrain the threat to make it fit the methodology rather than letting the methodology serve the threat.</p>
+          <h3>Fault Two: Temporal Incompatibility</h3>
+          <p>The THIRA update cycle is fixed at three years by design. AI capability is not fixed by anything. A methodology whose refresh interval is measured in years cannot structurally account for a threat domain that compounds monthly. The timeline assumptions that made CPG 201 functional in a slower threat environment are the same assumptions that make it structurally inadequate now.</p>
+          <h3>Fault Three: Point-in-Time Assessment Obsolescence</h3>
+          <p>THIRA assumes threat actors with fixed capabilities assessed at a point in time. That assumption held when the threat actors in question were human organizations operating within knowable resource and capacity constraints. It does not hold for AI-augmented autonomous systems that self-modify in response to defensive measures in real time.</p>
+          <p>A jurisdiction that completes a rigorous, fully compliant THIRA today has produced a capability assessment that begins degrading the moment an adversarial AI system encounters its first defensive response. The point-in-time snapshot becomes operationally stale before the blue ink dries in the table of authorities and approval section. This represents a structural incompatibility between a static assessment instrument and a dynamically adaptive threat.</p>
+          <h2>Section 3: Convergent Validation</h2>
+          <h3>Pillar One: The GAO Finding (December 2024)</h3>
+          <p>In December 2024, the U.S. Government Accountability Office published GAO-25-107435, examining the extent to which federal sector risk management agencies had evaluated AI risks to critical infrastructure and developed mitigation strategies.</p>
+          <p>All 17 sector risk assessments submitted by lead federal agencies failed to fully evaluate the level of risk. While agencies identified AI use cases and documented threats and vulnerabilities, none produced a complete assessment that measured both the probability of a threat occurring and the magnitude of harm it would cause. Without that dual measurement, no agency could fully map mitigation strategies to the risks they identified, because the level of risk had never been established.</p>
+          <p>CISA officials acknowledged that the existing guidance and templates did not require or enable those evaluations. Even after DHS issued updated guidance in August 2024, the gaps persisted. The updated template still did not fully address likelihood of occurrence.</p>
+          <p>The GAO did not conclude that agencies failed from lack of effort. It concluded that the guidance itself was structurally insufficient for the task, a methodology failure confirmed at the federal level, independent of any practitioner critique.<sup>3</sup></p>
+          <h3>Pillar Two: The Ukraine Demonstration</h3>
+          <p>In 2019, FEMA published the National Threat and Hazard Identification and Risk Assessment. Three years later, Ukraine demonstrated operationally what the methodology had no framework to anticipate: that a nation under attack could deploy commercially sourced, AI-enabled drone systems to conduct precision strikes at distances and scales previously requiring conventional military infrastructure to achieve.</p>
+          <p>That operational reality emerged within a single THIRA update cycle. The threat crossed every categorical boundary the methodology maintains. It was human-caused in origin, technological in execution, state-sponsored in intent, and capable of producing infrastructure destruction at natural disaster scale. No single THIRA threat classification contains it, and no jurisdiction that completed a fully compliant THIRA in 2019 had a capability target that addressed it.</p>
+          <p>The methodology failed because the threat environment evolved faster than the update cycle was designed to accommodate, in a direction the taxonomy was never structured to capture.</p>
+          <h3>Pillar Three: The CISA/DHS Framework Gap</h3>
+          <p>CISA and DHS have correctly identified three categories of AI risk to critical infrastructure: attacks using AI, attacks targeting AI systems, and failures in AI design and implementation. The problem is what it connects to, which is nothing within CPG 201. The identification of the threat and the methodology jurisdictions are legally required to use for planning against it exist in separate documents with no bridge between them. Federal agencies can name the threat. They cannot assess it within the framework they are mandated to use.<sup>45</sup></p>
+          <p>That gap has since deepened. In March 2026, CISA&#x27;s acting director testified before the House Homeland Security Committee that the ongoing DHS shutdown had forced the agency to scale back its core mission of helping state governments and critical infrastructure operators defend against cyber threats. In his words, reduced capacity to identify and communicate cyber threats presents a real opportunity for adversaries to exploit that gap in capability.<sup>6</sup></p>
+          <p>The rulemaking process for the Cyber Incident Reporting for Critical Infrastructure Act, already delayed past its statutory deadline, has been paused entirely. Seven scheduled stakeholder town halls were cancelled. The coordination mechanisms that were meant to partially compensate for the methodology gap between CISA&#x27;s threat framework and CPG 201 are now themselves suspended. The national preparedness architecture has a confirmed, widening vulnerability at the same moment the threat environment demands the opposite.</p>
+          <h2>Section 4: Operation Cascadian Shadow</h2>
+          <p>Operation Cascadian Shadow is a Multi-Hazard, Complex-Coordinated, Mass-Agentic Attack Exercise built on HSEEP-compliant architecture. It simulates a M7.3 earthquake and subsequent local bay tsunami serving as narrative cover for a coordinated, state-sponsored cyber-physical offensive. The natural disaster veils the actual threat, which is the permission structure the adversary exploits.</p>
+          <p>The scenario&#x27;s adversary leverages Living off the Land techniques and autonomous agentic workflows to monitor unencrypted radio traffic and Computer-Aided Dispatch entries in real time, automating tactical interference with emergency operations as they unfold. The exercise simulates an adaptive attack, where the threat profile responds to defensive actions as players take them.</p>
+          <p>Beyond physical destruction, the scenario deliberately poisons the information environment. Deepfake saturation and algorithmic sabotage of utility communications erode public trust in Unified Command. Deep socioeconomic divisions are seeded and amplified as chaos multipliers. Forged triage protocols and fabricated intentional neglect narratives induce cognitive friction that turns civilian populations against first responders and elected officials, fracturing the social contract at the precise moment operational cohesion is most critical.</p>
+          <p>Effective mitigation within the scenario requires deliberate decoupling from compromised digital networks in favor of analog redundancy, manual mechanical overrides, and out-of-band authentication ciphers. This transition to human-to-human relays establishes a non-digital Root of Trust, ensuring operational continuity even when automated infrastructure is weaponized against the jurisdiction.</p>
+          <p>The full exercise architecture, including the Situation Manual, Exercise Plan, and supporting appendices, is provided as Appendix A.</p>
+          <p><strong>Doctrine Statement: </strong><em>All digitalized life-safety functions will maintain an analog-verification parallel with dedicated staff and regular exercise facilitation. This parallel layer possesses authority and capability to assume lead operational status while maintaining primary mission objectives throughout a defined activation period.</em></p>
+          <p>FEMA&#x27;s Strategic Foresight 2050 initiative, published November 2024, explicitly identifies the growing Internet of Things as an expanding attack surface, noting that previously analog systems used to control functions at ports, wastewater treatment plants, and substations are now exposed to cyberattacks. Operation Cascadian Shadow places practitioners inside that exposure, forcing them to find their way out without the digital infrastructure they depend on. That is the training gap the existing literature identifies and does not fill. This exercise fills it.<sup>7</sup></p>
+          <h2>Section 5: Doctrine and Recommendations</h2>
+          <h3>The Non-Digital Root of Trust</h3>
+          <p>CPG 201 anchors national readiness to a deterministic formula that assumes threats are discrete, recovery windows are static, and the worst credible scenario can be held at a point in time. AI-augmented adversarial systems operate on none of those assumptions. They adapt and they interfere in real time. As GAO-25-107435 confirmed in December 2024, federal agencies currently lack the structural capacity to measure both the probability and magnitude of AI-augmented threats within existing guidance frameworks. The methodology does not need patching. The foundational assumptions need replacement.<sup>8</sup></p>
+          <p>Operation Cascadian Shadow validates a doctrine of analog architecture as the operational counterweight to agentic weaponization of digital infrastructure. When autonomous systems monitor unencrypted radio traffic, manipulate CAD entries, spoof SCADA data, and saturate the information environment with fabricated triage protocols, digital infrastructure stops being a tool and becomes a vector. The only reliable countermeasure is a parallel system that adversarial AI cannot reach.</p>
+          <p>The doctrine validated by Operation Cascadian Shadow rests on three operational requirements: a manual mechanical override for every life-safety function currently dependent on networked systems; out-of-band authentication ciphers established and exercised before an incident, not improvised during one; and pre-delegated, documented, drilled activation authority so that transition happens in seconds, not deliberation cycles.</p>
+          <h3>Recommendations</h3>
+          <h4>For FEMA</h4>
+          <p>Initiate a formal review of CPG 201&#x27;s core taxonomic and temporal assumptions in light of AI-augmented threat environments. The three-year update cycle and discrete threat classification model require structural revision, not supplemental guidance. HSEEP evaluation frameworks require the same review: current standards assess player performance against anticipated inject conditions, a measure that cannot capture jurisdictional resilience under adaptive, self-modifying adversarial pressure.</p>
+          <h4>For State, Local, Tribal, and Territorial Emergency Management Agencies</h4>
+          <p>Conduct an inventory of all life-safety functions currently dependent on networked digital infrastructure and establish documented analog verification parallels with pre-delegated activation authority for each. </p>
+          <h2>Section 6: Conclusion</h2>
+          <p>The threat environment does not pause for methodology reform. Jurisdictions conducting THIRA assessments today are producing capability targets against a threat landscape that will have evolved before those targets reach an approval signature. CPG 201 is obsolete because the environment outran the assumptions baked into its architecture, and the GAO confirmed in December 2024 that even federal agencies could not bridge that gap within existing guidance frameworks. Operation Cascadian Shadow exists because that confirmation demands a response practitioners can train against now, before the structural reforms this paper calls for have cleared a single rulemaking cycle. The doctrine it validates, analog architecture as the operational counterweight to agentic weaponization of digital infrastructure, is the only available countermeasure that adversarial AI cannot reach. Practitioners can exercise it today in every jurisdiction with resources already on hand.</p>
+          <h2>Bibliography</h2>
+          <p>U.S. Government Accountability Office. Artificial Intelligence: DHS Needs to Improve Risk Assessment Guidance for Critical Infrastructure Sectors. GAO-25-107435. December 18, 2024. https://www.gao.gov/products/gao-25-107435</p>
+          <p>Federal Emergency Management Agency. Strategic Foresight 2050 Final Report. November 2024. https://www.fema.gov/sites/default/files/documents/fema_strategic-foresight-2050-final-report.pdf</p>
+          <p>Federal Emergency Management Agency. Comprehensive Preparedness Guide 201: Threat and Hazard Identification and Risk Assessment (THIRA) and Stakeholder Preparedness Review (SPR) Guide. 3rd Edition. 2018. https://www.fema.gov/sites/default/files/2020-04/CPG201Final20180525.pdf</p>
+          <p>Cybersecurity and Infrastructure Security Agency. Artificial Intelligence Risk Categories and Mitigation Strategies for Critical Infrastructure. Version 1.0. December 2023. Cited in GAO-25-107435, footnote 28. Document distributed to Sector Risk Management Agencies; public AI resources available at https://www.cisa.gov/ai</p>
+          <p>Department of Homeland Security. Mitigating Artificial Intelligence Risk: Safety and Security Guidelines for Critical Infrastructure Owners and Operators. April 26, 2024. https://www.dhs.gov/sites/default/files/2024-04/24_0426_dhs_ai-ci-safety-security-guidelines-508c.pdf</p>
+          <p>Cybersecurity and Infrastructure Security Agency. Principles for the Secure Integration of Artificial Intelligence in Operational Technology. December 2025. https://www.cisa.gov/resources-tools/resources/principles-secure-integration-artificial-intelligence-operational-technology</p>
+          <p>Andersen, Nick. Written Testimony before the House Homeland Security Committee on the Effect of the DHS Shutdown on Agency Missions. March 2026. https://homeland.house.gov/wp-content/uploads/2026/03/2026-03-25-HRG-Testimony.pdf</p>
+          <p><em><strong>Appendix A: </strong></em><em>Operation Cascadian Shadow — Situation Manual, Exercise Plan, and Supporting Documents</em></p>
+          <p><em>Attached separately</em></p>
+          <h2>notes</h2>
+          <p>1 Comprehensive Preparedness Guide 201: Threat and Hazard Identification and Risk Assessment (THIRA) and Stakeholder Preparedness Review (SPR) Guide, 3rd ed. (Washington, DC: FEMA, 2018), https://www.fema.gov/sites/default/files/2020-04/CPG201Final20180525.pdf</p>
+          <p><sup>2</sup> Federal Emergency Management Agency, <em>2019 National Threat and Hazard Identification and Risk Assessment (National THIRA)</em> (Washington, DC: FEMA, 2019). See also CPG 201, 3rd ed., ibid.</p>
+          <p>3 U.S. Government Accountability Office, Artificial Intelligence: DHS Needs to Improve Risk Assessment Guidance for Critical Infrastructure Sectors, GAO-25-107435 (Washington, DC: GAO, December 18, 2024), https://www.gao.gov/products/gao-25-107435</p>
+          <p>4 Cybersecurity and Infrastructure Security Agency, Artificial Intelligence Risk Categories and Mitigation Strategies for Critical Infrastructure, Version 1.0 (Washington, DC: CISA, December 2023), https://www.cisa.gov/ai</p>
+          <p>5 Department of Homeland Security, Mitigating Artificial Intelligence Risk: Safety and Security Guidelines for Critical Infrastructure Owners and Operators (Washington, DC: DHS, April 26, 2024), https://www.dhs.gov/sites/default/files/2024-04/24_0426_dhs_ai-ci-safety-security-guidelines-508c.pdf</p>
+          <p>6 Nick Andersen, Written Testimony before the House Homeland Security Committee on the Effect of the DHS Shutdown on Agency Missions, March 2026, https://homeland.house.gov/wp-content/uploads/2026/03/2026-03-25-HRG-Testimony.pdf</p>
+          <p>7 Federal Emergency Management Agency, Strategic Foresight 2050 Final Report (Washington, DC: FEMA, November 2024), https://www.fema.gov/sites/default/files/documents/fema_strategic-foresight-2050-final-report.pdf</p>
+          <p><sup>8</sup> U.S. Government Accountability Office, <em>Artificial Intelligence: DHS Needs to Improve Risk Assessment Guidance,</em> GAO-25-107435; see endnote 3.</p>
+        </div>
+      </details>
+      <article class="paper-pages" aria-labelledby="paper-title">
+        <figure id="page-1">
+          <img src="the-moving-ceiling/page-01.webp" alt="Page 1 of 11" width="1314" height="1700" fetchpriority="high" decoding="async">
+        </figure>
+        <figure id="page-2">
+          <img src="the-moving-ceiling/page-02.webp" alt="Page 2 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-3">
+          <img src="the-moving-ceiling/page-03.webp" alt="Page 3 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-4">
+          <img src="the-moving-ceiling/page-04.webp" alt="Page 4 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-5">
+          <img src="the-moving-ceiling/page-05.webp" alt="Page 5 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-6">
+          <img src="the-moving-ceiling/page-06.webp" alt="Page 6 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-7">
+          <img src="the-moving-ceiling/page-07.webp" alt="Page 7 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-8">
+          <img src="the-moving-ceiling/page-08.webp" alt="Page 8 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-9">
+          <img src="the-moving-ceiling/page-09.webp" alt="Page 9 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-10">
+          <img src="the-moving-ceiling/page-10.webp" alt="Page 10 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+        <figure id="page-11">
+          <img src="the-moving-ceiling/page-11.webp" alt="Page 11 of 11" width="1314" height="1700" loading="lazy" decoding="async">
+        </figure>
+      </article>
+      <p class="paper-reference">The paper refers to Appendix A as a separate exercise package.</p>
+      <div class="article-nav">
+        <a href="../blog.html" class="article-back">&larr; All articles</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer au-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
+          <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
+          <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
+          <div class="au-social">
+            <a href="https://www.linkedin.com/company/island-mountain-llc/" target="_blank" rel="noopener" aria-label="Island Mountain on LinkedIn"><i class="ri-linkedin-fill"></i></a>
+            <a href="https://x.com/IslandMountain_" target="_blank" rel="noopener" aria-label="Island Mountain on X"><i class="ri-twitter-x-fill"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>What We Do</h3>
+          <ul class="footer-links">
+            <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
+            <li><a href="../forward-deployed-ai-engineering.html">Forward Deployed</a></li>
+            <li><a href="../lamprey-woven-security-governance.html">Lamprey &middot; Security Fabric</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3><a href="../solutions.html">Solutions</a></h3>
+          <ul class="footer-links">
+            <li><a href="../tribal-nations.html">Tribal Nations</a></li>
+            <li><a href="../government.html">Local Government</a></li>
+            <li><a href="../education.html">Higher Learning</a></li>
+            <li><a href="../casino-gaming.html">Casino Gaming</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../partnerships.html">Partnerships</a></li>
+            <li><a href="../blog.html">Blog</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../resources.html">Resources</a></li>
+            <li><a href="../contact.html">Start a Scoping Call</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="au-linkfarm">
+        <a href="../forward-deployed-ai-engineering.html">Local AI Servers</a>
+        <a href="../air-gapped-ai-inference.html">Air-Gapped AI Inference</a>
+        <a href="../on-premises-ai-cost-comparison.html">On-Premises AI</a>
+        <a href="../hipaa-local-ai-compliance.html">HIPAA-Compliant AI</a>
+        <a href="../itar-cmmc-ai-infrastructure.html">ITAR / CMMC AI</a>
+        <a href="../attorney-client-privilege-ai-risk.html">Attorney-Client Privilege AI</a>
+        <a href="../cloud-act-tribal-data.html">CLOUD Act &amp; Tribal Data</a>
+        <a href="../tribal-nations.html">Tribal Data Sovereignty (OCAP)</a>
+        <a href="../lamprey-woven-security-governance.html">Woven Security &amp; Governance</a>
+        <a href="../lamprey-woven-security-governance.html">Agentic Orchestration Governance</a>
+        <a href="../forward-deployed-ai-engineering.html">On-Prem LLM Deployment</a>
+        <a href="../blog.html">Local AI Blog</a>
+        <a href="../contact.html">Start a Scoping Call</a>
+      </div>
+
+      <p class="au-legal">Island Mountain AI Inc. provides emergency management solutions and forward-deployed engineering services. Nothing on this site constitutes an offer or sale of securities, or legal, compliance, tax, or investment advice. Compliance with HIPAA, ITAR, DFARS / CMMC, OCAP, and other frameworks depends on your organization's deployment, configuration, policies, and controls; on-premises hardware is one component of a compliant program, not a certification. Product specifications, model availability, and lead times are subject to change. Pricing is quoted by sales on a per-engagement basis. NVIDIA, RTX, and Blackwell, and all other marks are the property of their respective owners.</p>
+
+      <div class="footer-bottom flex-col-center-gap">
+        <p>&copy; 2026 Island Mountain AI Inc. All rights reserved. Hand-built in California by <span class="clr-copper">Basho Parks</span>.</p>
+        <div class="au-legallinks">
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+          <a href="../contact.html">Start a Scoping Call</a>
+          <a href="tel:+13414418740">1-341-441-8740</a>
+          <a href="mailto:basho@islandmountain.io">basho@islandmountain.io</a>
+          <a href="https://www.linkedin.com/company/island-mountain-llc/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/IslandMountain_" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script defer src="../js/main.min.js?v=4"></script>
+  <script defer src="../js/chat-widget.min.js?v=4"></script>
+</body>
+</html>
