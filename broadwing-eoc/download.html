@@ -80,7 +80,7 @@
     text-align: center;
     background: linear-gradient(180deg, rgb(8 13 24 / .68), transparent 26%);
   }
-  .eoc-h1 { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: clamp(2.3rem, 5.4vw, 3.8rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.06; color: var(--white); margin: .2em 0 0; }
+  .eoc-h1 img { display: block; width: clamp(10rem, 18vw, 15rem); height: auto; margin-inline: auto; }
   .eoc-h2 { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; color: var(--copper-light); margin: .35em 0 0; }
   .eoc-hrule { width: 100%; max-width: 420px; height: 3px; margin: 24px auto; border-radius: 2px; background: linear-gradient(90deg, var(--au-copper), var(--au-white-hot)); box-shadow: 0 0 14px var(--copper-glow); }
   .eoc-sub { max-width: 54ch; margin: 0 auto 36px; color: var(--au-muted); font-size: 1.1rem; line-height: 1.65; }
@@ -103,8 +103,6 @@
   }
   .eoc-intro { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 56px); text-align: left; }
   .eoc-intro p { margin: 14px 0; line-height: 1.6; }
-  .eoc-signature { display: inline-block; background: var(--au-ink); border-radius: var(--border-radius); }
-  .eoc-signature img { display: block; width: 164px; height: auto; border-radius: var(--border-radius-sm); }
   .eoc-intro .au-eyebrow-c { display: block; margin-top: 14px; }
   .eoc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
   .eoc-text-link { color: var(--copper-light); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
@@ -136,7 +134,6 @@
   .eoc-transcript p + p { margin-top: 1em; }
   @media (max-width: 760px) {
     .eoc-intro, .eoc-gallery-grid { grid-template-columns: minmax(0, 1fr); }
-    .eoc-signature img { width: 132px; height: auto; }
   }
   </style>
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
@@ -183,7 +180,9 @@
   <main>
     <section class="eoc-hero" aria-labelledby="broadwing-title">
       <div class="container">
-        <h1 class="eoc-h1" id="broadwing-title">Broadwing EOC</h1>
+        <h1 class="eoc-h1" id="broadwing-title">
+          <img src="/images/broadwing/broadwing-hawk-cutout.webp" alt="Broadwing EOC" width="480" height="266" decoding="async">
+        </h1>
       </div>
       <div class="eoc-feature" id="watch-broadwing">
         <video aria-label="Broadwing EOC overview film" controls muted playsinline preload="none" data-play-on-view poster="/images/broadwing/broadwing-film-poster.webp" width="1920" height="1080">
@@ -194,7 +193,6 @@
       </div>
       <div class="container eoc-intro">
         <div>
-          <div class="eoc-signature"><img src="/images/broadwing/broadwing-hawk-navy.webp" alt="" width="480" height="266"></div>
           <h2 class="eoc-h2">Emergency operations software</h2>
           <div class="eoc-actions" id="downloads">
             <a class="btn btn-primary" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">Get it from the Microsoft Store</a>
