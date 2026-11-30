@@ -42,7 +42,7 @@
   inline-size: fit-content;
   max-inline-size: calc(100% - 2 * var(--step-offset));
   transform: translateX(var(--card-offset));
-  padding: clamp(.95rem, 2vw, 1.4rem);
+  padding: clamp(.9rem, 1.7vw, 1.0625rem) clamp(.95rem, 2vw, 1.4rem);
   border: 1px solid color-mix(in srgb, var(--credo-accent) 61%, var(--credo-surface));
   border-inline-start: 4px solid var(--credo-accent);
   border-radius: var(--border-radius-lg);
@@ -53,14 +53,10 @@
 .credo-card:nth-child(2) { --credo-accent: #ffc18c; --credo-surface: #38271f; }
 .credo-card:nth-child(3) { --credo-accent: #a2e0b9; --credo-surface: #17342c; }
 .credo-card:nth-child(4) { --credo-accent: #debeff; --credo-surface: #2a2541; }
-.credo-ic {
-  padding: .4rem;
-  border: 1px solid color-mix(in srgb, var(--credo-accent) 34%, #0c1524);
-  border-radius: var(--border-radius);
-  background: #0c1524;
-}
 .credo-ic img {
-  width: clamp(2.85rem, 8vw, 4.6rem);
+  display: block;
+  width: clamp(3.8475rem, 10.8vw, 6.21rem);
+  filter: url(#credo-ink);
   height: auto;
 }
 .credo-card h2 {
