@@ -114,8 +114,12 @@
     /* No scrim over the hero photo: the cards carry their own translucent
        panel and float on the photo the whole way down. */
     .section-first { background-color: transparent; }
-    #broadwing-field-notes {
+    .blog-index {
       padding-top: calc(var(--nav-height, 80px) + clamp(20px, 4vw, 48px));
+    }
+    .blog-index h1 {
+      margin-bottom: clamp(24px, 4vw, 40px);
+      text-align: center;
     }
     .blog-grid {
       display: grid;
@@ -312,36 +316,10 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <section class="section section-dark em-resource-section" id="broadwing-field-notes">
-    <div class="container">
-      <div class="section-header">
-        <h1>Blog</h1>
-        <h2 class="text-xl">From the incident desk</h2>
-      </div>
-      <div class="card-grid card-grid-3">
-        <article class="card">
-          <h3>Brief a road closure the next shift can verify</h3>
-          <p>In the simulated Caballero Fire, the hospital liaison needs to know which part of SR-27 is closed. Open the Broadwing record, check both endpoints and read back the update time and source.</p>
-          <a href="/broadwing-eoc/download.html#exercise-brief">Work through the SR-27 example</a>
-        </article>
-        <article class="card">
-          <h3>Give the incoming shift a decision to trace</h3>
-          <p>Have the incoming planning chief find one open item on the board and trace it to the field report. During the debrief, assign someone to fix the first gap they hit and set a date to try again.</p>
-          <a href="/forward-deployed-ai-engineering.html">See how a Broadwing handoff is rehearsed</a>
-        </article>
-        <article class="card">
-          <h3>Test what stays reachable when internet drops</h3>
-          <p>Load local maps ahead of time, keep the host and local network up, then ask a partner desk to open a report. Write down which outside feeds or notifications need their own connection.</p>
-          <a href="/resources.html#get-started">Prepare a local map and host</a>
-        </article>
-      </div>
-      <p class="mt-16">For the reasoning behind the field notes, read <a href="/blog/the-island-mountain-doctrine.html">the distilled Doctrine</a>, <a href="/blog/capturing-institutional-knowledge-without-surveillance.html">the piece on institutional knowledge</a> and <a href="/blog/a-deployment-should-have-an-ending.html">the deployment handoff</a>.</p>
-    </div>
-  </section>
-
   <!-- Blog Grid -->
-  <section class="section">
+  <section class="section blog-index">
     <div class="container">
+      <h1>Blog</h1>
       <div class="blog-grid fade-in">
         <div class="blog-card beam-card">
           <div class="blog-card-meta">
