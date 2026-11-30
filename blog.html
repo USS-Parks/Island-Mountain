@@ -114,6 +114,9 @@
     /* No scrim over the hero photo: the cards carry their own translucent
        panel and float on the photo the whole way down. */
     .section-first { background-color: transparent; }
+    #broadwing-field-notes {
+      padding-top: calc(var(--nav-height, 80px) + clamp(20px, 4vw, 48px));
+    }
     .blog-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -307,22 +310,12 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <section class="em-service-hero em-backdrop-hero">
-    <div class="container">
-      <div class="em-service-choice">
-        <h1>Broadwing EOC field notes</h1>
-        <p>Read how an emergency team can use Broadwing to check a field report, brief the incoming shift and plan for a network outage.</p>
-        <div class="em-topic-links">
-          <a class="btn btn-primary" href="#broadwing-field-notes">Read the field notes</a>
-          <a class="btn btn-secondary" href="#technical-archive">Browse the technical archive</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section section-dark em-resource-section" id="broadwing-field-notes">
     <div class="container">
-      <div class="section-header"><h2>From the incident desk</h2></div>
+      <div class="section-header">
+        <h1>Blog</h1>
+        <h2 class="text-xl">From the incident desk</h2>
+      </div>
       <div class="card-grid card-grid-3">
         <article class="card">
           <h3>Brief a road closure the next shift can verify</h3>
@@ -341,46 +334,6 @@
         </article>
       </div>
       <p class="mt-16">For the reasoning behind the field notes, read <a href="/blog/the-island-mountain-doctrine.html">the distilled Doctrine</a>, <a href="/blog/capturing-institutional-knowledge-without-surveillance.html">the piece on institutional knowledge</a> and <a href="/blog/a-deployment-should-have-an-ending.html">the deployment handoff</a>.</p>
-    </div>
-  </section>
-
-  <!-- Pinned: agent security -->
-  <section class="section section-dark em-resource-section" id="technical-archive">
-    <div class="container">
-      <div class="section-header">
-        <h2>Technical archive</h2>
-      </div>
-      <div class="blog-grid fade-in">
-        <div class="blog-card beam-card">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">July 2, 2026</span>
-            <span class="blog-card-tag tag-technical">Technical</span>
-          </div>
-          <h2><a href="blog/agentic-orchestration-security-map.html">Agentic Orchestration and Security: The Complete Map of How AI Agents Work, and How They Get Attacked</a></h2>
-          <p class="blog-card-excerpt">A five-layer map of how AI agents work and get attacked, and the deterministic controls outside the model that break each attack.</p>
-          <a href="blog/agentic-orchestration-security-map.html" class="blog-card-read">Read &rarr;</a>
-        </div>
-        <div class="blog-card beam-card">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">July 26, 2026</span>
-            <span class="blog-card-tag tag-technical">Technical</span>
-            <span class="blog-card-tag tag-strategy">Strategy</span>
-          </div>
-          <h2><a href="blog/zimreaper-session-authority-ai-agent-credentials.html">ZimReaper Ran With a Human's Session. So Does Your AI Agent.</a></h2>
-          <p class="blog-card-excerpt">ZimReaper ran on a user's own Zimbra session and minted a password that survives a reset, and that's the default shape of an AI agent.</p>
-          <a href="blog/zimreaper-session-authority-ai-agent-credentials.html" class="blog-card-read">Read &rarr;</a>
-        </div>
-        <div class="blog-card beam-card">
-          <div class="blog-card-meta">
-            <span class="blog-card-date">June 30, 2026</span>
-            <span class="blog-card-tag tag-technical">Security</span>
-            <span class="blog-card-tag tag-industry">Industry</span>
-          </div>
-          <h2><a href="blog/agentjacking-fake-bug-report.html">Agentjacking Hit a $250B Company Through a Fake Bug Report. Air-Gapped Buys You Half the Fix.</a></h2>
-          <p class="blog-card-excerpt">One fake Sentry error report hijacked coding agents at a $250 billion company and 100-plus others, and air-gapped hardware only closes half of it.</p>
-          <a href="blog/agentjacking-fake-bug-report.html" class="blog-card-read">Read &rarr;</a>
-        </div>
-      </div>
     </div>
   </section>
 
