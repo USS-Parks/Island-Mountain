@@ -3,8 +3,14 @@
   if (!root) return;
   const stage = root.querySelector(".credo-stage");
   const canvas = stage.querySelector(".credo-fan");
-  const context = canvas.getContext("2d");
-  if (!context) return;
+  const settled = canvas.getContext("2d");
+  const sweepCanvas = document.createElement("canvas");
+  const moving = sweepCanvas.getContext("2d");
+  if (!settled || !moving) return;
+
+  sweepCanvas.className = canvas.className;
+  sweepCanvas.setAttribute("aria-hidden", "true");
+  canvas.after(sweepCanvas);
 
   const hub = stage.querySelector(".credo-hub");
   const region = root.querySelector(".credo-scroll");
@@ -20,6 +26,7 @@
     };
   });
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const touchPointer = matchMedia("(pointer: coarse)");
   const sweep = 150 * Math.PI / 180;
   const startAngle = -sweep / 2;
   const sectorAngle = sweep / entries.length;
@@ -29,6 +36,8 @@
   let layout;
   let layoutChanged = true;
   let scrollFrame = 0;
+  let paintedBlades = -1;
+  let paintedSweep = false;
 
   function position(element, x, y) {
     element.style.left = x + "px";
@@ -40,53 +49,67 @@
     return [x + rx * radius * Math.cos(angle), y + ry * radius * Math.sin(angle)];
   }
 
-  function arc(radius, from, to) {
+  function drawBlade(context, { accent, surface, lines }, index, opening) {
     const { x, y, rx, ry } = layout;
-    context.ellipse(x, y, rx * radius, ry * radius, 0, from, to);
+    const from = startAngle + sectorAngle * index + gutter;
+    const to = from + (sectorAngle - 2 * gutter) * opening;
+
+    context.beginPath();
+    context.moveTo(...ray(from, .12));
+    context.ellipse(x, y, rx, ry, 0, from, to);
+    context.lineTo(...ray(to, .12));
+    context.closePath();
+    context.fillStyle = surface + "e8";
+    context.fill();
+    context.lineWidth = 1.15;
+    context.strokeStyle = accent + "a8";
+    context.stroke();
+
+    context.lineWidth = 1;
+    context.strokeStyle = accent + "64";
+    for (const line of lines) {
+      if (line.fraction > opening) continue;
+      context.beginPath();
+      context.moveTo(...ray(line.angle, .12));
+      context.lineTo(...ray(line.angle, line.leaderEnd));
+      context.stroke();
+    }
+
+    if (opening < 1) {
+      context.beginPath();
+      context.moveTo(...ray(to, .13));
+      context.lineTo(...ray(to, 1));
+      context.lineWidth = 2;
+      context.strokeStyle = "#f2c46c";
+      context.stroke();
+    }
   }
 
   function paint() {
-    if (!layout) return;
-    context.clearRect(0, 0, layout.width, layout.height);
-    entries.forEach(({ accent, surface, emblem, phrase, lines }, i) => {
-      const opening = clamp(progress * entries.length - i);
-      emblem.style.opacity = clamp((opening - .50) / .26);
-      phrase.style.opacity = clamp(opening / .12);
-      for (const line of lines) line.node.style.opacity = clamp((opening - line.fraction) / .12);
-      if (!opening) return;
+    const units = progress * entries.length;
+    const complete = Math.floor(units);
+    const opening = units - complete;
+    const { width, height } = layout;
 
-      const from = startAngle + sectorAngle * i + gutter;
-      const to = from + (sectorAngle - 2 * gutter) * opening;
+    // Fully open blades stay on their own layer while the moving edge is redrawn.
+    if (complete !== paintedBlades) {
+      settled.clearRect(0, 0, width, height);
+      for (let i = 0; i < complete; i++) drawBlade(settled, entries[i], i, 1);
+      paintedBlades = complete;
+    }
+    if (opening || paintedSweep) {
+      moving.clearRect(0, 0, width, height);
+      if (opening) drawBlade(moving, entries[complete], complete, opening);
+      paintedSweep = opening > 0;
+    }
 
-      context.beginPath();
-      context.moveTo(...ray(from, .12));
-      arc(1, from, to);
-      context.lineTo(...ray(to, .12));
-      context.closePath();
-      context.fillStyle = surface + "e8";
-      context.fill();
-      context.lineWidth = 1.15;
-      context.strokeStyle = accent + "a8";
-      context.stroke();
-
-      context.lineWidth = 1;
-      context.strokeStyle = accent + "64";
-      for (const line of lines) {
-        if (line.fraction > opening) continue;
-        context.beginPath();
-        context.moveTo(...ray(line.angle, .12));
-        context.lineTo(...ray(line.angle, line.leaderEnd));
-        context.stroke();
-      }
-
-      if (opening < 1) {
-        context.beginPath();
-        context.moveTo(...ray(to, .13));
-        context.lineTo(...ray(to, 1));
-        context.lineWidth = 2;
-        context.strokeStyle = "#f2c46c";
-        context.stroke();
-      }
+    entries.forEach((entry, i) => {
+      const amount = clamp(units - i);
+      if (amount === entry.opening) return;
+      entry.opening = amount;
+      entry.emblem.style.opacity = clamp((amount - .50) / .26);
+      entry.phrase.style.opacity = clamp(amount / .12);
+      for (const line of entry.lines) line.node.style.opacity = clamp((amount - line.fraction) / .12);
     });
   }
 
@@ -159,28 +182,36 @@
     const height = stage.clientHeight;
     if (!width || !height) return;
     const compact = width <= 520;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    // The emblems and lettering keep native resolution. Only the colored canvas has a lower mobile pixel budget.
+    const maxRatio = compact || touchPointer.matches ? 1.25 : 2;
+    const ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
     const hubHalf = hub.offsetWidth / 2;
     const x = compact ? Math.max(hubHalf + 8, width * .135) : width * .20;
     const y = height / 2;
     const rx = width - x - 6;
     const ry = (y - 6) / Math.sin(sweep / 2);
     layout = { width, height, x, y, rx, ry };
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const pixelsWide = Math.round(width * ratio);
+    const pixelsHigh = Math.round(height * ratio);
+    for (const layer of [settled, moving]) {
+      if (layer.canvas.width !== pixelsWide) layer.canvas.width = pixelsWide;
+      if (layer.canvas.height !== pixelsHigh) layer.canvas.height = pixelsHigh;
+      layer.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
     position(hub, x, y);
     entries.forEach((entry, i) => placeSpokes(entry, i, compact));
+    layout.travel = reducedMotion.matches ? 0 : region.clientHeight - sticky.clientHeight;
+    layout.scrollStart = layout.travel > 0
+      ? window.scrollY + region.getBoundingClientRect().top - parseFloat(getComputedStyle(sticky).top)
+      : 0;
+    paintedBlades = -1;
     layoutChanged = true;
     syncScroll();
   }
 
   function syncScroll() {
-    const travel = region.clientHeight - sticky.clientHeight;
-    const top = parseFloat(getComputedStyle(sticky).top);
-    const next = reducedMotion.matches || travel <= 0
-      ? 1
-      : clamp((top - region.getBoundingClientRect().top) / travel);
+    if (!layout) return;
+    const next = layout.travel > 0 ? clamp((window.scrollY - layout.scrollStart) / layout.travel) : 1;
 
     if (next !== progress || layoutChanged) {
       progress = next;
@@ -205,6 +236,6 @@
   resize.observe(region);
   entries.forEach(({ lines }) => lines.forEach(({ node }) => resize.observe(node)));
   window.addEventListener("scroll", scheduleSync, { passive: true });
-  window.addEventListener("pageshow", scheduleSync);
+  window.addEventListener("pageshow", measure);
   reducedMotion.addEventListener("change", measure);
 })();
