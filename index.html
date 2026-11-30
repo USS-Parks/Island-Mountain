@@ -40,10 +40,8 @@
   /* Uniform icon rendering (matches the Woven page): normalize card icons to one white + one glow. */
   .au-card .au-ic img{ filter: brightness(0) invert(1); }
 
-  /* Homepage-only: drop the magenta band on the spotlight and the gold aura on
-     The Sovereign Stack statement, leaving the site's neutral dark background. Overrides the
-     !important rules in css/aurora.min.css?v=13 (this inline block loads after that stylesheet). */
-  .au-spotlight{ background:linear-gradient(180deg, var(--au-ink), var(--au-slate)) !important; }
+  /* Let the fixed map show through the spotlight's home-details panel. */
+  .au-spotlight{ background:transparent !important; }
   .au-statement{ background:linear-gradient(180deg,#0e1626,#0a0f1c) !important; }
 
   /* Verticals ("who it's for") layout - overrides the base .au-vgrid in css/aurora.min.css?v=13.
@@ -246,7 +244,7 @@
           </figure>
         </div>
         <div class="au-reveal au-spot-copy">
-          <p class="au-lede">If you'd like Basho to facilitate, we'll work out the hazard, the participating desks and what you want to learn before anybody starts moving pieces around the map. A regional coalition might bring its hospital liaison and volunteer response partners; a rural county might start with the people who'll open the shelter.</p>
+          <p class="au-lede">If you'd like us to facilitate, we'll work out the hazard, the participating desks and what you want to learn before anybody starts moving pieces around the map. A regional coalition might bring its hospital liaison and volunteer response partners; a rural county might start with the people who'll open the shelter.</p>
           <p class="au-lede au-spot-note">Give the night shift a generator request marked delivered. Somebody’s signed the work order, but down at the school gym there’s a perfectly good extension cord on the floor with nothing to plug it into. Run it in Broadwing and see who called the driver.</p>
           <p class="au-lede">We can also scope deployment and local data support. You'll know who's preparing the scenario, who's helping staff get started and who's keeping the data current between exercises. <a href="solutions.html" class="clr-copper">Choose a starting point</a> or <a href="contact.html" class="clr-copper">arrange a team demo with Basho</a>.</p>
         </div>
