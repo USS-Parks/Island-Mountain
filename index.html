@@ -137,45 +137,50 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"Island Mountain","url":"https://islandmountain.io","dateModified":"2026-11-29"}
   </script>
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
-  <link rel="stylesheet" href="css/home-em.css?v=7">
+  <link rel="stylesheet" href="css/home-em.css?v=8">
 </head>
 <body>
 
-  <!-- Fixed map backdrop for the sections below the hero. -->
+  <!-- Fixed exercise map backdrop. -->
   <div class="hero-backdrop" aria-hidden="true">
     <img src="images/broadwing/broadwing-eoc-s25.webp" srcset="images/broadwing/broadwing-eoc-s25-480.webp 480w, images/broadwing/broadwing-eoc-s25-960.webp 960w, images/broadwing/broadwing-eoc-s25.webp 1535w" sizes="(max-width: 850px) calc(100vw - 32px), min(52vw, 745px)" width="1535" height="927" fetchpriority="low" decoding="async" alt="">
   </div>
 
-  <nav class="navbar home-nav" aria-label="Main navigation">
-    <div class="container home-frame">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
       <ul class="nav-links">
-        <li class="home-nav-brand">
-          <a href="index.html" class="nav-logo site-identity" aria-label="Island Mountain home" aria-current="page">
-            <span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span>
-            <span>Island Mountain</span>
-          </a>
-        </li>
-        <li><a href="/broadwing-eoc/download.html">Broadwing EOC</a></li>
-        <li><a href="#exercise">Exercises</a></li>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
+        <li><a href="forward-deployed-ai-engineering.html">Forward Deployed</a></li>
+        <li><a href="lamprey-woven-security-governance.html">Security Fabric</a></li>
+        <li><a href="faq.html">FAQ</a></li>
         <li><a href="resources.html">Resources</a></li>
+        <li><a href="blog.html">Blog</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" class="nav-cta">Start a scoping call</a></li>
+        <li><a href="contact.html" class="nav-cta">Start a Scoping Call</a></li>
       </ul>
-      <button type="button" class="hamburger" aria-label="Menu" aria-controls="home-menu"><span></span><span></span><span></span></button>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
+  <!-- Mobile Sidebar -->
   <div class="sidebar-overlay"></div>
-  <div class="mobile-sidebar" id="home-menu">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="/broadwing-eoc/download.html">Broadwing EOC</a>
-    <a href="#exercise">Exercises</a>
+  <div class="mobile-sidebar">
+    <a href="index.html">Home</a>
+    <a href="/broadwing-eoc/download.html">Broadwing</a>
+    <a href="forward-deployed-ai-engineering.html">Forward Deployed</a>
+    <a href="lamprey-woven-security-governance.html">Security Fabric</a>
+    <a href="faq.html">FAQ</a>
     <a href="resources.html">Resources</a>
+    <a href="blog.html">Blog</a>
     <a href="about.html">About</a>
-    <a href="contact.html" class="nav-cta">Start a scoping call</a>
+    <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
   <main>
+    <div class="home-details">
     <section class="home-hero" aria-labelledby="broadwing-intro">
       <div class="container home-frame">
         <div>
@@ -193,7 +198,6 @@
         </figure>
       </div>
     </section>
-    <div class="home-details">
 
   <!-- Product spotlight -->
   <section class="au-section au-spotlight home-exercise" id="exercise">
