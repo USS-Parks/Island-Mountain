@@ -29,15 +29,15 @@
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-09-25">
   <title>Broadwing EOC for Exercises and Activations | Island Mountain</title>
-  <meta name="description" content="Explore both Broadwing modes, watch the exercise film, read the SR-27 brief and get Broadwing for Windows from the Microsoft Store.">
+  <meta name="description" content="Explore both Broadwing modes, watch the exercise film, read the SR-27 brief and download Broadwing EOC v4.2.0 for Windows, Linux and Android.">
   <link rel="canonical" href="https://islandmountain.io/broadwing-eoc/download">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Broadwing EOC for Exercises and Activations | Island Mountain">
-  <meta property="og:description" content="Explore both Broadwing modes, watch the exercise film, read the SR-27 brief and get Broadwing for Windows from the Microsoft Store.">
+  <meta property="og:description" content="Explore both Broadwing modes, watch the exercise film, read the SR-27 brief and download Broadwing EOC v4.2.0 for Windows, Linux and Android.">
   <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-01-map-terrain-davis-county.webp">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Broadwing EOC for Exercises and Activations | Island Mountain">
-  <meta name="twitter:description" content="Explore both Broadwing modes, watch the exercise film, read the SR-27 brief and get Broadwing for Windows from the Microsoft Store.">
+  <meta name="twitter:description" content="Explore both Broadwing modes, watch the exercise film, read the SR-27 brief and download Broadwing EOC v4.2.0 for Windows, Linux and Android.">
   <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-01-map-terrain-davis-county.webp">
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png?v=7">
@@ -84,6 +84,25 @@
   .eoc-hrule { width: 100%; max-width: 420px; height: 3px; margin: 24px auto; border-radius: 2px; background: linear-gradient(90deg, var(--au-copper), var(--au-white-hot)); box-shadow: 0 0 14px var(--copper-glow); }
   .eoc-sub { max-width: 54ch; margin: 0 auto 36px; color: var(--au-muted); font-size: 1.1rem; line-height: 1.65; }
   .eoc-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--border-radius-lg); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); padding: 36px 32px 28px; text-align: left; }
+  .eoc-dl { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; font-size: 1.05rem; padding: 16px 24px; }
+  .eoc-dl i { font-size: 1.25rem; }
+  .eoc-file + .eoc-file { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--au-line); }
+  .eoc-file-title { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-light); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .eoc-file-title i { color: var(--copper-light); font-size: 1.35rem; }
+  .eoc-file-note { color: var(--text-muted); font-size: .95rem; line-height: 1.65; margin: -2px 0 16px; }
+  .eoc-meta { display: grid; grid-template-columns: max-content 1fr; align-items: baseline; gap: 10px 22px; margin: 18px 0 0; font-size: .92rem; }
+  .eoc-meta dt { color: var(--text-muted); font-weight: 600; }
+  .eoc-meta dd { color: var(--text-light); margin: 0; min-width: 0; }
+  .eoc-hash { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .82rem; word-break: break-all; user-select: all; color: var(--copper-light); }
+  .eoc-links-inline { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; font-size: .9rem; }
+  .eoc-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+  .eoc-step { min-width: 0; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--border-radius); padding: 24px 22px; text-align: left; }
+  .eoc-step--wide { grid-column: 1 / -1; }
+  .eoc-step h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-light); margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+  .eoc-step h3 i { color: var(--copper); font-size: 1.25rem; }
+  .eoc-step p { color: var(--text-muted); font-size: .95rem; line-height: 1.65; margin: 0; }
+  .eoc-step p + p { margin-top: 12px; }
+  .eoc-code { display: block; margin: 12px 0 0; padding: 12px 14px; background: var(--au-ink); border: 1px solid var(--au-line); border-radius: var(--border-radius-sm); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .8rem; color: var(--text-light); overflow-x: auto; white-space: nowrap; }
   .eoc-section { padding: 48px 0; }
   .eoc-intro, .eoc-section > .container {
     padding-block: clamp(18px, 2.5vw, 32px);
@@ -97,6 +116,9 @@
   .eoc-foot { padding: 32px 0 40px; border-top: 1px solid var(--au-line); text-align: center; color: var(--slate-500); font-size: .88rem; }
   .eoc-foot a { color: var(--text-muted); }
   @media (max-width: 700px) {
+    .eoc-steps { grid-template-columns: 1fr; }
+    .eoc-meta { grid-template-columns: 1fr; gap: 4px; }
+    .eoc-meta dd { margin-bottom: 10px; }
     .eoc-card { padding: 28px 20px 20px; }
     .eoc-hero { padding-top: 40px; }
   }
@@ -105,7 +127,7 @@
   .eoc-intro .au-eyebrow-c { display: block; margin-top: 14px; }
   .eoc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
   .eoc-text-link { color: var(--copper-light); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
-  #downloads, #watch-broadwing, #screens, #exercise-brief { scroll-margin-top: calc(var(--nav-height, 68px) + 16px); }
+  #downloads, #direct-downloads, #linux-downloads, #android-download, #watch-broadwing, #screens, #exercise-brief { scroll-margin-top: calc(var(--nav-height, 68px) + 16px); }
   .eoc-feature { margin: 24px auto clamp(24px, 5vw, 64px); }
   .eoc-feature video {
     display: block; width: min(100%, 1920px); height: auto; aspect-ratio: 16 / 9;
@@ -195,6 +217,8 @@
           <h2 class="eoc-h2">Emergency operations software</h2>
           <div class="eoc-actions" id="downloads">
             <a class="btn btn-primary" href="https://apps.microsoft.com/detail/xpdlm5svgtzg4b">Get it from the Microsoft Store</a>
+            <a class="eoc-text-link" href="#linux-downloads">Linux (v4.2.0)</a>
+            <a class="eoc-text-link" href="#android-download">Android (v4.2.0)</a>
             <a class="eoc-text-link" href="#screens">Inside Broadwing</a>
           </div>
           <p>Broadwing EOC is Emergency Operations Center software for Local Governments, Tribal Nations, Health &amp; Human Services facilities, NGOs, and Higher Education campuses.</p>
@@ -227,6 +251,106 @@
         <p>Build an incident board, open ICS job aids and forms, and prepare Incident Action Plans. The common operating picture combines 3D terrain and role-colored buildings with incident data. Download exercise maps by county or incident, then track resources, damage assessments, situation reports and Community Lifelines against the same map.</p>
         <p>Staff can use ICS section and unit messaging channels, direct messages and standing meeting rooms. With federation configured, jurisdictions can share an incident while keeping their own servers. Broadwing exchanges data in CAP, EDXL, CoT, HAVE and GeoJSON.</p>
         <p>Press F1 on any screen to open the relevant chapter of the manual. Broadwing is released under the Apache License 2.0.</p>
+      </div>
+    </section>
+
+    <section class="eoc-section" id="direct-downloads">
+      <div class="container eoc-narrow">
+        <span class="au-eyebrow-c">Version 4.2.0</span>
+        <h2>Download Broadwing EOC</h2>
+        <p class="eoc-sub">Windows is available on the Microsoft Store. Full-parity Linux x86_64 packages and the signed Android field app are available below directly from Island Mountain.</p>
+
+        <div class="eoc-card" id="linux-downloads">
+          <div class="eoc-file">
+            <h3 class="eoc-file-title"><i class="ri-ubuntu-line" aria-hidden="true"></i> Linux (Ubuntu &amp; Debian x86_64)</h3>
+            <p class="eoc-file-note">Full parity with Windows v4.2.0. Bundles Node.js 24, PostgreSQL 16 + PostGIS 3.7, Caddy, offline 3D terrain and satellite imagery, and statewide packets and exercise catalogs for eleven Western states.</p>
+            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing_4.2.0_amd64.deb"><i class="ri-download-2-line" aria-hidden="true"></i> Download broadwing_4.2.0_amd64.deb</a>
+            <dl class="eoc-meta">
+              <dt>File</dt>
+              <dd>broadwing_4.2.0_amd64.deb</dd>
+              <dt>Size</dt>
+              <dd>2.00 GB (2,147,579,488 bytes)</dd>
+              <dt>SHA-256</dt>
+              <dd class="eoc-hash">3252038BF9A287D29B85D6ADCF8187F91A211132036048437059758E3B0B1CAD</dd>
+            </dl>
+            <div class="eoc-links-inline">
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing_4.2.0_amd64.deb.asc">GPG signature (.asc)</a>
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing_4.2.0_amd64.deb.sha256">SHA-256 file</a>
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing_4.2.0_amd64.deb.sbom.cdx.json">CycloneDX SBOM</a>
+            </div>
+          </div>
+
+          <div class="eoc-file">
+            <h3 class="eoc-file-title"><i class="ri-terminal-box-line" aria-hidden="true"></i> Linux (Fedora, RHEL &amp; Rocky x86_64)</h3>
+            <p class="eoc-file-note">RPM package for Red Hat-family distributions with the same full offline stack, 3D terrain, PostGIS database, and eleven-state data packs.</p>
+            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-4.2.0-1.x86_64.rpm"><i class="ri-download-2-line" aria-hidden="true"></i> Download broadwing-4.2.0-1.x86_64.rpm</a>
+            <dl class="eoc-meta">
+              <dt>File</dt>
+              <dd>broadwing-4.2.0-1.x86_64.rpm</dd>
+              <dt>Size</dt>
+              <dd>2.00 GB (2,147,402,910 bytes)</dd>
+              <dt>SHA-256</dt>
+              <dd class="eoc-hash">6E618C72E917374276A0B4D8174CCFC0C688D56177A82C2F3B90036297550051</dd>
+            </dl>
+            <div class="eoc-links-inline">
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-4.2.0-1.x86_64.rpm.asc">GPG signature (.asc)</a>
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-4.2.0-1.x86_64.rpm.sha256">SHA-256 file</a>
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-4.2.0-1.x86_64.rpm.sbom.cdx.json">CycloneDX SBOM</a>
+            </div>
+          </div>
+
+          <div class="eoc-file">
+            <h3 class="eoc-file-title"><i class="ri-box-3-line" aria-hidden="true"></i> Linux (Portable AppImage x86_64)</h3>
+            <p class="eoc-file-note">Self-contained portable executable for any modern x86_64 Linux desktop. Mark executable and run without root privileges.</p>
+            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-4.2.0-x86_64.AppImage"><i class="ri-download-2-line" aria-hidden="true"></i> Download Broadwing-4.2.0-x86_64.AppImage</a>
+            <dl class="eoc-meta">
+              <dt>File</dt>
+              <dd>Broadwing-4.2.0-x86_64.AppImage</dd>
+              <dt>Size</dt>
+              <dd>2.00 GB (2,147,277,150 bytes)</dd>
+              <dt>SHA-256</dt>
+              <dd class="eoc-hash">89359F7ADE9AC1576AFC8C3188C469611D84946DD8E72869D64F8CE709BDDE5D</dd>
+            </dl>
+            <div class="eoc-links-inline">
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-4.2.0-x86_64.AppImage.asc">GPG signature (.asc)</a>
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-4.2.0-x86_64.AppImage.sha256">SHA-256 file</a>
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-4.2.0-x86_64.AppImage.sbom.cdx.json">CycloneDX SBOM</a>
+            </div>
+          </div>
+
+          <div class="eoc-file" id="android-download">
+            <h3 class="eoc-file-title"><i class="ri-android-line" aria-hidden="true"></i> Android (Field App, Android 8.0+ / API 26+)</h3>
+            <p class="eoc-file-note">Native Android companion with offline field maps (USNG/MGRS/UTM search, 3D tilt, live legend, long-press pins), encrypted offline report queue, and built-in Training &amp; Exercise demo. Zero Google Play Services, zero Firebase, and zero background location tracking.</p>
+            <a class="btn btn-primary eoc-dl" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-EOC-4.2.0-android.apk"><i class="ri-download-2-line" aria-hidden="true"></i> Download Broadwing-EOC-4.2.0-android.apk</a>
+            <dl class="eoc-meta">
+              <dt>File</dt>
+              <dd>Broadwing-EOC-4.2.0-android.apk</dd>
+              <dt>Size</dt>
+              <dd>81.19 MB (85,131,024 bytes)</dd>
+              <dt>SHA-256</dt>
+              <dd class="eoc-hash">95321D912152B0DA2593BAC5E9D871024C13CD70DC4D35F91AED16E074B4D4DB</dd>
+              <dt>Signing cert</dt>
+              <dd class="eoc-hash">4485B63B640CC0C128F48C2B37567B4FE93C8DAC942A8E73B52433D0C9A03C1E</dd>
+            </dl>
+            <div class="eoc-links-inline">
+              <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-EOC-4.2.0-android.apk.sha256">SHA-256 file</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="eoc-steps">
+          <div class="eoc-step">
+            <h3><i class="ri-shield-check-line" aria-hidden="true"></i> Verify Linux packages</h3>
+            <p>Import the Island Mountain AI Inc. release key (<a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-release-key.asc">broadwing-release-key.asc</a>, fingerprint <span class="eoc-hash">FCD6 94CC 07E2 A49D 7B0A 8ED4 512E 7B95 A937 2997</span>) and verify the checksum and GPG signature before installing:</p>
+            <code class="eoc-code">curl -fsSLO https://cdn.islandmountain.io/broadwing-eoc/broadwing-release-key.asc &amp;&amp; gpg --import broadwing-release-key.asc</code>
+            <code class="eoc-code">sha256sum -c broadwing_4.2.0_amd64.deb.sha256 &amp;&amp; gpg --verify broadwing_4.2.0_amd64.deb.asc broadwing_4.2.0_amd64.deb</code>
+          </div>
+          <div class="eoc-step">
+            <h3><i class="ri-smartphone-line" aria-hidden="true"></i> Install on Android</h3>
+            <p>Download the signed APK on your Android 8.0+ phone or tablet, verify the SHA-256 checksum, and allow installation from your browser or file manager when Android prompts. For agency fleets, deploy the signed APK through your MDM or ADB.</p>
+            <code class="eoc-code">adb install -r Broadwing-EOC-4.2.0-android.apk</code>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -429,7 +553,7 @@
       <div class="container eoc-narrow">
         <h2>Read me</h2>
         <div class="eoc-notes">
-          <p>With maps loaded in advance and an organization-controlled Windows host up on the local network, staff can share reports and requests over that network when the internet drops. Fresh external feeds and outbound services won’t work without their own connections and the right configuration.</p>
+          <p>With maps loaded in advance and an organization-controlled Windows or Linux host up on the local network, staff can share reports and requests over that network when the internet drops. Fresh external feeds and outbound services won’t work without their own connections and the right configuration.</p>
           <p>The exercise library spans eleven Western states. If you’re choosing the first one for your team, pick the decision you’ll want to talk through at the debrief. What didn’t go to plan last time? Bring the person who had to straighten it out. We’ll start there.</p>
           <p><a class="eoc-text-link" href="/contact.html">Arrange a team demo with Basho Parks</a> &middot; <a class="eoc-text-link" href="#terms">Terms of use</a> &middot; <a class="eoc-text-link" href="#privacy">Privacy policy</a></p>
         </div>
@@ -457,7 +581,7 @@
         <span class="au-eyebrow-c">Broadwing EOC &middot; Last updated October 18, 2026</span>
         <h2>Privacy policy</h2>
         <div class="eoc-notes">
-          <p><strong>Who publishes it.</strong> Broadwing EOC is published by Island Mountain AI Inc. and maintained by Basho Parks. This policy covers the Broadwing EOC app on Windows and macOS. It does not cover this website; the website has its own <a href="../privacy.html">privacy policy</a>.</p>
+          <p><strong>Who publishes it.</strong> Broadwing EOC is published by Island Mountain AI Inc. and maintained by Basho Parks. This policy covers the Broadwing EOC app on Windows, Linux, macOS and Android. It does not cover this website; the website has its own <a href="../privacy.html">privacy policy</a>.</p>
           <p><strong>We don't collect your data.</strong> Broadwing runs on computers your organization owns, with its own database. It has no Island Mountain account, sends no usage analytics or telemetry, uploads no crash reports, and doesn't check back with us for updates. Nothing you enter in Broadwing reaches Island Mountain, and we have no way to see it.</p>
           <p><strong>What the app stores, and where.</strong> Broadwing keeps what your organization and its people enter: names, email addresses and phone numbers of staff and contacts, positions, incident records, messages, files, photos, signatures and map locations. It stays in your organization's database on your own computer or network host. Passwords are stored only as one-way scrypt hashes. A phone or tablet used in the field keeps a copy of its queued work so it can work without a signal; when a device PIN is set, that copy is encrypted. Training &amp; Exercise mode uses made-up exercise data only.</p>
           <p><strong>Location.</strong> The app reads a device's location only when a person asks it to, such as the location button on a field form or on the map, and only once each time. It doesn't track anyone.</p>
