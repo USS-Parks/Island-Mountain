@@ -1,164 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) - deferred until user interaction -->
+<script>document.documentElement.classList.add('js');</script>
 <script>
   (function(){
-    var loaded = false;
-    function loadGA(){
-      if(loaded) return;
-      loaded = true;
-      var s = document.createElement('script');
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R674E394D4';
-      s.async = true;
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'G-R674E394D4');
+    var loaded=false;
+    function loadGA(){ if(loaded)return; loaded=true;
+      var s=document.createElement('script'); s.src='https://www.googletagmanager.com/gtag/js?id=G-R674E394D4'; s.async=true; document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);} window.gtag=gtag; gtag('js',new Date()); gtag('config','G-R674E394D4');
     }
-    ['scroll','click','touchstart','keydown'].forEach(function(e){
-      document.addEventListener(e, loadGA, {once:true, passive:true});
-    });
-    setTimeout(loadGA, 5000);
+    ['scroll','click','touchstart','keydown'].forEach(function(e){document.addEventListener(e,loadGA,{once:true,passive:true});});
+    setTimeout(loadGA,5000);
   })();
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
-  <meta name="date" content="2026-06-06">
-  <title>Emergency Management for Higher Learning | Island Mountain</title>
-  <meta name="description" content="Exercise route status, campus reunification decisions and the handoff to a city or county EOC.">
+  <meta name="date" content="2026-12-12">
+  <title>Schools &amp; Higher Education | Broadwing EOC | Island Mountain</title>
+  <meta name="description" content="Use Broadwing EOC to rehearse reunification with school districts and campus staff, check field reports and agree on a pickup entrance.">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
   <link rel="stylesheet" href="css/style.min.css?v=17">
-  <link rel="stylesheet" href="icons/remixicon.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="icons/remixicon.css"></noscript>
+  <link rel="stylesheet" href="css/aurora.min.css?v=13">
+  <link rel="stylesheet" href="icons/remixicon.css">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-  @font-face {
-    font-family: 'Inter';
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url('fonts/inter-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: 'Space Grotesk';
-    font-style: normal;
-    font-weight: 300 700;
-    font-display: swap;
-    src: url('fonts/space-grotesk-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/space-grotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
   </style>
   <link rel="canonical" href="https://islandmountain.io/education.html">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Emergency Management for Higher Learning | Island Mountain">
-  <meta property="og:description" content="Exercise route status, campus reunification decisions and the handoff to a city or county EOC.">
+  <meta property="og:title" content="Schools &amp; Higher Education | Broadwing EOC | Island Mountain">
+  <meta property="og:description" content="Use Broadwing EOC to rehearse reunification with school districts and campus staff, check field reports and agree on a pickup entrance.">
   <meta property="og:url" content="https://islandmountain.io/education.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/hero-education.webp">
-
-  <!-- Twitter Card -->
+  <meta property="og:image" content="https://islandmountain.io/images/audiences/campus.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emergency Management for Higher Learning | Island Mountain">
-  <meta name="twitter:description" content="Exercise route status, campus reunification decisions and the handoff to a city or county EOC.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/hero-education.webp">
-
-  <!-- FAQPage Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Does cloud AI create FERPA compliance risk?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It can. The school-official exception needs a vendor under your direct control over records, and proving that control is an audit that never ends. On district hardware, no third party receives them."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does our institution need additional IT staff?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. We build it on-site with your people, write the SOPs they'll run it by, and hand over the keys. Tiered support covers upkeep if you'd rather not."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <!-- BreadcrumbList Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://islandmountain.io/"},
-      {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://islandmountain.io/solutions.html"},
-      {"@type": "ListItem", "position": 3, "name": "Education", "item": "https://islandmountain.io/education.html"}
-    ]
-  }
-  </script>
-
-  <!-- Product Schema -->
+  <meta name="twitter:title" content="Schools &amp; Higher Education | Broadwing EOC | Island Mountain">
+  <meta name="twitter:description" content="Use Broadwing EOC to rehearse reunification with school districts and campus staff, check field reports and agree on a pickup entrance.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/audiences/campus.webp">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "On-premises AI configuration and deployment for school districts",
-  "provider": {
-    "@type": "Organization",
-    "name": "Island Mountain AI Inc.",
-    "url": "https://islandmountain.io"
-  },
-  "areaServed": "US",
-  "description": "Exercise route status, campus reunification decisions and the handoff to a city or county EOC."
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/education.html#page",
+      "url": "https://islandmountain.io/education.html",
+      "name": "Schools & Higher Education | Broadwing EOC | Island Mountain",
+      "description": "Use Broadwing EOC to rehearse reunification with school districts and campus staff, check field reports and agree on a pickup entrance.",
+      "inLanguage": "en-US",
+      "image": "https://islandmountain.io/images/audiences/campus.webp",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Broadwing EOC",
+        "url": "https://islandmountain.io/broadwing-eoc/download"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Who We Serve",
+          "item": "https://islandmountain.io/solutions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Schools & Higher Education",
+          "item": "https://islandmountain.io/education.html"
+        }
+      ]
+    }
+  ]
 }
-</script>
-  <style>/* readable headline over the industry hero photo */
-  .hero-photo::after{background-image:linear-gradient(180deg,rgba(15,23,42,.34) 0%,rgba(15,23,42,.48) 40%,rgba(15,23,42,.5) 62%,rgba(15,23,42,.9) 100%)}</style>
+  </script>
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
-  <link rel="stylesheet" href="/css/em-service.css?v=4">
+  <link rel="stylesheet" href="/css/audiences.css?v=1">
+  <link rel="stylesheet" href="/css/site-audiences.css?v=1">
+  <script defer src="/js/site-audiences.js?v=1"></script>
 </head>
 <body>
-
-
-  <!-- Hero background photo -->
-
-  <!-- Navbar -->
   <nav class="navbar">
     <div class="container">
       <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
+        <li><details class="audience-nav is-audience">
+              <summary>Who We Serve</summary>
+              <div class="audience-links">
+                <a href="/government.html">Local Government</a>
+                <a href="/tribal-nations.html">Tribal Nations &amp; Rancherias</a>
+                <a href="/health-human-services.html">Health &amp; Human Services</a>
+                <a href="/education.html" aria-current="page">Schools &amp; Higher Education</a>
+                <a href="/energy-utilities.html">Utilities &amp; Essential Services</a>
+                <a href="/community-volunteers.html">Community &amp; Volunteer Groups</a>
+                <a href="/solutions.html">All audiences</a>
+              </div>
+            </details></li>
         <li><a href="forward-deployed-ai-engineering.html">Forward Deployed</a></li>
         <li><a href="resources.html">Resources</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html" class="nav-cta">Start a Scoping Call</a></li>
       </ul>
-      <button class="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
+  <!-- Mobile Sidebar -->
   <div class="sidebar-overlay"></div>
   <div class="mobile-sidebar">
     <a href="index.html">Home</a>
     <a href="/broadwing-eoc/download.html">Broadwing</a>
+    <details class="audience-nav is-audience">
+      <summary>Who We Serve</summary>
+      <div class="audience-links">
+        <a href="/government.html">Local Government</a>
+        <a href="/tribal-nations.html">Tribal Nations &amp; Rancherias</a>
+        <a href="/health-human-services.html">Health &amp; Human Services</a>
+        <a href="/education.html" aria-current="page">Schools &amp; Higher Education</a>
+        <a href="/energy-utilities.html">Utilities &amp; Essential Services</a>
+        <a href="/community-volunteers.html">Community &amp; Volunteer Groups</a>
+        <a href="/solutions.html">All audiences</a>
+      </div>
+    </details>
     <a href="forward-deployed-ai-engineering.html">Forward Deployed</a>
     <a href="resources.html">Resources</a>
     <a href="blog.html">Blog</a>
@@ -166,246 +149,27 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <!-- Hero -->
-  <section class="em-service-hero">
-    <div class="container em-service-grid">
-      <div>
-        <span class="hero-badge">Emergency management for higher learning</span>
-        <h1>Student Data Privacy Isn't Optional. Your AI Architecture Shouldn't Treat It That Way.</h1>
-        <p>A campus emergency coordinator needs to know which buildings can receive people and who's handling reunification. The city or county EOC needs those decisions. Protected student records still go through the campus's approved channels.</p>
-      </div>
-      <figure class="em-evidence"><img srcset="images/hero-education-mobile.webp?v=2 800w, images/hero-education.webp?v=2 1536w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-education.webp?v=2" alt="College campus with students" fetchpriority="high" decoding="async" width="1536" height="1024"></figure>
-    </div>
-  </section>
+  <main class="places campus" id="content">
+<section class="cover" aria-labelledby="title"><div class="headrow bound"><div><div class="product"><img width="52" height="30" src="/images/broadwing/broadwing-credo-hub.webp" alt=""><span>Broadwing EOC</span></div><h1 id="title"><span>Schools &amp;</span> <span>higher education</span></h1></div><div><p class="lead">If you’re using a college gym for family reunification, ask a bus driver and the campus custodian to mark the doors they’d use on the same map.</p><a href="#example" class="action">Try the district exercise<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div></div><div class="photo"><img src="/images/audiences/campus.webp" alt="A school bus pulling up to a campus gym with blue double doors and two staff members at the entrance." fetchpriority="high"></div></section>
+<section class="evidence" id="example" aria-labelledby="inapp"><div class="pair bound"><div class="account"><span class="kicker">North Coast Storm exercise</span>
+<h2 id="inapp">The missing photos on 14th Street</h2><p>The note about flooding near Eureka High says “Photos attached.” Broadwing shows 46 reports and zero photos, so you’ll want to call the crew on 14th Street before you reroute the buses.</p>
+<button type="button" class="zoomlink" data-focus="0.136,0.28,0.65,0.36" data-picture="capture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M11 7v8m-4-4h8m2 6 5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Enlarge the report list</button>
+</div><figure class="record">
+<button type="button" class="screen" data-picture="capture" aria-label="Enlarge the complete Broadwing screen"><img src="/images/broadwing/broadwing-eoc-s05.webp" id="capture" alt="The North Coast Storm exercise lists 46 field reports and zero with a photo, including a flooding report near Eureka High School."><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></svg></span></button>
+<figcaption><span>Field Reports</span><span>Training &amp; Exercise</span></figcaption>
+</figure></div></section>
+<section class="ending" aria-labelledby="last"><div class="bound outro"><div class="continuity"><h2 id="last">The next campus exercise</h2><p>With a map installed on the local host, school and campus crews can rehearse through an internet outage. The district can keep student release records in the system it already uses.</p>
+<details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M5 12h14"/></svg>Following up after the drill</summary><p>If an entrance needs clearer signs, put the work in the After Action Report while the custodian’s still in the room. Agree on who’ll handle it before the next drill.</p></details></div><a class="call" href="/contact.html">Plan a campus exercise<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section>
+<dialog class="magnify" aria-labelledby="modal_title">
+<div class="modalbar"><strong id="modal_title">Broadwing EOC</strong><button type="button" class="sizer" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M11 7v8m-4-4h8m2 6 5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M7 11h8m2 6 5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></button><button type="button" class="dismiss" aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<div class="glass" tabindex="0" role="region" aria-label="Image viewer"><img alt=""></div></dialog>
+</main>
 
-  <!-- Breadcrumb -->
-  <nav class="breadcrumb">
-    <a href="index.html">Home</a><span>&rsaquo;</span><a href="solutions.html">Solutions</a><span>&rsaquo;</span>Education
-  </nav>
-
-  <!-- The Problem -->
-  <section class="section section-first">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">The Student Privacy Problem</span>
-        <h2>The Cloud AI Problem for Educational Institutions</h2>
-      </div>
-      <div class="fade-in content-narrow">
-        <div class="em-service-choice">
-          <p>In a campus exercise, hand the jurisdiction a route and building status, then confirm who'll update it when a road closes. The image below is exercise geography outside the campus example.</p>
-          <p><a href="/broadwing-eoc/download.html#screens">Explore the route and facility screens in Broadwing</a></p>
-        </div>
-        <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s19.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s19-480.webp" width="480" height="270" alt="Exercise street map with route segments in red and green" decoding="async"></a><figcaption>Exercise map of an urban corridor. Red and green segments illustrate what a route status looks like.</figcaption></figure>
-        <p class="body-lg">FERPA (20 U.S.C. &sect; 1232g) requires institutional control over student records, and COPPA and state laws like SOPIPA restrict what third parties get. A cloud AI vendor is a third party running under its own terms. On hardware you own the records stay on your network, and it&#39;ll run air-gapped.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-pt-32">
-    <div class="container">
-      <div class="badge-wrap">
-      <div class="authority-badge"><i class="ri-shield-check-line authority-badge-icon"></i><span class="authority-badge-label">FERPA (34 CFR 99)</span></div>
-      <div class="authority-badge"><i class="ri-parent-line authority-badge-icon"></i><span class="authority-badge-label">COPPA</span></div>
-      <div class="authority-badge"><i class="ri-government-line authority-badge-icon"></i><span class="authority-badge-label">State Student Privacy Laws</span></div>
-      </div>
-    </div>
-  </section>
-  <!-- The build -->
-  <section class="section section-darker">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">The Build</span>
-        <h2>We Build It Around How Your District Runs</h2>
-      </div>
-      <div class="fade-in content-narrow">
-        <p class="body-lg">We build the agents that carry a district&#39;s week: IEP drafting, lesson planning against your standards, grant writing, public-records responses, board-packet prep. When the work needs a model trained on your curriculum and student-services process, we&#39;ll build that too. We’ll agree on who can access the records and how your team will review changes. We hand it over once your people can run it.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Workflows -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Workflows</span>
-        <h2>Campus Workflows a Deployment Supports</h2>
-      </div>
-      <div class="card-grid card-grid-3 fade-in">
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/curriculum-design-assist-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Curriculum Design Assistance</h3>
-          <p>Course outlines, rubrics and materials built from your learning objectives.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/document-review-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Student Record Summarization</h3>
-          <p>Advisor summaries from transcripts and advising notes.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/analytics-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Research Data Analysis</h3>
-          <p>Unpublished findings analyzed on institutional hardware.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/document-drafting-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Administrative Document Drafting</h3>
-          <p>Accreditation reports, board presentations and admissions correspondence.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/grant-funding-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Grant Proposal Support</h3>
-          <p>Grant narratives and budget justifications drafted where the data lives.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/assessment-grading-assist-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Assessment &amp; Grading Assistance</h3>
-          <p>Rubrics and feedback drafted from your assessment data.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Comparison Table -->
-  <section class="section section-darker">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Cost Comparison</span>
-        <h2>Cloud AI vs. an On-Premise Deployment</h2>
-      </div>
-      <div class="table-wrapper fade-in">
-        <table>
-          <thead>
-            <tr>
-              <th></th>
-              <th>Cloud AI (200 Users)</th>
-              <th>An Island Mountain Deployment</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Year 1 Cost</strong></td>
-              <td>$48,000 - $240,000</td>
-              <td class="highlight-cell">One-time purchase (quoted to the deployment; unlimited users)</td>
-            </tr>
-            <tr>
-              <td><strong>Year 3 Cumulative</strong></td>
-              <td>$144,000 - $720,000</td>
-              <td class="highlight-cell">Scoped in Discovery</td>
-            </tr>
-            <tr>
-              <td><strong>Student Data Location</strong></td>
-              <td>Commercial cloud servers</td>
-              <td class="highlight-cell">Your campus data center</td>
-            </tr>
-            <tr>
-              <td><strong>Per-Token Fees</strong></td>
-              <td>$10 - $40 per million tokens (edu)</td>
-              <td class="highlight-cell">None</td>
-            </tr>
-            <tr>
-              <td><strong>FERPA Exposure</strong></td>
-              <td>Depends on vendor contract terms</td>
-              <td class="highlight-cell">Student data never leaves campus</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="comparison-note fade-in mt-20">
-        <i class="ri-information-line"></i>
-        Cloud estimates based on educational pricing of $20-$100/user/month.
-      </div>
-    </div>
-  </section>
-
-  <!-- What You Do Not Get -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Honest Limitations</span>
-        <h2>What You Do Not Get</h2>
-      </div>
-      <div class="risk-grid fade-in">
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-plugins.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Integrations Are Scoped in Discovery</h4>
-          <p>There&#39;s no connector catalog. Canvas, PowerSchool or Banner gets connected only if Discovery says it&#39;s safe, on its own expiring credential.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/higher-learning-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>No Automated Grading</h4>
-          <p>It drafts rubrics and feedback but doesn&#39;t grade student work or generate scores. Educators make every evaluation decision.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-default-access.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Patching Is Part of the Build</h4>
-          <p>Exploits land within hours of a patch now, so the handoff includes the runbook: what gets patched, who approves it, how it rolls back.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="section section-darker">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Education Questions</span>
-        <h2>Questions Educators Ask</h2>
-      </div>
-      <div class="risk-grid fade-in">
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/higher-learning-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Does cloud AI create FERPA compliance risk?</h4>
-          <p>It can. The school-official exception needs a vendor under your direct control over records, and proving that control is an audit that never ends. On district hardware, no third party receives them.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Does our institution need additional IT staff?</h4>
-          <p>No. We build it on-site with your people, write the SOPs they&#39;ll run it by, and hand over the keys. Tiered support covers upkeep if you&#39;d rather not.</p>
-        </div>
-      </div>
-      <div class="text-center-mt-32">
-        <a href="resources.html" class="btn btn-secondary">See All FAQs</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Compliance Disclaimer -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="fade-in founder-box">
-        <p class="scenario-text">We&#39;re an engineering practice, not a compliance authority, and this page isn&#39;t legal advice.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <!-- AI cost comparison calculator -->
-  <link rel="stylesheet" href="css/calculator.css?v=2">
-  <section class="section">
-    <div class="container">
-      <div class="im-calc" data-im-calc-preset="education"><noscript>Interactive cost calculator (requires JavaScript): owning your AI on-premises versus renting cloud inference, with the break-even for your workload.</noscript></div>
-    </div>
-  </section>
-  <script defer src="js/calculator.js"></script>
-  <section class="section section-darker text-center">
-    <div class="container fade-in">
-      <h2>Ready to Keep Student Data on Campus?</h2>
-      <p class="cta-sub-wrap">Bring the campus desk that'll make the reunification call and the jurisdiction that'll receive it. We'll work out what they should rehearse.</p>
-      <div class="btn-group">
-        <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
-        <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>
-      </div>
-      <p class="cta-subtitle"><i class="ri-phone-line icon-copper-mr-sm"></i>Or call directly: <a href="tel:+13414418740" class="copper-semibold">1-341-441-8740</a></p>
-      <p class="bio-note"><a href="solutions.html">See other regulated contexts we work in</a> or explore: <a href="government.html">Government</a> &middot; <a href="research-labs.html">Research Labs</a></p>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="eager" decoding="async"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -418,59 +182,40 @@
           <h3>What We Do</h3>
           <ul class="footer-links">
             <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
-            <li><a href="forward-deployed-ai-engineering.html">Forward Deployed</a></li>
+            <li><a href="/forward-deployed-ai-engineering.html">Forward Deployed</a></li>
           </ul>
         </div>
         <div>
-          <h3><a href="solutions.html">Solutions</a></h3>
+          <h3><a href="solutions.html">Who We Serve</a></h3>
           <ul class="footer-links footer-links--split">
-            <li><a href="tribal-nations.html">Tribal Nations</a></li>
             <li><a href="government.html">Local Government</a></li>
-            <li><a href="education.html">Higher Learning</a></li>
-            <li><a href="casino-gaming.html">Casino Gaming</a></li>
-            <li><a href="law-firms.html">Law Firms</a></li>
-            <li><a href="medical-practices.html">Medical Practices</a></li>
-            <li><a href="insurance.html">Insurance</a></li>
-            <li><a href="financial-services.html">Financial Services</a></li>
-            <li><a href="defense-contractors.html">Defense Contractors</a></li>
-            <li><a href="research-labs.html">Research Labs</a></li>
-            <li><a href="energy-utilities.html">Energy &amp; Utilities</a></li>
+            <li><a href="tribal-nations.html">Tribal Nations &amp; Rancherias</a></li>
+            <li><a href="health-human-services.html">Health &amp; Human Services</a></li>
+            <li><a href="education.html" aria-current="page">Schools &amp; Higher Education</a></li>
+            <li><a href="energy-utilities.html">Utilities &amp; Essential Services</a></li>
+            <li><a href="community-volunteers.html">Community &amp; Volunteer Groups</a></li>
           </ul>
         </div>
         <div>
           <h3>Company</h3>
           <ul class="footer-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="partnerships.html">Partnerships</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="resources.html">Resources &amp; FAQ</a></li>
-            <li><a href="contact.html">Start a Scoping Call</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/partnerships.html">Partnerships</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/resources.html">Resources &amp; FAQ</a></li>
+            <li><a href="/contact.html">Start a Scoping Call</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="au-linkfarm">
-        <a href="forward-deployed-ai-engineering.html">Local AI Servers</a>
-        <a href="air-gapped-ai-inference.html">Air-Gapped AI Inference</a>
-        <a href="on-premises-ai-cost-comparison.html">On-Premises AI</a>
-        <a href="hipaa-local-ai-compliance.html">HIPAA-Compliant AI</a>
-        <a href="itar-cmmc-ai-infrastructure.html">ITAR / CMMC AI</a>
-        <a href="attorney-client-privilege-ai-risk.html">Attorney-Client Privilege AI</a>
-        <a href="cloud-act-tribal-data.html">CLOUD Act &amp; Tribal Data</a>
-        <a href="tribal-nations.html">Tribal Data Sovereignty (OCAP)</a>
-        <a href="forward-deployed-ai-engineering.html">On-Prem LLM Deployment</a>
-        <a href="blog.html">Local AI Blog</a>
-        <a href="contact.html">Start a Scoping Call</a>
-      </div>
-
-      <p class="au-legal">Island Mountain AI Inc. provides emergency management solutions and forward-deployed engineering services. Nothing on this site constitutes an offer or sale of securities, or legal, compliance, tax, or investment advice. Compliance with HIPAA, ITAR, DFARS / CMMC, OCAP, and other frameworks depends on your organization's deployment, configuration, policies, and controls; on-premises hardware is one component of a compliant program, not a certification. Product specifications, model availability, and lead times are subject to change. Pricing is quoted by sales on a per-engagement basis. All product names and marks are the property of their respective owners.</p>
+      <p class="au-legal">Island Mountain AI Inc. provides emergency management solutions and forward-deployed engineering services. Nothing on this site constitutes an offer or sale of securities, or legal, compliance, tax, or investment advice.</p>
 
       <div class="footer-bottom flex-col-center-gap">
-        <p>&copy; 2026 Island Mountain AI Inc. All rights reserved. Hand-built in California by <span class="clr-copper">Basho Parks</span>.</p>
+        <p>&copy; 2026 Island Mountain AI Inc. All rights reserved. Built in California by <span class="clr-copper">Basho Parks</span>.</p>
         <div class="au-legallinks">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-          <a href="contact.html">Start a Scoping Call</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+          <a href="/contact.html">Start a Scoping Call</a>
           <a href="tel:+13414418740">1-341-441-8740</a>
           <a href="mailto:basho@islandmountain.io">basho@islandmountain.io</a>
           <a href="https://www.linkedin.com/company/island-mountain-llc/" target="_blank" rel="noopener">LinkedIn</a>
@@ -479,9 +224,8 @@
       </div>
     </div>
   </footer>
-
+  <script defer src="/js/audiences.js?v=1"></script>
   <script defer src="js/main.min.js?v=4"></script>
   <script defer src="js/chat-widget.min.js?v=4"></script>
-
 </body>
 </html>

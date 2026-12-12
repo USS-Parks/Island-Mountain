@@ -94,6 +94,8 @@
   </script>
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="css/home-em.css?v=9">
+  <link rel="stylesheet" href="/css/site-audiences.css?v=1">
+  <script defer src="/js/site-audiences.js?v=1"></script>
 </head>
 <body>
 
@@ -109,6 +111,18 @@
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
+        <li><details class="audience-nav">
+              <summary>Who We Serve</summary>
+              <div class="audience-links">
+                <a href="/government.html">Local Government</a>
+                <a href="/tribal-nations.html">Tribal Nations &amp; Rancherias</a>
+                <a href="/health-human-services.html">Health &amp; Human Services</a>
+                <a href="/education.html">Schools &amp; Higher Education</a>
+                <a href="/energy-utilities.html">Utilities &amp; Essential Services</a>
+                <a href="/community-volunteers.html">Community &amp; Volunteer Groups</a>
+                <a href="/solutions.html">All audiences</a>
+              </div>
+            </details></li>
         <li><a href="forward-deployed-ai-engineering.html">Forward Deployed</a></li>
         <li><a href="resources.html">Resources</a></li>
         <li><a href="blog.html">Blog</a></li>
@@ -124,6 +138,18 @@
   <div class="mobile-sidebar">
     <a href="index.html">Home</a>
     <a href="/broadwing-eoc/download.html">Broadwing</a>
+    <details class="audience-nav">
+      <summary>Who We Serve</summary>
+      <div class="audience-links">
+        <a href="/government.html">Local Government</a>
+        <a href="/tribal-nations.html">Tribal Nations &amp; Rancherias</a>
+        <a href="/health-human-services.html">Health &amp; Human Services</a>
+        <a href="/education.html">Schools &amp; Higher Education</a>
+        <a href="/energy-utilities.html">Utilities &amp; Essential Services</a>
+        <a href="/community-volunteers.html">Community &amp; Volunteer Groups</a>
+        <a href="/solutions.html">All audiences</a>
+      </div>
+    </details>
     <a href="forward-deployed-ai-engineering.html">Forward Deployed</a>
     <a href="resources.html">Resources</a>
     <a href="blog.html">Blog</a>
@@ -260,48 +286,52 @@
       <div class="night-wrap">
         <div class="night-row">
           <h2 class="night-heading" id="audience-title">Who we serve</h2>
-          <a class="night-link" href="solutions.html">Explore all solutions <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+          <a class="night-link" href="solutions.html">All six audiences <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
         </div>
         <div class="night-teams">
         <a class="night-team" data-rise href="government.html">
-          <div class="team-photo"><img src="images/local-govt-vertical.webp" alt="Municipal City Hall building" width="800" height="600" loading="lazy"></div>
+          <div class="team-photo"><img src="images/hero-government.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="team-text">
             <img class="au-vcard-icon" src="images/icons/local-govt-ai-icon.webp?v=4" alt="" width="72" height="72" loading="lazy">
             <h3>Local Government</h3>
-            <p>The shelter lead needs a delivery time. Who's calling the driver, and what will the next shift inherit?</p>
+            <p>City Hall can pass along a first damage estimate while the inspector finishes walking the block.</p>
             <span class="team-go">Explore <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
           </div>
         </a>
         <a class="night-team" data-rise href="tribal-nations.html">
-          <div class="team-photo"><img src="images/tribal-nations-vertical.webp" alt="Central Council of the Tlingit and Haida Indian Tribes of Alaska building" width="800" height="450" loading="lazy"></div>
+          <div class="team-photo"><img src="images/hero-tribal-nations.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="team-text">
             <img class="au-vcard-icon" src="images/icons/tribal-nation-icon.webp?v=4" alt="" width="72" height="72" loading="lazy">
-            <h3>Tribal Nations</h3>
-            <p>The Nation decides what to share with a neighboring jurisdiction. Its authority doesn't end at the edge of the map.</p>
+            <h3>Tribal Nations &amp; Rancherias</h3>
+            <p>The road crew can share a detour while the family’s original call stays with the Nation.</p>
+            <span class="team-go">Explore <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="night-team" data-rise href="health-human-services.html">
+          <div class="team-photo"><img src="images/hero-medical-practices.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="team-text">
+            <img class="au-vcard-icon" src="images/icons/hipaa-ai-icon.webp?v=4" alt="" width="72" height="72" loading="lazy">
+            <h3>Health &amp; Human Services</h3>
+            <p>A dispatcher checks when a rural clinic last reported before sending a driver up the valley.</p>
             <span class="team-go">Explore <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
           </div>
         </a>
         <a class="night-team" data-rise href="education.html">
-          <div class="team-photo"><img src="images/higher-learning-vertical.webp" alt="College campus with students" width="800" height="533" loading="lazy"></div>
+          <div class="team-photo"><img src="images/audiences/campus.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="team-text">
             <img class="au-vcard-icon" src="images/icons/higher-learning-ai-icon.webp?v=4" alt="" width="72" height="72" loading="lazy">
-            <h3>Higher Learning</h3>
-            <p>A campus closure changes the route to a community shelter. The county needs to know before the buses leave.</p>
+            <h3>Schools &amp; Higher Education</h3>
+            <p>Bus drivers and campus staff can agree on a pickup entrance before the reunification drill.</p>
             <span class="team-go">Explore <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
           </div>
         </a>
-        <a class="night-team" data-rise href="casino-gaming.html">
-          <div class="team-photo"><img src="images/casino-vertical.webp" alt="Tribal gaming casino and resort" width="800" height="450" loading="lazy"></div>
-          <div class="team-text">
-            <img class="au-vcard-icon" src="images/icons/casino-ai-icon.webp?v=4" alt="" width="72" height="72" loading="lazy">
-            <h3>Casino Gaming</h3>
-            <p>The duty manager has guests upstairs and a power outage downstairs. Who's coordinating with local responders?</p>
-            <span class="team-go">Explore <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
-          </div>
-        </a>
+        </div>
+        <div class="night-more-audiences">
+          <a class="night-link" href="energy-utilities.html">Utilities &amp; Essential Services <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+          <a class="night-link" href="community-volunteers.html">Community &amp; Volunteer Groups <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
     <section class="night-notes night-block" aria-labelledby="blog-rail-heading">
       <div class="night-wrap">
@@ -825,19 +855,14 @@
           </ul>
         </div>
         <div>
-          <h3><a href="solutions.html">Solutions</a></h3>
-          <ul class="footer-links footer-links--split">
-            <li><a href="tribal-nations.html">Tribal Nations</a></li>
+          <h3><a href="solutions.html">Who We Serve</a></h3>
+          <ul class="footer-links audience-footer">
             <li><a href="government.html">Local Government</a></li>
-            <li><a href="education.html">Higher Learning</a></li>
-            <li><a href="casino-gaming.html">Casino Gaming</a></li>
-            <li><a href="law-firms.html">Law Firms</a></li>
-            <li><a href="medical-practices.html">Medical Practices</a></li>
-            <li><a href="insurance.html">Insurance</a></li>
-            <li><a href="financial-services.html">Financial Services</a></li>
-            <li><a href="defense-contractors.html">Defense Contractors</a></li>
-            <li><a href="research-labs.html">Research Labs</a></li>
-            <li><a href="energy-utilities.html">Energy &amp; Utilities</a></li>
+            <li><a href="tribal-nations.html">Tribal Nations &amp; Rancherias</a></li>
+            <li><a href="health-human-services.html">Health &amp; Human Services</a></li>
+            <li><a href="education.html">Schools &amp; Higher Education</a></li>
+            <li><a href="energy-utilities.html">Utilities &amp; Essential Services</a></li>
+            <li><a href="community-volunteers.html">Community &amp; Volunteer Groups</a></li>
           </ul>
         </div>
         <div>

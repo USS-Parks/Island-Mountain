@@ -1,162 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) - deferred until user interaction -->
+<script>document.documentElement.classList.add('js');</script>
 <script>
   (function(){
-    var loaded = false;
-    function loadGA(){
-      if(loaded) return;
-      loaded = true;
-      var s = document.createElement('script');
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R674E394D4';
-      s.async = true;
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'G-R674E394D4');
+    var loaded=false;
+    function loadGA(){ if(loaded)return; loaded=true;
+      var s=document.createElement('script'); s.src='https://www.googletagmanager.com/gtag/js?id=G-R674E394D4'; s.async=true; document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);} window.gtag=gtag; gtag('js',new Date()); gtag('config','G-R674E394D4');
     }
-    ['scroll','click','touchstart','keydown'].forEach(function(e){
-      document.addEventListener(e, loadGA, {once:true, passive:true});
-    });
-    setTimeout(loadGA, 5000);
+    ['scroll','click','touchstart','keydown'].forEach(function(e){document.addEventListener(e,loadGA,{once:true,passive:true});});
+    setTimeout(loadGA,5000);
   })();
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
-  <meta name="date" content="2026-06-06">
-  <title>Emergency Management for Energy and Utilities | Island Mountain</title>
-  <meta name="description" content="Practice reporting service disruption, restoration priorities and the time of the next update to an EOC.">
+  <meta name="date" content="2026-12-12">
+  <title>Utilities &amp; Essential Services | Broadwing EOC | Island Mountain</title>
+  <meta name="description" content="Coordinate power and water service updates with the county in Broadwing EOC and check when the next lifeline assessment is due.">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
   <link rel="stylesheet" href="css/style.min.css?v=17">
-  <link rel="stylesheet" href="icons/remixicon.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="icons/remixicon.css"></noscript>
+  <link rel="stylesheet" href="css/aurora.min.css?v=13">
+  <link rel="stylesheet" href="icons/remixicon.css">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-  @font-face {
-    font-family: 'Inter';
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url('fonts/inter-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: 'Space Grotesk';
-    font-style: normal;
-    font-weight: 300 700;
-    font-display: swap;
-    src: url('fonts/space-grotesk-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url('fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/space-grotesk-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
   </style>
   <link rel="canonical" href="https://islandmountain.io/energy-utilities.html">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Emergency Management for Energy and Utilities | Island Mountain">
-  <meta property="og:description" content="Practice reporting service disruption, restoration priorities and the time of the next update to an EOC.">
+  <meta property="og:title" content="Utilities &amp; Essential Services | Broadwing EOC | Island Mountain">
+  <meta property="og:description" content="Coordinate power and water service updates with the county in Broadwing EOC and check when the next lifeline assessment is due.">
   <meta property="og:url" content="https://islandmountain.io/energy-utilities.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-04-map-critical-facilities-inundation.webp">
-
-  <!-- Twitter Card -->
+  <meta property="og:image" content="https://islandmountain.io/images/audiences/water.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emergency Management for Energy and Utilities | Island Mountain">
-  <meta name="twitter:description" content="Practice reporting service disruption, restoration priorities and the time of the next update to an EOC.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-04-map-critical-facilities-inundation.webp">
-
-  <!-- FAQPage Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Does cloud AI complicate NERC CIP compliance?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, though it isn't banned. CIP-004-7 and CIP-011-3 let BCSI sit with a cloud provider under documented controls. The cost is the paperwork and the new conduit."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does the system connect to SCADA or operational technology?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Not by default. It sits on the IT side and works from what you hand it. If Discovery calls for a read-only feed, we'll scope it with your OT team."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <!-- BreadcrumbList Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://islandmountain.io/"},
-      {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://islandmountain.io/solutions.html"},
-      {"@type": "ListItem", "position": 3, "name": "Energy & Utilities", "item": "https://islandmountain.io/energy-utilities.html"}
-    ]
-  }
-  </script>
-
-  <!-- Service Schema -->
+  <meta name="twitter:title" content="Utilities &amp; Essential Services | Broadwing EOC | Island Mountain">
+  <meta name="twitter:description" content="Coordinate power and water service updates with the county in Broadwing EOC and check when the next lifeline assessment is due.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/audiences/water.webp">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "On-premises AI configuration and deployment for energy and utility operators",
-  "provider": {
-    "@type": "Organization",
-    "name": "Island Mountain AI Inc.",
-    "url": "https://islandmountain.io"
-  },
-  "areaServed": "US",
-  "description": "Practice reporting service disruption, restoration priorities and the time of the next update to an EOC."
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/energy-utilities.html#page",
+      "url": "https://islandmountain.io/energy-utilities.html",
+      "name": "Utilities & Essential Services | Broadwing EOC | Island Mountain",
+      "description": "Coordinate power and water service updates with the county in Broadwing EOC and check when the next lifeline assessment is due.",
+      "inLanguage": "en-US",
+      "image": "https://islandmountain.io/images/audiences/water.webp",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Broadwing EOC",
+        "url": "https://islandmountain.io/broadwing-eoc/download"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Who We Serve",
+          "item": "https://islandmountain.io/solutions.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Utilities & Essential Services",
+          "item": "https://islandmountain.io/energy-utilities.html"
+        }
+      ]
+    }
+  ]
 }
-</script>
+  </script>
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
-  <link rel="stylesheet" href="/css/em-service.css?v=4">
+  <link rel="stylesheet" href="/css/audiences.css?v=1">
+  <link rel="stylesheet" href="/css/site-audiences.css?v=1">
+  <script defer src="/js/site-audiences.js?v=1"></script>
 </head>
 <body>
-
-
-  <!-- Hero background photo -->
-
-  <!-- Navbar -->
   <nav class="navbar">
     <div class="container">
       <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
+        <li><details class="audience-nav is-audience">
+              <summary>Who We Serve</summary>
+              <div class="audience-links">
+                <a href="/government.html">Local Government</a>
+                <a href="/tribal-nations.html">Tribal Nations &amp; Rancherias</a>
+                <a href="/health-human-services.html">Health &amp; Human Services</a>
+                <a href="/education.html">Schools &amp; Higher Education</a>
+                <a href="/energy-utilities.html" aria-current="page">Utilities &amp; Essential Services</a>
+                <a href="/community-volunteers.html">Community &amp; Volunteer Groups</a>
+                <a href="/solutions.html">All audiences</a>
+              </div>
+            </details></li>
         <li><a href="forward-deployed-ai-engineering.html">Forward Deployed</a></li>
         <li><a href="resources.html">Resources</a></li>
         <li><a href="blog.html">Blog</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html" class="nav-cta">Start a Scoping Call</a></li>
       </ul>
-      <button class="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
+  <!-- Mobile Sidebar -->
   <div class="sidebar-overlay"></div>
   <div class="mobile-sidebar">
     <a href="index.html">Home</a>
     <a href="/broadwing-eoc/download.html">Broadwing</a>
+    <details class="audience-nav is-audience">
+      <summary>Who We Serve</summary>
+      <div class="audience-links">
+        <a href="/government.html">Local Government</a>
+        <a href="/tribal-nations.html">Tribal Nations &amp; Rancherias</a>
+        <a href="/health-human-services.html">Health &amp; Human Services</a>
+        <a href="/education.html">Schools &amp; Higher Education</a>
+        <a href="/energy-utilities.html" aria-current="page">Utilities &amp; Essential Services</a>
+        <a href="/community-volunteers.html">Community &amp; Volunteer Groups</a>
+        <a href="/solutions.html">All audiences</a>
+      </div>
+    </details>
     <a href="forward-deployed-ai-engineering.html">Forward Deployed</a>
     <a href="resources.html">Resources</a>
     <a href="blog.html">Blog</a>
@@ -164,246 +149,27 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <!-- Hero -->
-  <section class="em-service-hero">
-    <div class="container em-service-grid">
-      <div>
-        <span class="hero-badge">Emergency management for energy and utilities</span>
-        <h1>Critical Infrastructure Data Doesn't Leave the Facility. Period.</h1>
-        <p>A utility liaison tells the EOC what won't be restored in time for its next briefing, what comes first and when the next update's due. Restricted operating details stay on the utility's approved channel.</p>
-      </div>
-      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-04-map-critical-facilities-inundation.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s08-960.webp" srcset="/images/broadwing/broadwing-eoc-s08-480.webp 480w, /images/broadwing/broadwing-eoc-s08-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="510" alt="Alcova Dam Emergency exercise map with hatched inundation" decoding="async"></a><figcaption>Alcova Dam Emergency exercise. The hatched overlay marks the exercise inundation area.</figcaption></figure>
-    </div>
-  </section>
+  <main class="places plant" id="content">
+<section class="cover" aria-labelledby="title"><div class="photo"><img src="/images/audiences/water.webp" alt="Two water district operators on the walkway above a settling basin, outside the pump house." fetchpriority="high"></div><div class="rug"><div class="product"><img width="52" height="30" src="/images/broadwing/broadwing-credo-hub.webp" alt=""><span>Broadwing EOC</span></div><h1 id="title"><span>Utilities &amp;</span> <span>essential services</span></h1></div><div class="note"><p>The power’s back at the well, but it’ll take most of the afternoon to refill the tank. The county wants to know how much water’s in it now.</p><a href="#example" class="action">Compare the lifelines<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div></section>
+<section class="evidence field" id="example" aria-labelledby="inapp">
+<div class="bound"><div class="overview"><div class="account"><span class="kicker">Community Lifelines</span>
+<h2 id="inapp">The water operator’s next reading</h2><p>Under <strong>ESFs &amp; Lifelines</strong>, the power and water operators sign their own assessments. County staff can see when each checked in and when the next update’s due.</p>
+<button type="button" class="zoomlink" data-focus="0.54,0.254,0.457,0.718" data-picture="capture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M11 7v8m-4-4h8m2 6 5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg>Enlarge the assessments</button>
+</div><div class="continuity"><h2 id="last">A reading by radio</h2><p>When the feed’s out, a dispatcher can log the operator’s radio report on the utility’s local host. The utility decides what goes in the county briefing.</p>
+<details><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M5 12h14"/></svg>Testing an isolated control room</summary><p>Once you’ve loaded the service area map, try the handoff on an isolated network. See if the next shift can retrieve the operator’s reading after a restart.</p></details></div></div><figure class="record">
+<button type="button" class="screen" data-picture="capture" aria-label="Enlarge the complete Broadwing screen"><img src="/images/broadwing/broadwing-eoc-03-community-lifelines.webp" id="capture" alt="The Alcova Dam exercise in Broadwing with Energy selected and Water Systems visible below it."><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></svg></span></button>
+<figcaption><span>Alcova Dam</span><span>Training &amp; Exercise</span></figcaption>
+</figure><div class="lastline"><a class="call" href="/contact.html">Plan a utility exercise<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section>
+<dialog class="magnify" aria-labelledby="modal_title">
+<div class="modalbar"><strong id="modal_title">Broadwing EOC</strong><button type="button" class="sizer" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M11 7v8m-4-4h8m2 6 5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M7 11h8m2 6 5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></button><button type="button" class="dismiss" aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic "><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<div class="glass" tabindex="0" role="region" aria-label="Image viewer"><img alt=""></div></dialog>
+</main>
 
-  <!-- Breadcrumb -->
-  <nav class="breadcrumb">
-    <a href="index.html">Home</a><span>&rsaquo;</span><a href="solutions.html">Solutions</a><span>&rsaquo;</span>Energy &amp; Utilities
-  </nav>
-
-  <!-- The Problem -->
-  <section class="section section-first">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">The Critical Infrastructure Problem</span>
-        <h2>The Cloud AI Problem for Critical Infrastructure Operators</h2>
-      </div>
-      <div class="fade-in content-narrow">
-        <div class="em-service-choice">
-          <p>In the Beartooth Front Flood exercise, look at the sewer lift station field report. Decide who's reporting the effect on service, which restoration priority the EOC needs and when the liaison will check back.</p>
-          <p><a href="/broadwing-eoc/download.html#shot-s09">See the Energy lifeline example</a></p>
-        </div>
-        <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s11.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s11-480.webp" width="480" height="238" alt="Beartooth Front Flood exercise field report for a sewer lift station" decoding="async"></a><figcaption>Beartooth Front Flood exercise. The field report concerns a sewer lift station.</figcaption></figure>
-        <p class="body-lg">IEC 62443 sets security levels for OT zones, and at SL-3 or SL-4 it&#39;s hard to justify a cloud AI connection. Every external connection out of your electronic security perimeter also lands under NERC CIP-005. A system you own sits inside the perimeter, and it&#39;ll run fully air-gapped.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-pt-32">
-    <div class="container">
-      <div class="badge-wrap">
-      <div class="authority-badge"><i class="ri-shield-check-line authority-badge-icon"></i><span class="authority-badge-label">NERC CIP-003 to CIP-013</span></div>
-      <div class="authority-badge"><i class="ri-settings-3-line authority-badge-icon"></i><span class="authority-badge-label">IEC 62443</span></div>
-      <div class="authority-badge"><i class="ri-lock-line authority-badge-icon"></i><span class="authority-badge-label">TSA Security Directives</span></div>
-      </div>
-    </div>
-  </section>
-  <!-- The build -->
-  <section class="section section-darker">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">The Build</span>
-        <h2>We Build It Around How Your Utility Runs</h2>
-      </div>
-      <div class="fade-in content-narrow">
-        <p class="body-lg">We build the agents that carry the work stacking up between shifts: outage reports, regulatory filings, field-report synthesis, the CIP evidence an auditor asks for. When the work needs a model trained on your asset map, we&#39;ll build that too. We’ll agree on who can access the records and how your team will review changes. We hand it over once your people can run it.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Workflows -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Workflows</span>
-        <h2>Operational Workflows a Deployment Supports</h2>
-      </div>
-      <div class="card-grid card-grid-3 fade-in">
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/analytics-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Predictive Maintenance Analysis</h3>
-          <p>Sensor data and failure histories read for maintenance patterns.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/grid-ops-doc-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Grid Operations Documentation</h3>
-          <p>Shift summaries and operations reports drafted from your data.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/compliance-evidence-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>NERC CIP Compliance Reporting</h3>
-          <p>Evidence binders and audit prep kept on-premises.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/pipeline-monitoring-analysis-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Flow &amp; Integrity Monitoring</h3>
-          <p>Integrity data, flow measurements and anomaly results analyzed locally.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/remediation-workflow-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Outage Response Documentation</h3>
-          <p>After-action reports and restoration timelines, written during the event.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon-im"><img src="images/icons/regulatory-filing-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h3>Regulatory Filing Drafting</h3>
-          <p>FERC and state filings drafted from your compliance data.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Comparison Table -->
-  <section class="section section-darker">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Cost Comparison</span>
-        <h2>Cloud AI vs. an On-Premise Deployment</h2>
-      </div>
-      <div class="table-wrapper fade-in">
-        <table>
-          <thead>
-            <tr>
-              <th></th>
-              <th>Cloud AI (25 Users)</th>
-              <th>Island Mountain build</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Year 1 Cost</strong></td>
-              <td>$15,000 - $60,000</td>
-              <td class="highlight-cell">One-time purchase (quoted to the deployment)</td>
-            </tr>
-            <tr>
-              <td><strong>Year 5 Cumulative</strong></td>
-              <td>$75,000 - $300,000 + compliance costs</td>
-              <td class="highlight-cell">Scoped in Discovery</td>
-            </tr>
-            <tr>
-              <td><strong>OT Data Location</strong></td>
-              <td>Cloud provider servers</td>
-              <td class="highlight-cell">Your facility, air-gapped</td>
-            </tr>
-            <tr>
-              <td><strong>Per-Token Fees</strong></td>
-              <td>$15 - $60 per million tokens</td>
-              <td class="highlight-cell">None</td>
-            </tr>
-            <tr>
-              <td><strong>NERC CIP Exposure</strong></td>
-              <td>External conduit complicates ESP</td>
-              <td class="highlight-cell">Inside your security perimeter</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="comparison-note fade-in mt-20">
-        <i class="ri-information-line"></i>
-        Cloud estimates based on AI platforms charging $50-$200/user/month.
-      </div>
-    </div>
-  </section>
-
-  <!-- What You Do Not Get -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Honest Limitations</span>
-        <h2>What You Do Not Get</h2>
-      </div>
-      <div class="risk-grid fade-in">
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-plugins.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Integrations Are Scoped in Discovery</h4>
-          <p>There&#39;s no connector catalog. Your OMS, DMS or market systems connect only if Discovery says it&#39;s safe, on their own expiring credential.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/server-rack-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>No Real-Time Grid Management</h4>
-          <p>It won&#39;t dispatch generation, control substations or run the grid in real time. An operator still owns those decisions.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-default-access.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Patching Is Part of the Build</h4>
-          <p>Exploits land within hours of a patch now, so the handoff includes the runbook: what gets patched, who approves it, how it rolls back.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="section section-darker">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-badge">Energy &amp; Utilities Questions</span>
-        <h2>Questions Energy Companies Ask</h2>
-      </div>
-      <div class="risk-grid fade-in">
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/air-gapped-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Does cloud AI complicate NERC CIP compliance?</h4>
-          <p>Yes, though it isn&#39;t banned. CIP-004-7 and CIP-011-3 let BCSI sit with a cloud provider under documented controls. The cost is the paperwork and the new conduit.</p>
-        </div>
-        <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/agentic-orchestration-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Does the system connect to SCADA or operational technology?</h4>
-          <p>Not by default. It sits on the IT side and works from what you hand it. If Discovery calls for a read-only feed, we&#39;ll scope it with your OT team.</p>
-        </div>
-      </div>
-      <div class="text-center-mt-32">
-        <a href="resources.html" class="btn btn-secondary">See All FAQs</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Compliance Disclaimer -->
-  <section class="section section-dark">
-    <div class="container">
-      <div class="fade-in founder-box">
-        <p class="scenario-text">We&#39;re an engineering practice, not a compliance authority, and this page isn&#39;t legal advice.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <!-- AI cost comparison calculator -->
-  <link rel="stylesheet" href="css/calculator.css?v=2">
-  <section class="section">
-    <div class="container">
-      <div class="im-calc" data-im-calc-preset="energy"><noscript>Interactive cost calculator (requires JavaScript): owning your AI on-premises versus renting cloud inference, with the break-even for your workload.</noscript></div>
-    </div>
-  </section>
-  <script defer src="js/calculator.js"></script>
-  <section class="section section-darker text-center">
-    <div class="container fade-in">
-      <h2>Ready to Keep Operational Data Inside the Perimeter?</h2>
-      <p class="cta-sub-wrap">Bring the utility liaison and the EOC desk that needs the update. We'll scope the handoff around what they can share.</p>
-      <div class="btn-group">
-        <a href="contact.html" class="btn btn-primary">Start a Scoping Call</a>
-        <a href="forward-deployed-ai-engineering.html" class="btn btn-secondary">How We Work</a>
-      </div>
-      <p class="cta-subtitle"><i class="ri-phone-line icon-copper-mr-sm"></i>Or call directly: <a href="tel:+13414418740" class="copper-semibold">1-341-441-8740</a></p>
-      <p class="bio-note"><a href="solutions.html">See other regulated contexts we work in</a> or explore: <a href="defense-contractors.html">Defense Contractors</a> &middot; <a href="government.html">Government</a></p>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="eager" decoding="async"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -416,59 +182,40 @@
           <h3>What We Do</h3>
           <ul class="footer-links">
             <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
-            <li><a href="forward-deployed-ai-engineering.html">Forward Deployed</a></li>
+            <li><a href="/forward-deployed-ai-engineering.html">Forward Deployed</a></li>
           </ul>
         </div>
         <div>
-          <h3><a href="solutions.html">Solutions</a></h3>
+          <h3><a href="solutions.html">Who We Serve</a></h3>
           <ul class="footer-links footer-links--split">
-            <li><a href="tribal-nations.html">Tribal Nations</a></li>
             <li><a href="government.html">Local Government</a></li>
-            <li><a href="education.html">Higher Learning</a></li>
-            <li><a href="casino-gaming.html">Casino Gaming</a></li>
-            <li><a href="law-firms.html">Law Firms</a></li>
-            <li><a href="medical-practices.html">Medical Practices</a></li>
-            <li><a href="insurance.html">Insurance</a></li>
-            <li><a href="financial-services.html">Financial Services</a></li>
-            <li><a href="defense-contractors.html">Defense Contractors</a></li>
-            <li><a href="research-labs.html">Research Labs</a></li>
-            <li><a href="energy-utilities.html">Energy &amp; Utilities</a></li>
+            <li><a href="tribal-nations.html">Tribal Nations &amp; Rancherias</a></li>
+            <li><a href="health-human-services.html">Health &amp; Human Services</a></li>
+            <li><a href="education.html">Schools &amp; Higher Education</a></li>
+            <li><a href="energy-utilities.html" aria-current="page">Utilities &amp; Essential Services</a></li>
+            <li><a href="community-volunteers.html">Community &amp; Volunteer Groups</a></li>
           </ul>
         </div>
         <div>
           <h3>Company</h3>
           <ul class="footer-links">
-            <li><a href="about.html">About</a></li>
-            <li><a href="partnerships.html">Partnerships</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="resources.html">Resources &amp; FAQ</a></li>
-            <li><a href="contact.html">Start a Scoping Call</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/partnerships.html">Partnerships</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/resources.html">Resources &amp; FAQ</a></li>
+            <li><a href="/contact.html">Start a Scoping Call</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="au-linkfarm">
-        <a href="forward-deployed-ai-engineering.html">Local AI Servers</a>
-        <a href="air-gapped-ai-inference.html">Air-Gapped AI Inference</a>
-        <a href="on-premises-ai-cost-comparison.html">On-Premises AI</a>
-        <a href="hipaa-local-ai-compliance.html">HIPAA-Compliant AI</a>
-        <a href="itar-cmmc-ai-infrastructure.html">ITAR / CMMC AI</a>
-        <a href="attorney-client-privilege-ai-risk.html">Attorney-Client Privilege AI</a>
-        <a href="cloud-act-tribal-data.html">CLOUD Act &amp; Tribal Data</a>
-        <a href="tribal-nations.html">Tribal Data Sovereignty (OCAP)</a>
-        <a href="forward-deployed-ai-engineering.html">On-Prem LLM Deployment</a>
-        <a href="blog.html">Local AI Blog</a>
-        <a href="contact.html">Start a Scoping Call</a>
-      </div>
-
-      <p class="au-legal">Island Mountain AI Inc. provides emergency management solutions and forward-deployed engineering services. Nothing on this site constitutes an offer or sale of securities, or legal, compliance, tax, or investment advice. Compliance with HIPAA, ITAR, DFARS / CMMC, OCAP, and other frameworks depends on your organization's deployment, configuration, policies, and controls; on-premises hardware is one component of a compliant program, not a certification. Product specifications, model availability, and lead times are subject to change. Pricing is quoted by sales on a per-engagement basis. All product names and marks are the property of their respective owners.</p>
+      <p class="au-legal">Island Mountain AI Inc. provides emergency management solutions and forward-deployed engineering services. Nothing on this site constitutes an offer or sale of securities, or legal, compliance, tax, or investment advice.</p>
 
       <div class="footer-bottom flex-col-center-gap">
-        <p>&copy; 2026 Island Mountain AI Inc. All rights reserved. Hand-built in California by <span class="clr-copper">Basho Parks</span>.</p>
+        <p>&copy; 2026 Island Mountain AI Inc. All rights reserved. Built in California by <span class="clr-copper">Basho Parks</span>.</p>
         <div class="au-legallinks">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-          <a href="contact.html">Start a Scoping Call</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+          <a href="/contact.html">Start a Scoping Call</a>
           <a href="tel:+13414418740">1-341-441-8740</a>
           <a href="mailto:basho@islandmountain.io">basho@islandmountain.io</a>
           <a href="https://www.linkedin.com/company/island-mountain-llc/" target="_blank" rel="noopener">LinkedIn</a>
@@ -477,9 +224,8 @@
       </div>
     </div>
   </footer>
-
+  <script defer src="/js/audiences.js?v=1"></script>
   <script defer src="js/main.min.js?v=4"></script>
   <script defer src="js/chat-widget.min.js?v=4"></script>
-
 </body>
 </html>
