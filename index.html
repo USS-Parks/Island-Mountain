@@ -93,7 +93,7 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"Island Mountain","url":"https://islandmountain.io","dateModified":"2026-12-11"}
   </script>
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
-  <link rel="stylesheet" href="css/home-em.css?v=9">
+  <link rel="stylesheet" href="css/home-em.css?v=10">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
 </head>
@@ -158,85 +158,29 @@
   </div>
 
   <main>
-    <!-- The exercise remains in reading order with scripts or motion disabled. -->
-    <div class="storm" id="incident">
-      <div class="storm-frames">
-        <section class="storm-scene" aria-labelledby="broadwing-intro">
-          <div class="night-wrap">
-            <div class="storm-copy">
-              <p class="night-label">Broadwing EOC</p>
-              <h1 class="storm-title" id="broadwing-intro">A Common Operational <span>Picture.</span></h1>
-              <p class="storm-lede">Bring the map, field reports and Community Lifelines into one view for your emergency operations team.</p>
-              <div class="storm-actions">
-                <a class="night-button" href="/broadwing-eoc/download.html">Explore Broadwing <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-                <a class="storm-next" href="#power"><span>Follow the exercise</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>
-              </div>
-            </div>
+    <section class="storm" id="incident" aria-labelledby="broadwing-intro">
+      <div class="night-wrap">
+        <div class="storm-copy">
+          <p class="night-label">Broadwing EOC</p>
+          <h1 class="storm-title" id="broadwing-intro">A Common Operational <span>Picture.</span></h1>
+          <p class="storm-lede">Bring the map, field reports and Community Lifelines into one view for your emergency operations team.</p>
+          <div class="storm-actions">
+            <a class="night-button" href="/broadwing-eoc/download.html">Explore Broadwing <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
           </div>
-          <ul class="storm-records" aria-label="Simulated coastal storm exercise">
-            <li class="map-pin pin-town">
-              <div class="pin-tag"><i class="ri-home-line" aria-hidden="true"></i><div><small>School shelter</small><b>Open · 42 of 80 spaces filled</b></div></div>
-            </li>
-            <li class="map-pin pin-west">
-              <div class="pin-tag"><i class="ri-file-text-line" aria-hidden="true"></i><div><small>Field report</small><b>Tree down · Unverified</b></div></div>
-            </li>
-            <li class="map-pin pin-road pin-focus">
-              <div class="pin-tag"><i class="ri-route-line" aria-hidden="true"></i><div><small>Road closure</small><b>Coast Road · Both lanes</b></div></div>
-            </li>
-          </ul>
-        </section>
-        <section class="storm-scene" aria-labelledby="power-title">
-          <div class="night-wrap">
-            <div class="storm-copy">
-              <p class="night-label">Broadwing EOC</p>
-              <h2 class="storm-title" id="power-title">The shelter <span>needs power.</span></h2>
-              <p class="storm-lede">The power’s out at the school gym. The shelter lead has 42 people inside and a generator request in with Logistics.</p>
-              <div class="storm-actions">
-                <a class="night-button" href="/broadwing-eoc/download.html">Explore Broadwing <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-                <a class="storm-next" href="#shift"><span>Follow the exercise</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>
-              </div>
-            </div>
-          </div>
-          <ul class="storm-records" aria-label="Simulated coastal storm exercise">
-            <li class="map-pin pin-town">
-              <div class="pin-tag"><i class="ri-home-line" aria-hidden="true"></i><div><small>School shelter</small><b>42 people inside</b></div></div>
-            </li>
-            <li class="map-pin pin-west pin-focus">
-              <div class="pin-tag"><i class="ri-flashlight-line" aria-hidden="true"></i><div><small>Energy lifeline</small><b>Outage reported</b></div></div>
-            </li>
-            <li class="map-pin pin-road">
-              <div class="pin-tag"><i class="ri-file-list-3-line" aria-hidden="true"></i><div><small>Resource request</small><b>Generator · En route</b></div></div>
-            </li>
-          </ul>
-        </section>
-        <section class="storm-scene" aria-labelledby="shift-title">
-          <div class="night-wrap">
-            <div class="storm-copy">
-              <p class="night-label">Broadwing EOC</p>
-              <h2 class="storm-title" id="shift-title">Who called <span>the driver?</span></h2>
-              <p class="storm-lede">Logistics marked the generator delivered. The shelter lead says the gym’s still dark. Can the incoming shift find out where the driver went?</p>
-              <div class="storm-actions">
-                <a class="night-button" href="/broadwing-eoc/download.html">Explore Broadwing <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-                <a class="storm-next" href="#inside"><span>Inside Broadwing</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>
-              </div>
-            </div>
-          </div>
-          <ul class="storm-records" aria-label="Simulated coastal storm exercise">
-            <li class="map-pin pin-town pin-focus">
-              <div class="pin-tag"><i class="ri-home-line" aria-hidden="true"></i><div><small>School shelter</small><b>Generator missing</b></div></div>
-            </li>
-            <li class="map-pin pin-west">
-              <div class="pin-tag"><i class="ri-file-text-line" aria-hidden="true"></i><div><small>Field report</small><b>Driver not reached</b></div></div>
-            </li>
-            <li class="map-pin pin-road">
-              <div class="pin-tag"><i class="ri-file-list-3-line" aria-hidden="true"></i><div><small>Resource request</small><b>Marked delivered</b></div></div>
-            </li>
-          </ul>
-        </section>
+        </div>
       </div>
-      <div class="storm-stop" id="power"></div>
-      <div class="storm-stop" id="shift"></div>
-    </div>
+      <ul class="storm-records" aria-label="Simulated coastal storm exercise">
+        <li class="map-pin pin-town">
+          <div class="pin-tag"><i class="ri-home-line" aria-hidden="true"></i><div><small>School shelter</small><b>Open · 42 of 80 spaces filled</b></div></div>
+        </li>
+        <li class="map-pin pin-west">
+          <div class="pin-tag"><i class="ri-file-text-line" aria-hidden="true"></i><div><small>Field report</small><b>Tree down · Unverified</b></div></div>
+        </li>
+        <li class="map-pin pin-road pin-focus">
+          <div class="pin-tag"><i class="ri-route-line" aria-hidden="true"></i><div><small>Road closure</small><b>Coast Road · Both lanes</b></div></div>
+        </li>
+      </ul>
+    </section>
 
     <section class="night-inside night-block" id="inside" aria-labelledby="inside-title">
       <div class="night-wrap">
@@ -909,7 +853,7 @@
     </div>
   </footer>
 
-  <script defer src="js/home-em.js?v=1"></script>
+  <script defer src="js/home-em.js?v=2"></script>
   <script defer src="js/main.min.js?v=4"></script>
   <script defer src="js/chat-widget.min.js?v=4"></script>
 
