@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="googlebot" content="noindex, nofollow" />
+<title>Broadwing C06 Keys, Crypto & Cadence Residual Model</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --panel: #f1f5f9; --fg: #0f172a; --muted: #475569;
+    --border: #cbd5e1; --accent: #0f766e; --accent-fg: #ffffff;
+    --err: #dc2626; --warn: #d97706; --ok: #16a34a; --c1: #2563eb; --c2: #9333ea; --c3: #0891b2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120; --card: #111827; --panel: #1e293b; --fg: #f1f5f9; --muted: #94a3b8;
+      --border: #334155; --accent: #14b8a6; --accent-fg: #042f2e;
+      --err: #ef4444; --warn: #f59e0b; --ok: #22c55e; --c1: #60a5fa; --c2: #c084fc; --c3: #22d3ee;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px; font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 13px; background: var(--bg); color: var(--fg); }
+  .wrap { width: 100%; max-width: none; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  h1 { margin: 0 0 4px; font-size: 19px; }
+  h2 { margin: 0; font-size: 14px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 3px; }
+  select, button { font: inherit; font-size: 12px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; background: var(--card); color: var(--fg); }
+  .seg button { border-color: transparent; background: transparent; color: var(--muted); }
+  button:hover { background: var(--panel); color: var(--fg); }
+  button.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .kpi-val { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 3px 0; }
+  .main-grid { display: flex; flex-direction: column; gap: 14px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { border: 1px solid var(--border); padding: 4px 5px; text-align: center; }
+  #tbl { table-layout: fixed; width: 100%; font-size: 11px; }
+  #tbl th, #tbl td { padding: 3px 2px; }
+  #tbl th.sticky, #tbl td.sticky { width: clamp(180px, 19vw, 340px); text-align: left; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--card); }
+  #tbl th.col-comp { line-height: 1.15; overflow: hidden; }
+  #tbl th.col-comp .c-short { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tbl th.col-sum, #tbl th.col-surv { width: 40px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .h-low { background: color-mix(in srgb, var(--c3) 18%, transparent); }
+  .h-med { background: color-mix(in srgb, var(--warn) 28%, transparent); }
+  .h-high { background: color-mix(in srgb, var(--err) 34%, transparent); }
+  .h-max { background: color-mix(in srgb, var(--err) 56%, transparent); }
+  .hit-n { background: color-mix(in srgb, var(--err) 56%, transparent); font-weight: 700; }
+  .hit-a { background: color-mix(in srgb, var(--c1) 44%, transparent); font-weight: 700; }
+  .diff-rm { background: color-mix(in srgb, var(--ok) 38%, transparent); font-weight: 700; }
+  .diff-keep { background: color-mix(in srgb, var(--err) 46%, transparent); font-weight: 700; }
+  .empty { background: color-mix(in srgb, var(--border) 16%, transparent); color: var(--muted); }
+  .cl-0 { outline: 2px solid var(--c1); outline-offset: -2px; }
+  .cl-1 { outline: 2px solid var(--c2); outline-offset: -2px; }
+  .cl-2 { outline: 2px solid var(--c3); outline-offset: -2px; }
+  .dim { opacity: 0.22; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .bad { color: var(--err); font-weight: 700; }
+  .cards-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+  .list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .row-btn { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; }
+  .pair-btn { width: 100%; text-align: left; padding: 8px 9px; background: var(--panel); }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--card); border: 1px solid var(--border); font-size: 11px; }
+  .tag-merge { background: color-mix(in srgb, var(--ok) 22%, transparent); border-color: var(--ok); }
+  .tag-decouple { background: color-mix(in srgb, var(--err) 22%, transparent); border-color: var(--err); }
+  .proto-tbl th, .proto-tbl td { text-align: left; padding: 6px 8px; }
+  .proto-active { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Broadwing C06 Keys, Crypto & Cadence Residual Model (v4.4.0)</h1>
+      <div class="muted">Zoomed-in C06 (P-384, keystores, rotation, signing, safe custody) model testing 2-months-later repeat shocks and 10x cadence spikes. Static noindex/nofollow page with zero external links.</div>
+    </div>
+    <div class="controls">
+      <div class="seg" id="ds-seg"></div>
+      <select id="arch-sel" aria-label="Architecture prototype"></select>
+      <button id="btn-diff">Diff vs Naive</button>
+      <button id="btn-sort">Sort: ID Order</button>
+      <button id="btn-clear" style="display:none">Clear Highlight</button>
+    </div>
+  </div>
+  <div id="kpis" class="kpis"></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2>Composable Prototype Wave Comparison (click any row to load prototype)</h2>
+      <span class="muted">All prototypes evaluated dynamically from plugged-in residues + recursive merges</span>
+    </div>
+    <div class="scroll"><table id="proto-tbl" class="proto-tbl"></table></div>
+  </div>
+  <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+    <div class="controls">
+      <span class="muted"><strong>Hotspot Lens:</strong></span>
+      <button data-lens="heat">Row &amp; Column Heat</button>
+      <button data-lens="rows">Attractor Cliques (Rows)</button>
+      <button data-lens="cols">Coupled Box Cliques (Columns)</button>
+    </div>
+    <div id="arch-desc" class="muted"></div>
+  </div>
+  <div class="main-grid">
+    <div class="card scroll"><table id="tbl"></table></div>
+    <div class="card" id="inspector"></div>
+  </div>
+  <div class="cards-2">
+    <div class="card"><h2>Row Hotspots (Biggest Blast Radius)</h2><div id="hot-rows" class="list"></div></div>
+    <div class="card"><h2>Column Hotspots (Most Vulnerable Hubs)</h2><div id="hot-cols" class="list"></div></div>
+    <div class="card"><h2>Attractor Cliques (Matching Rows, J &ge; 0.60)</h2><div id="row-cliques" class="list"></div></div>
+    <div class="card"><h2>Coupled Box Cliques &amp; Pairs (Merge vs Decouple, J &ge; 0.55)</h2><div id="col-cliques" class="list"></div></div>
+  </div>
+</div>
+<script>
+const MODEL = {"schema_version": "2.0.0", "metadata": {"name": "Broadwing C06 Keys, Crypto & Cadence Residual Model", "subtitle": "Zoomed-in C06 (P-384, keystores, rotation, signing, safe custody) model testing 2-months-later repeat shocks and 10x cadence spikes. Static noindex/nofollow page with zero external links.", "robots": "noindex, nofollow", "baseline_version": "4.4.0", "updated": "2026-12-12", "method": "Residuality Theory zoom-in (C06 sub-graph N=10, 10x cadence & repeat-shock stressors, composable residues, blind Red RI)", "baseline_stack": "P-384 only (secp384r1), AES-256-GCM envelopes and backups, OS keystores (DPAPI/Keychain/Secret Service), Caddy P-384 host authority, offline signed release/packet manifests", "survival_bar": "Tiered crypto continuity: zero silent key loss or undecryptable archives across repeat rotations, zero trust-boundary bypass, and core EOC sign-in, sync, backup restore, and pack verification remain usable or recoverable in minutes even under 10x rotation or release cadence", "fixed_invariants": ["P-384 only (no P-256 anywhere)", "Apache-2.0", "No AI in product", "No hosted SaaS or cloud KMS dependency", "No two-person software MFA override (sealed physical backup codes or spare hardware key only)"], "thresholds": {"max_residual_design_density_k": 0.22, "min_blind_red_residual_index": 0.4, "row_attractor_jaccard": 0.6, "col_nfr_jaccard": 0.55, "intentional_col_pairs": [["K02", "K03"], ["K07", "K08"]]}}, "components": [{"id": "K01", "short": "OS Seal", "name": "OS Keystore & Sealed Host Secrets (DPAPI / Keychain / systemd-creds)", "layer": "host-custody", "code_refs": ["runtime/lib/keystore.mjs", "runtime/lib/keystore-linux.mjs", "runtime/lib/keystore-macos.mjs"]}, {"id": "K02", "short": "DB KEK", "name": "Database Envelope KEK & Bulk Secret Rotation", "layer": "data-crypto", "code_refs": ["server/src/secrets/envelope.ts", "server/src/secrets/rotate.ts"]}, {"id": "K03", "short": "Obj DEK", "name": "Per-Object File DEKs, Legal Seal & Crypto-Shredding", "layer": "data-crypto", "code_refs": ["server/src/secrets/object-dek.ts", "server/migrations/0009_residual_airlock_and_dek.sql"]}, {"id": "K04", "short": "Backup/2of3", "name": "Backup / .bwcap HKDF Seal & Shamir 2-of-3 Custody", "layer": "recovery-custody", "code_refs": ["runtime/lib/backup-seal.mjs", "runtime/lib/capsule-evac.mjs", "runtime/lib/threshold-custody.mjs"]}, {"id": "K05", "short": "LAN TLS", "name": "LAN Host Name-Constrained P-384 TLS Authority", "layer": "transport-trust", "code_refs": ["runtime/lib/host-authority.mjs", "server/src/security/tls-policy.ts"]}, {"id": "K06", "short": "Fed Keys", "name": "Federation Peer P-384 Identity & 30-Day Token Rotation", "layer": "peer-trust", "code_refs": ["server/src/federation/identity.ts", "server/src/federation/rotation.ts"]}, {"id": "K07", "short": "Rel Sign", "name": "Release, Installer/Container & SBOM P-384 Signing", "layer": "supply-chain", "code_refs": ["deploy/windows/release/release-manifest.mjs", "deploy/windows/release/sbom.mjs", "deploy/windows/release/build-status.mjs", "deploy/linux/sign.mjs", "deploy/macos/sign-notarize.mjs"]}, {"id": "K08", "short": "Pack Trust", "name": "Offline Packet, status.json & Taxonomy Trust Chain", "layer": "supply-chain", "code_refs": ["server/src/packets/packet.ts", "server/src/packets/catalog.ts", "server/src/packets/trust-rollover.ts", "server/src/data-packs/signed-taxonomy.ts"]}, {"id": "K09", "short": "Dev Keys", "name": "Station Device P-384 Keys & Offline Capsule Signing", "layer": "edge-station", "code_refs": ["web/src/app/auth/device-key.ts", "web/src/capsule/station-capsule.ts", "native/core/src/residual_capsule.rs"]}, {"id": "K10", "short": "MFA/Safe", "name": "Operator MFA, WebAuthn & Sealed Physical Safe Recovery Codes", "layer": "human-auth", "code_refs": ["server/src/auth/mfa.ts", "server/src/auth/webauthn.ts", "server/src/auth/residual-continuity.ts"]}], "residues": [{"id": "CRES-1", "round": 1, "status": "partial", "name": "Versioned KEK Keyring + Migration Column Coverage Gate", "targets": ["K02", "K03", "K04"], "composes_with": ["CRES-2", "CRES-5"], "mechanism": "Tag every secret envelope and backup header with key_id; retain a read-only retired KEK ring for historical backup, legal-seal, and DEK decryption across repeated 60-day rotations; enforce CI and migration tests verifying every *_envelope and wrapped_dek column is registered in rotate.ts (object_dek_keys.wrapped_dek already fixed)."}, {"id": "CRES-2", "round": 1, "status": "proposed", "name": "Chunked Online Key Re-Wrap + Rotation Churn Guard", "targets": ["K02", "K03", "K06", "K10"], "composes_with": ["CRES-1"], "mechanism": "Replace single all-table FOR UPDATE transaction in rotateSecretKey with idempotent chunked per-table re-wrapping while dual-reading old and new key_id; enforce minimum rotation cooldown and append-only key history so rapid insider rotation cannot stall live logins or evict older keys."}, {"id": "CRES-3", "round": 1, "status": "proposed", "name": "Bounded N-Key Trust Ring + Monotonic Sequence + Revocation Check", "targets": ["K06", "K07", "K08"], "composes_with": ["CRES-6"], "mechanism": "Expand trust-rollover.ts and federation/rotation.ts from active + 1 previous key to a bounded N-key grace ring; persist environment-scoped monotonic sequence floors (blocking staging floor poisoning and manifest replay); enforce offline status.json revocation checks on installer/pack verify; ban RELEASE_ALLOW_ONE_KEY on production releases; add auditable dual-admin stale-status rescue for >180-day air-gapped islands."}, {"id": "CRES-4", "round": 1, "status": "proposed", "name": "Dual-Root Staged LAN TLS Overlap + Persistent Authority Mount Guard", "targets": ["K05", "K09"], "composes_with": ["CRES-6"], "mechanism": "Publish upcoming P-384 root cert to connected workstations ahead of RenewAuthority leaf cutover so clients trust both roots during a grace window; fall back cleanly to name-constrained internal authority if an agency cert expires off-hours; fail closed on boot if container/host authority volume is ephemeral or unmounted."}, {"id": "CRES-5", "round": 2, "status": "proposed", "name": "Epoch-Stamped Safe Custody + Training/Prod Share Isolation", "targets": ["K04", "K10"], "composes_with": ["CRES-1"], "mechanism": "Stamp every Shamir 2-of-3 paper share and sealed MFA backup envelope with environment (PROD vs TRAINING), generation_id, key_id fingerprint, issue date, and check digits; reject cross-environment share mixing; track safe envelope inventory and surface a re-seal due warning after drills or keyholder offboarding."}, {"id": "CRES-6", "round": 2, "status": "proposed", "name": "Cross-OS Portable Custody + Automated Cadence Smoke Harness", "targets": ["K01", "K04", "K07", "K09"], "composes_with": ["CRES-1", "CRES-3", "CRES-4"], "mechanism": "Keep .bwcap and recovery custody OS-agnostic (never coupled solely to Windows CurrentUser DPAPI), add clear non-destructive re-seal guidance on AppLocker or password-reset refusals, jitter peer token rotation waves, cache deterministic offline SBOM build inputs, and run an automated 2x-repeat-rotation and cold-rebuild cadence drill in CI."}], "architectures": [{"id": "naive", "label": "Naive C06 (Current 4.4.0)", "description": "Current C06 key/crypto stack tested against 2-months-later repeat shocks and 10x cadence spikes.", "residues": [], "component_merges": []}, {"id": "cres1_only", "label": "CRES-1 Only (Keyring + Gate)", "description": "Versioned retired KEK ring and automated migration envelope coverage only.", "residues": ["CRES-1"], "component_merges": []}, {"id": "keyring_plus_online", "label": "Keyring + Online Rotation (CRES-1..2)", "description": "Adds chunked dual-read rotation and churn guard to KEK keyring.", "residues": ["CRES-1", "CRES-2"], "component_merges": []}, {"id": "round1", "label": "Round-1 Core Crypto (CRES-1..4)", "description": "Keyring, chunked rotation, N-key trust ring with revocation/sequence floor, and staged LAN TLS cutover.", "residues": ["CRES-1", "CRES-2", "CRES-3", "CRES-4"], "component_merges": []}, {"id": "round2", "label": "Round-2 Full Cadence (CRES-1..6)", "description": "Adds epoch-stamped physical safe custody (CRES-5) and cross-OS portable custody + automated cadence CI drill (CRES-6).", "residues": ["CRES-1", "CRES-2", "CRES-3", "CRES-4", "CRES-5", "CRES-6"], "component_merges": []}, {"id": "round2_refactored", "label": "Recursive N=8 Refactored (C06)", "description": "Merges intentional shared-domain crypto boxes (K02+K03 -> M01 Data Keyring, K07+K08 -> M02 Supply Trust) over CRES-1..6.", "residues": ["CRES-1", "CRES-2", "CRES-3", "CRES-4", "CRES-5", "CRES-6"], "component_merges": [{"id": "M01", "short": "DataRing", "name": "Unified Data KEK & Per-Object DEK Keyring", "layer": "data-crypto", "from": ["K02", "K03"]}, {"id": "M02", "short": "SupTrust", "name": "Unified Release & Offline Pack P-384 Trust Chain", "layer": "supply-chain", "from": ["K07", "K08"]}]}], "datasets": {"design": {"label": "Design Cadence Set (18)", "stressors": [{"id": "CK01", "category": "compliance-cadence", "title": "60-day compliance KEK rotation runs 3x in 6 months; court subpoena demands restoring a 5-month-old encrypted backup", "naive": {"survives": 0, "hits": ["K02", "K03", "K04"], "notes": "keystore.mjs holds only the newest envelope key; older HKDF-derived backups and historical DEK wraps are stranded without manual key spreadsheets."}, "mitigations": [{"requires": ["CRES-1"], "removes_hits": ["K02", "K03", "K04"], "survives": 1, "note": "Retired KEK ring indexed by backupKeyId and envelope key_id opens any prior-generation backup or DEK deterministically."}]}, {"id": "CK02", "category": "supply-chain", "title": "Zero-day Node/OpenSSL/Postgres CVE storm forces 5 emergency builds, SBOMs, and container/installer re-signs in 21 days", "naive": {"survives": 0, "hits": ["K05", "K07", "K08"], "notes": "Cold release and SBOM compare pipelines stall under weekly rebuilds; signing scripts and status.json floor updates break under time pressure."}, "mitigations": [{"requires": ["CRES-3", "CRES-6"], "removes_hits": ["K05", "K08"], "survives": 1, "note": "Warm offline SBOM cache and automated cadence harness keep weekly emergency rebuilds deterministic; K07 still executes signing work cleanly."}]}, {"id": "CK03", "category": "supply-chain", "title": "Compromised release signing laptop forces revoking a RELEASE_KEYS key while counties side-load USB installers", "naive": {"survives": 0, "hits": ["K07", "K08"], "notes": "release-manifest.mjs notes no running install reads status.json for release key revocation, so offline installs accept installers from the revoked key."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K08"], "survives": 1, "note": "Offline installer and pack verifiers ingest signed status.json revocations and refuse artifacts signed by revoked keys while second real release key continues signing."}]}, {"id": "CK04", "category": "repeat-shock", "title": "Double federation P-384 key rotation in 5 days after two partner counties suffer back-to-back ransomware", "naive": {"survives": 0, "hits": ["K02", "K06"], "notes": "federation_identity stores only one previous_private_key_envelope; the second rotation overwrites key"}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K02"], "survives": 1, "note": "Bounded N-key peer verification ring keeps prior non-revoked keys valid across the grace window for carried batches while immediately rejecting compromised keys."}]}, {"id": "CK05", "category": "mid-incident", "title": "Mid-activation emergency rotateSecretKey runs while 40 operators actively log in, check MFA, and sync peers", "naive": {"survives": 0, "hits": ["K02", "K03", "K06", "K10"], "notes": "Monolithic FOR UPDATE sweep across all secret tables locks MFA, peers, and feeds in one transaction and stalls live EOC logins."}, "mitigations": [{"requires": ["CRES-1", "CRES-2"], "removes_hits": ["K03", "K06", "K10"], "survives": 1, "note": "Dual-read by key_id plus chunked per-table background re-wrapping rotates KEK online without blocking active logins or sync."}]}, {"id": "CK06", "category": "compliance-cadence", "title": "County IT shortens internal TLS TTL to 60 days and renumbers EOC VLAN, triggering repeated RenewAuthority cycles", "naive": {"survives": 0, "hits": ["K05", "K09"], "notes": "host-authority.mjs discards root key on creation with zero overlap; every RenewAuthority breaks TLS across every EOC browser and workstation simultaneously."}, "mitigations": [{"requires": ["CRES-4"], "removes_hits": ["K09"], "survives": 1, "note": "Dual-root staged publication lets connected clients trust the upcoming P-384 root before leaf cutover, eliminating mass TLS lockouts."}]}, {"id": "CK07", "category": "human-turnover", "title": "Three keyholders leave in 60 days, forcing repeated Shamir 2-of-3 re-splits and leaving look-alike envelopes in the safe", "naive": {"survives": 0, "hits": ["K01", "K04", "K10"], "notes": "Unversioned paper envelopes from multiple generations get mixed during an emergency recovery, causing failed share reconstruction."}, "mitigations": [{"requires": ["CRES-5"], "removes_hits": ["K01", "K10"], "survives": 1, "note": "Epoch-stamped envelopes with generation_id, key_id fingerprint, and check digits immediately identify matching 2-of-3 sets and flag stale envelopes."}]}, {"id": "CK08", "category": "os-policy", "title": "IT pushes AppLocker / PowerShell Constrained Language Mode plus forced domain password reset after Patch Tuesday", "naive": {"survives": 0, "hits": ["K01", "K02", "K04"], "notes": "keystore.mjs DPAPI calls via powershell.exe fail or refuse unseal after password reset, blocking startup until manual recovery runbook runs."}, "mitigations": [{"requires": ["CRES-1", "CRES-6"], "removes_hits": ["K02", "K04"], "survives": 1, "note": "Cross-OS portable custody and clear non-destructive re-seal path recover the envelope keyring from 2-of-3 safe shares without losing host data."}]}, {"id": "CK09", "category": "airgap-cadence", "title": "Three offline map and taxonomy leaf rotations in one fire season (Leaf A -> B -> C) while a district carries Leaf A USB packs", "naive": {"survives": 0, "hits": ["K07", "K08"], "notes": "trust-rollover.ts only holds one active plus one previous leaf key; Leaf C drops Leaf A even when Leaf A was rotated on schedule and never compromised."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K07"], "survives": 1, "note": "Bounded N-key trust ring honors non-revoked historical leaf keys within their signed grace window while still blocking explicitly revoked keys."}]}, {"id": "CK10", "category": "rollback-attack", "title": "Replay of old signed rotation manifest", "naive": {"survives": 0, "hits": ["K08", "K09"], "notes": "trust-rollover.ts verifies the root signature on manifest"}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K08", "K09"], "survives": 1, "note": "Persisted monotonic sequence high-water mark refuses any manifest with sequence <= last accepted sequence."}]}, {"id": "CK11", "category": "drill-depletion", "title": "High-cadence quarterly drills deplete sealed paper MFA envelopes in the EOC safe weeks before a real hurricane hits", "naive": {"survives": 0, "hits": ["K04", "K10"], "notes": "Opened drill envelopes are never replaced; during the real storm, operators pull spent single-use codes from the safe."}, "mitigations": [{"requires": ["CRES-5"], "removes_hits": ["K04"], "survives": 1, "note": "Safe inventory tracking and Training vs Prod envelope stamping keep production envelopes sealed and alert admins immediately when reserve count drops."}]}, {"id": "CK12", "category": "lizard-drift", "title": "Rush hotfix adds a new encrypted DB column outside ENVELOPE_COLUMNS, silently stranding data 2 months later on next KEK rotation", "naive": {"survives": 0, "hits": ["K02", "K03"], "notes": "Exact real bug caught with object_dek_keys.wrapped_dek; regex only checked *_envelope and missed wrapped_dek until rotation stranded rows."}, "mitigations": [{"requires": ["CRES-1"], "removes_hits": ["K02", "K03"], "survives": 1, "note": "Offline migration audit test and live schema check catch both *_envelope and wrapped_dek columns at PR time before any migration ships."}]}, {"id": "CK13", "category": "cadence-expiry", "title": "180-day status.json expiry hits right after a quiet winter, causing every install to refuse incoming map packet updates", "naive": {"survives": 0, "hits": ["K07", "K08"], "notes": "deploy/windows/release/README.md documents hard 180-day status expiry; quiet seasons let status expire silently until spring storm updates fail."}, "mitigations": [{"requires": ["CRES-3", "CRES-6"], "removes_hits": ["K07"], "survives": 1, "note": "Automated cadence reminders re-sign status before 120 days, and dual-admin offline override lets air-gapped EOCs ingest verified emergency packs if expired."}]}, {"id": "CK14", "category": "single-key-debt", "title": "Release shipped with RELEASE_ALLOW_ONE_KEY=1 placeholder; 2 months later that sole release key hardware token fails self-test", "naive": {"survives": 0, "hits": ["K07", "K08"], "notes": "With only one real shipped release key, losing that key forces emergency binary replacement across every offline county before any new pack can verify."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K07", "K08"], "survives": 1, "note": "Production release gate forbids RELEASE_ALLOW_ONE_KEY=1 and requires two independently held P-384 release keys verified in the trust set."}]}, {"id": "CK15", "category": "fleet-storm", "title": "Multi-county state exercise triggers 25 peers rotating tokens and pulling keys at once, tripping TOKEN_REQUESTS_BY_KEY = 6/min", "naive": {"survives": 0, "hits": ["K02", "K06"], "notes": "Synchronized 30-day expiry or mass exercise restart creates a thundering herd of token requests that trips per-key rate limits and drops peer sync."}, "mitigations": [{"requires": ["CRES-2", "CRES-6"], "removes_hits": ["K02"], "survives": 1, "note": "Jittered per-peer rotation windows and 7-day token overlap prevent synchronized bursts while keeping rate-limit protection intact."}]}, {"id": "CK16", "category": "rebuild-cadence", "title": "Weekly immutable container/host image redeploys wipe ephemeral local keystore and TLS authority state on every patch cycle", "naive": {"survives": 0, "hits": ["K01", "K05", "K09"], "notes": "High-cadence image publishing exercises cold boot weekly; unmounted keystore/authority paths regenerate fresh roots and lose envelope keys."}, "mitigations": [{"requires": ["CRES-4", "CRES-6"], "removes_hits": ["K01", "K09"], "survives": 1, "note": "Startup mount guard refuses ephemeral authority/keystore volumes before writing a new root, and portable custody survives immutable image rebuilds."}]}, {"id": "CK17", "category": "loaner-churn", "title": "20 mutual-aid loaner laptops are imaged and browser-wiped every 2 weeks across a long wildfire, churning device keys and capsules", "naive": {"survives": 0, "hits": ["K05", "K09", "K10"], "notes": "Constant browser profile wipes orphan unsigned scratch journals and force repetitive trust/MFA re-enrollment during shift handoffs."}, "mitigations": [{"requires": ["CRES-4", "CRES-5", "CRES-6"], "removes_hits": ["K05", "K10"], "survives": 1, "note": "Fast station re-enrollment with persisted root trust and clean pre-wipe capsule export keeps loaner turnover orderly without losing scratch logs."}]}, {"id": "CK18", "category": "clock-skew-cadence", "title": "Air-gapped field laptop returns after 45 days with 30-hour BIOS clock drift carrying signed batches across 2 token rotations", "naive": {"survives": 0, "hits": ["K06", "K08", "K09"], "notes": "Exceeds 24-hour BATCH_WINDOW_HOURS and 7-day RETIRED_KEY_DAYS simultaneously; carried batches fail key lookup and clock checks."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K08", "K09"], "survives": 1, "note": "Bounded N-key ring verifies non-revoked historical signing key and routes far-clock carried batches to signed quarantine review rather than silent drop."}]}]}, "red_round1": {"label": "Blind Red-1 Repeat Shocks (10)", "stressors": [{"id": "KR01", "category": "blind-restore", "title": "County restores a 4-month-old .bwcap onto a brand-new spare laptop after two 60-day KEK rotations and a Windows account change", "naive": {"survives": 0, "hits": ["K01", "K02", "K04"], "notes": "CurrentUser DPAPI refuses unseal on the new account and single active KEK cannot match the 4-month-old backupKeyId."}, "mitigations": [{"requires": ["CRES-1", "CRES-6"], "removes_hits": ["K01", "K02"], "survives": 1, "note": "OS-agnostic .bwcap recovery via 2-of-3 shares plus retired KEK ring restores cleanly on a different Windows account or OS."}]}, {"id": "KR02", "category": "blind-supply-chain", "title": "Third-party signing timestamp authority (Azure Artifact Signing / Apple notarization) suffers a 48h outage during a critical CVE patch sprint", "naive": {"survives": 0, "hits": ["K07"], "notes": "Release pipeline blocks waiting on external timestamp/notarization service with no offline P-384 manifest path for urgent internal county testing."}, "mitigations": [{"requires": ["CRES-6"], "removes_hits": [], "survives": 1, "note": "Offline P-384 release manifest and SBOM verification remain operable for emergency internal builds while external OS signing recovers; K07 still degrades external notarization."}]}, {"id": "KR03", "category": "blind-airgap", "title": "Two agencies swap emergency USB map packs signed by two different retired leaf keys during a joint earthquake activation", "naive": {"survives": 0, "hits": ["K08", "K06"], "notes": "Single previous-leaf slot rejects one agency's valid non-revoked USB pack."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K06"], "survives": 1, "note": "N-key trust ring plus dual-admin external packet override admits both verified agency packs with full provenance badges."}]}, {"id": "KR04", "category": "blind-poisoning", "title": "Volunteer IT contractor copies an old status.json from a staging bucket onto a field USB, accidentally poisoning the sequence floor", "naive": {"survives": 0, "hits": ["K07", "K08"], "notes": "README warns any status signed by the release key raises the floor globally; reusing the production key on staging bricks production readers."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K07", "K08"], "survives": 1, "note": "Environment-scoped domain tags and separate staging keys make staging status.json fail verification on production installs before touching the sequence floor."}]}, {"id": "KR05", "category": "blind-rollback", "title": "Database restore rolls back person_mfa to a snapshot from before last week's rotateSecretKey while keystore holds the newer KEK", "naive": {"survives": 0, "hits": ["K01", "K02", "K10"], "notes": "Active keystore holds K2 while restored DB rows are sealed under K1; every MFA login fails immediately."}, "mitigations": [{"requires": ["CRES-1"], "removes_hits": ["K01", "K10"], "survives": 1, "note": "Retired KEK ring still holds K1 read-only, opening K1 rows transparently and flagging them for background re-wrap under K2."}]}, {"id": "KR06", "category": "blind-browser", "title": "Weekly compliance browser security patch clears IndexedDB on 12 EOC workstations mid-shift", "naive": {"survives": 1, "hits": ["K09", "K10"], "notes": "Server still holds canonical state, though local unsigned scratch entries and device keys on wiped browsers are lost."}, "mitigations": [{"requires": ["CRES-6"], "removes_hits": ["K10"], "survives": 1, "note": "Station re-keys cleanly and recovers server state; K09 still loses unexported browser-local scratch entries."}]}, {"id": "KR07", "category": "blind-tls", "title": "Agency switches to an enterprise P-384 TLS cert, then that enterprise cert expires 60 days later on a Sunday morning", "naive": {"survives": 0, "hits": ["K05", "K09"], "notes": "Agency cert expiry breaks HTTPS for every browser and native station on Sunday with no county PKI admin on call."}, "mitigations": [{"requires": ["CRES-4"], "removes_hits": ["K09"], "survives": 1, "note": "Staged internal P-384 fallback authority keeps LAN EOC traffic running with an explicit banner until county PKI renews Monday."}]}, {"id": "KR08", "category": "blind-legal", "title": "Legal-seal court order arrives on a blob whose KEK was rotated twice since upload, then a second order requests unsealing for trial", "naive": {"survives": 0, "hits": ["K02", "K03", "K04"], "notes": "Unregistered wrapped_dek column or missing historical KEK makes court-ordered unsealing impossible after two rotations."}, "mitigations": [{"requires": ["CRES-1"], "removes_hits": ["K02", "K03", "K04"], "survives": 1, "note": "object_dek_keys.wrapped_dek rotates cleanly with ENVELOPE_COLUMNS and retired KEK ring opens archived copies for lawful unsealing."}]}, {"id": "KR09", "category": "blind-human", "title": "County runs two full tabletop exercises in 30 days using the same safe, mixing Exercise Shamir shares with Production shares", "naive": {"survives": 0, "hits": ["K04", "K10"], "notes": "Look-alike envelopes cause operators to combine one Exercise share and one Production share during a real recovery."}, "mitigations": [{"requires": ["CRES-5"], "removes_hits": ["K04", "K10"], "survives": 1, "note": "Explicit PROD vs TRAINING stamping and generation_id mismatch checks refuse mixed shares immediately with a plain recovery prompt."}]}, {"id": "KR10", "category": "blind-rebuild", "title": "Emergency dependency audit forces rebuilding native/core, Electron, and container on a cold offline runner whose cached SBOM inputs drifted", "naive": {"survives": 0, "hits": ["K07", "K09"], "notes": "rebuild-compare.mjs fails on drifted offline inputs and halts emergency release signing."}, "mitigations": [{"requires": ["CRES-6"], "removes_hits": ["K09"], "survives": 1, "note": "Automated cadence CI smoke harness exercises offline SBOM rebuilds regularly so dependency drift is caught before an emergency sprint."}]}]}, "red_round2": {"label": "Blind Red-2 Extreme Cadence (8)", "stressors": [{"id": "KR2-01", "category": "blind2-compromise", "title": "Simultaneous theft of an EOC laptop (DPAPI + browser device key) and a volunteer YubiKey during an active flood", "naive": {"survives": 1, "hits": ["K01", "K09", "K10"], "notes": "PIN/session revocation plus signed lease wipe contain the stolen device, though rapid re-keying stresses K10."}, "mitigations": [{"requires": ["CRES-2", "CRES-5"], "removes_hits": ["K01"], "survives": 1, "note": "Immediate device revocation and replacement from tracked safe credentials contain the theft without locking out other shifts."}]}, {"id": "KR2-02", "category": "blind2-fleet", "title": "12 counties execute a state-mandated 14-day emergency key rotation drill across all KEKs, federation keys, and TLS authorities at once", "naive": {"survives": 0, "hits": ["K02", "K05", "K06"], "notes": "Concurrent KEK locks, TLS re-trust storms, and peer token rate limits break cross-county federation during the drill."}, "mitigations": [{"requires": ["CRES-2", "CRES-3", "CRES-4", "CRES-6"], "removes_hits": ["K02", "K05"], "survives": 1, "note": "Online chunked KEK rotation, staged dual-root TLS overlap, N-key peer ring, and jittered token windows let all 12 counties rotate smoothly."}]}, {"id": "KR2-03", "category": "blind2-airgap", "title": "Air-gapped island county stays disconnected for 210 days (past 180-day status horizon) then receives an emergency cyclone pack by Coast Guard USB", "naive": {"survives": 0, "hits": ["K07", "K08"], "notes": "Expired status.json causes strict refusal of the Coast Guard cyclone map pack right when the storm hits."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": ["K07"], "survives": 1, "note": "Auditable dual-admin stale-status rescue accepts the P-384 signed emergency pack with a visible provenance badge until fresh status arrives."}]}, {"id": "KR2-04", "category": "blind2-cross-os", "title": "Two-month-old Windows .bwcap evacuation capsule must be restored onto a Linux spare server after fire destroys the Windows EOC host", "naive": {"survives": 0, "hits": ["K01", "K02", "K04"], "notes": "Recovery procedure coupled to Windows DPAPI fails when the only surviving hardware is Linux."}, "mitigations": [{"requires": ["CRES-1", "CRES-6"], "removes_hits": ["K01", "K02"], "survives": 1, "note": "Portable Shamir 2-of-3 custody and versioned backupKeyId restore the Windows .bwcap directly onto Linux."}]}, {"id": "KR2-05", "category": "blind2-insider", "title": "Hostile insider with temporary admin role triggers rotateSecretKey 5 times in 10 minutes to evict older backup/audit key history", "naive": {"survives": 0, "hits": ["K02", "K03", "K04"], "notes": "Rapid unthrottled rotations churn the single active key and strand older backups while stalling Postgres with back-to-back FOR UPDATE locks."}, "mitigations": [{"requires": ["CRES-1", "CRES-2"], "removes_hits": ["K02", "K03", "K04"], "survives": 1, "note": "Append-only retired KEK ring never deletes historical decrypt keys and rotation cooldown/audit alert stops rapid churn."}]}, {"id": "KR2-06", "category": "blind2-structural-limit", "title": "Supply-chain compromise forces replacing the offline P-384 root trust anchor itself while 100 air-gapped counties run last year's binary", "naive": {"survives": 0, "hits": ["K07", "K08"], "notes": "Honest structural limit: if the root anchor pinned inside offline binaries is compromised, software alone cannot re-bootstrap trust without out-of-band binary or dual-admin re-pinning."}, "mitigations": [{"requires": ["CRES-3"], "removes_hits": [], "survives": 0, "note": "Known structural boundary (dual-admin local override rescues individual packs, but replacing a compromised root anchor still requires out-of-band trust re-pinning)."}]}, {"id": "KR2-07", "category": "blind2-container", "title": "Weekly automated container redeploys regenerate Caddy host authority on every boot because the authority volume mount was misconfigured", "naive": {"survives": 0, "hits": ["K01", "K05", "K09"], "notes": "Every Monday morning patch cycle silently mints a brand-new TLS root and locks out every workstation."}, "mitigations": [{"requires": ["CRES-4"], "removes_hits": ["K01", "K09"], "survives": 1, "note": "Persistent authority mount guard fails fast at deploy time instead of minting an ephemeral root, catching the misconfiguration before cutover."}]}, {"id": "KR2-08", "category": "blind2-longevity", "title": "10-year post-disaster litigation audit demands decrypting archived exhibits across 30+ historical 60-day KEK generations", "naive": {"survives": 0, "hits": ["K02", "K03", "K04"], "notes": "Single-key storage cannot scale to 30+ historical KEK generations over a decade of compliance rotations."}, "mitigations": [{"requires": ["CRES-1", "CRES-5"], "removes_hits": ["K02", "K03", "K04"], "survives": 1, "note": "Versioned key_id headers, append-only retired KEK keyring, and epoch-stamped custody logs preserve multi-decade decryptability without keeping old keys active for writes."}]}]}}, "inbox": [{"id": "C-INBOX-01", "added_at": "2026-12-12", "author": "basho", "category": "supply-chain-cadence", "title": "Container base-image rebuild cadence jumps from quarterly to daily during a glibc/OpenSSL CVE week across 20 county deployments", "notes": "Track whether reproducible layer digests and offline SBOM diffing keep daily rebuilds under 15 minutes without false tamper alerts."}, {"id": "C-INBOX-02", "added_at": "2026-12-12", "author": "basho", "category": "hardware-custody", "title": "Post-quantum / CNSA 2.0 transition forces migrating P-384 trust chains across air-gapped counties over a 2-year mixed-key window", "notes": "Future walk: hybrid P-384 + ML-DSA dual-signature verification window before retiring pure P-384."}]};
+const RES_MAP = Object.fromEntries(MODEL.residues.map(r => [r.id, r]));
+const ARCH_MAP = Object.fromEntries(MODEL.architectures.map(a => [a.id, a]));
+const TH = MODEL.metadata.thresholds;
+const INTENT = new Set((TH.intentional_col_pairs || []).map(p => [...p].sort().join(":")));
+const state = { ds: "design", arch: "naive", diff: false, lens: "heat", sortHeat: false, hRows: null, hCols: null, sel: { type: "overview" } };
+
+function effectiveComponents(arch) {
+  const merges = arch.component_merges || [];
+  const remap = {}, mergedSrc = new Set();
+  merges.forEach(m => m.from.forEach(s => { remap[s] = m.id; mergedSrc.add(s); }));
+  const comps = [], emitted = new Set();
+  MODEL.components.forEach(c => {
+    if (mergedSrc.has(c.id)) {
+      const tid = remap[c.id];
+      if (!emitted.has(tid)) {
+        const m = merges.find(x => x.id === tid);
+        const refs = [...new Set(m.from.flatMap(s => (MODEL.components.find(x => x.id === s)?.code_refs || [])))];
+        comps.push({ id: m.id, short: m.short, name: m.name, layer: m.layer, code_refs: refs, merged_from: m.from });
+        emitted.add(tid);
+      }
+    } else comps.push(c);
+  });
+  return { comps, remap };
+}
+
+function evalStressor(s, arch, remap) {
+  const active = new Set(arch.residues || []);
+  const hits = new Set(s.naive.hits);
+  let surv = s.naive.survives;
+  const applied = [], notes = [];
+  (s.mitigations || []).forEach(r => {
+    if (r.requires.every(id => active.has(id))) {
+      (r.removes_hits || []).forEach(c => hits.delete(c));
+      if (r.survives === 1) surv = 1;
+      applied.push(...r.requires);
+      if (r.note) notes.push(r.note);
+    }
+  });
+  const mapped = [...new Set([...hits].map(c => remap[c] || c))].sort();
+  return { survives: surv, hits: mapped, residues: [...new Set(applied)].sort(), note: notes.at(-1) || s.naive.notes || "" };
+}
+
+function jaccard(a, b) { let i = 0; for (const x of a) if (b.has(x)) i++; const u = a.size + b.size - i; return u ? { j: i/u, inter: i, uni: u } : { j: 0, inter: 0, uni: 0 }; }
+function heatCls(v, mx) { if (!v) return ""; const r = mx ? v / mx : 0; return r >= 0.92 ? "h-max" : r >= 0.65 ? "h-high" : r >= 0.40 ? "h-med" : "h-low"; }
+
+function buildCliques(pairs, setsMap) {
+  const adj = {};
+  pairs.forEach(p => { (adj[p.a] = adj[p.a] || new Set()).add(p.b); (adj[p.b] = adj[p.b] || new Set()).add(p.a); });
+  const seen = new Set(), cliques = [], clsMap = {};
+  let cIdx = 0;
+  for (const k of Object.keys(adj).sort()) {
+    if (seen.has(k)) continue;
+    const mem = [], q = [k]; seen.add(k);
+    while (q.length) { const cur = q.shift(); mem.push(cur); for (const n of adj[cur]) if (!seen.has(n)) { seen.add(n); q.push(n); } }
+    mem.sort();
+    const cls = "cl-" + (cIdx++ % 3);
+    mem.forEach(m => clsMap[m] = cls);
+    const core = [...setsMap[mem[0]]].filter(x => mem.every(m => setsMap[m].has(x)));
+    const edges = pairs.filter(p => mem.includes(p.a) && mem.includes(p.b));
+    cliques.push({ members: mem, size: mem.length, core, minJ: Math.min(...edges.map(e => e.j)), maxJ: Math.max(...edges.map(e => e.j)), cls });
+  }
+  cliques.sort((a, b) => b.size - a.size || b.maxJ - a.maxJ);
+  return { cliques, clsMap };
+}
+
+function evalArchDs(archId, dsKey) {
+  const arch = ARCH_MAP[archId];
+  const { comps, remap } = effectiveComponents(arch);
+  const compMap = Object.fromEntries(comps.map(c => [c.id, c]));
+  const list = MODEL.datasets[dsKey].stressors;
+  const rSets = {}, cSets = {}, evMap = {};
+  comps.forEach(c => cSets[c.id] = new Set());
+  let hits = 0, surv = 0;
+  list.forEach(s => {
+    const ev = evalStressor(s, arch, remap);
+    evMap[s.id] = ev;
+    const hs = new Set(ev.hits);
+    rSets[s.id] = hs; hits += hs.size; surv += ev.survives;
+    hs.forEach(cid => cSets[cid].add(s.id));
+  });
+  const rSums = {}, cSums = {}; let maxR = 0, maxC = 0;
+  for (const k in rSets) { rSums[k] = rSets[k].size; maxR = Math.max(maxR, rSums[k]); }
+  for (const k in cSets) { cSums[k] = cSets[k].size; maxC = Math.max(maxC, cSums[k]); }
+  const rPairs = [], cPairs = [];
+  const sids = list.map(s => s.id), cids = comps.map(c => c.id);
+  for (let i = 0; i < sids.length; i++) for (let j = i + 1; j < sids.length; j++) {
+    const a = sids[i], b = sids[j], r = jaccard(rSets[a], rSets[b]);
+    if (r.j >= TH.row_attractor_jaccard) rPairs.push({ a, b, ...r, shared: [...rSets[a]].filter(x => rSets[b].has(x)) });
+  }
+  for (let i = 0; i < cids.length; i++) for (let j = i + 1; j < cids.length; j++) {
+    const a = cids[i], b = cids[j], r = jaccard(cSets[a], cSets[b]);
+    if (r.j >= TH.col_nfr_jaccard) {
+      const isIntent = INTENT.has([a, b].sort().join(":"));
+      cPairs.push({ a, b, ...r, shared: [...cSets[a]].filter(x => cSets[b].has(x)), isIntent });
+    }
+  }
+  rPairs.sort((x, y) => y.j - x.j || y.inter - x.inter);
+  cPairs.sort((x, y) => y.j - x.j || y.inter - x.inter);
+  const rCl = buildCliques(rPairs, rSets), cCl = buildCliques(cPairs, cSets);
+  const cells = list.length * comps.length;
+  return { arch, comps, compMap, remap, list, evMap, rSets, cSets, rSums, cSums, maxR, maxC, hits, surv, cells, density: hits/cells, blast: hits/list.length, rPairs, cPairs, rCliques: rCl.cliques, rClMap: rCl.clsMap, cCliques: cCl.cliques, cClMap: cCl.clsMap };
+}
+
+function render() {
+  document.getElementById("ds-seg").innerHTML = Object.entries(MODEL.datasets).map(([k, v]) => `<button data-ds="${k}" class="${state.ds===k?'active':''}">${v.label}</button>`).join("");
+  document.querySelectorAll("[data-ds]").forEach(b => b.onclick = () => { state.ds = b.dataset.ds; state.hRows = null; state.hCols = null; state.sel = { type: "overview" }; render(); });
+
+  const sel = document.getElementById("arch-sel");
+  sel.innerHTML = MODEL.architectures.map(a => `<option value="${a.id}" ${a.id===state.arch?'selected':''}>${a.label} (${a.residues.length} res)</option>`).join("");
+  sel.onchange = () => { state.arch = sel.value; state.hRows = null; state.hCols = null; render(); };
+
+  document.getElementById("btn-diff").className = state.diff ? "active" : "";
+  document.getElementById("btn-sort").textContent = state.sortHeat ? "Sort: Hottest Top-Left" : "Sort: ID Order";
+  document.getElementById("btn-clear").style.display = (state.hRows || state.hCols) ? "inline-block" : "none";
+  document.querySelectorAll("[data-lens]").forEach(b => b.className = b.dataset.lens === state.lens ? "active" : "");
+
+  const m = evalArchDs(state.arch, state.ds);
+  const mn = evalArchDs("naive", state.ds);
+  document.getElementById("arch-desc").textContent = `${m.arch.description} [Residues: ${m.arch.residues.join(", ") || "none"}]`;
+
+  const ri = ((m.surv - mn.surv) / m.list.length);
+  const topR = [...m.list].sort((a, b) => m.rSums[b.id] - m.rSums[a.id])[0];
+  const topC = [...m.comps].sort((a, b) => m.cSums[b.id] - m.cSums[a.id])[0];
+  document.getElementById("kpis").innerHTML = [
+    ["Components (N)", `${m.comps.length}`, m.arch.component_merges.length ? "Refactored N (merged host boxes)" : "Standard coarse boundary"],
+    ["Matrix Density (K)", m.density.toFixed(3), `${m.hits}/${m.cells} cells (${(m.density*100).toFixed(1)}%)`],
+    ["Mean Blast Radius", m.blast.toFixed(2), "components / stressor"],
+    ["Hottest Row", `${topR.id} (${m.rSums[topR.id]}/${m.comps.length})`, topR.title],
+    ["Hottest Column", `${topC.id} (${m.cSums[topC.id]}/${m.list.length})`, `${topC.short} (${topC.layer})`],
+    ["Survival / Strict RI", `${m.surv}/${m.list.length}`, state.arch === "naive" ? "Baseline" : `RI = ${ri >= 0 ? '+' : ''}${ri.toFixed(3)} vs Naive`]
+  ].map(([l, v, s]) => `<div class="card"><div class="muted">${l}</div><div class="kpi-val">${v}</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${s}">${s}</div></div>`).join("");
+
+  // Prototype wave comparison table
+  const nD = evalArchDs("naive", "design"), n1 = evalArchDs("naive", "red_round1"), n2 = evalArchDs("naive", "red_round2");
+  document.getElementById("proto-tbl").innerHTML = `<thead><tr><th>Prototype</th><th>N</th><th>Residues</th><th>Design K (Surv)</th><th>Red-1 K / RI</th><th>Red-2 K / RI (Blind)</th></tr></thead><tbody>` +
+    MODEL.architectures.map(a => {
+      const ed = evalArchDs(a.id, "design"), e1 = evalArchDs(a.id, "red_round1"), e2 = evalArchDs(a.id, "red_round2");
+      const r1 = (e1.surv - n1.surv) / e1.list.length, r2 = (e2.surv - n2.surv) / e2.list.length;
+      return `<tr data-pick-arch="${a.id}" class="${a.id===state.arch?'proto-active':''}" style="cursor:pointer">
+        <td>${a.label}</td><td class="mono">${ed.comps.length}</td><td class="mono muted">${a.residues.length}</td>
+        <td class="mono">${ed.density.toFixed(3)} (${ed.surv}/${ed.list.length})</td>
+        <td class="mono">${e1.density.toFixed(3)} (${r1>=0?'+':''}${r1.toFixed(3)})</td>
+        <td class="mono">${e2.density.toFixed(3)} (<strong>${r2>=0?'+':''}${r2.toFixed(3)}</strong>)</td>
+      </tr>`;
+    }).join("") + `</tbody>`;
+  document.querySelectorAll("[data-pick-arch]").forEach(tr => tr.onclick = () => { state.arch = tr.dataset.pickArch; state.hRows = null; state.hCols = null; render(); });
+
+  let rows = [...m.list], cols = [...m.comps];
+  if (state.sortHeat) {
+    rows.sort((a, b) => m.rSums[b.id] - m.rSums[a.id] || a.id.localeCompare(b.id));
+    cols.sort((a, b) => m.cSums[b.id] - m.cSums[a.id] || a.id.localeCompare(b.id));
+  }
+
+  const tbl = document.getElementById("tbl");
+  tbl.innerHTML = `<thead><tr><th class="sticky">Stressor \\ Comp</th>` +
+    cols.map(c => {
+      const cnt = m.cSums[c.id];
+      const cls = state.lens === "cols" && m.cClMap[c.id] ? m.cClMap[c.id] : heatCls(cnt, m.maxC);
+      const dim = state.hCols && !state.hCols.has(c.id) ? "dim" : "";
+      return `<th data-col="${c.id}" class="col-comp ${cls} ${dim}" style="cursor:pointer" title="${c.id}: ${c.name}"><div class="mono"><strong>${c.id}</strong></div><div class="muted c-short">${c.short}</div><div class="mono">${cnt}</div></th>`;
+    }).join("") + `<th class="col-sum">Sum</th><th class="col-surv">Surv</th></tr></thead><tbody>` +
+    rows.map(s => {
+      const cnt = m.rSums[s.id];
+      const rCls = state.lens === "rows" && m.rClMap[s.id] ? m.rClMap[s.id] : heatCls(cnt, m.maxR);
+      const rDim = state.hRows && !state.hRows.has(s.id) ? "dim" : "";
+      const naiveMapped = new Set(s.naive.hits.map(c => m.remap[c] || c));
+      const curSet = m.rSets[s.id];
+      const cells = cols.map(c => {
+        const cDim = state.hCols && !state.hCols.has(c.id) ? "dim" : "";
+        let cls = "empty", ch = ".";
+        if (state.diff && state.arch !== "naive") {
+          if (naiveMapped.has(c.id) && curSet.has(c.id)) { cls = "diff-keep"; ch = "1"; }
+          else if (naiveMapped.has(c.id)) { cls = "diff-rm"; ch = "-"; }
+        } else if (curSet.has(c.id)) {
+          cls = state.arch === "naive" ? "hit-n" : "hit-a"; ch = "1";
+        }
+        return `<td data-cell="${s.id}:${c.id}" class="mono ${cls} ${rDim || cDim}" style="cursor:pointer">${ch}</td>`;
+      }).join("");
+      const sv = m.evMap[s.id].survives;
+      return `<tr><td data-row="${s.id}" class="sticky ${rCls} ${rDim}" style="cursor:pointer" title="${s.title}"><span class="mono"><strong>${s.id}</strong></span> ${s.title}</td>${cells}<td data-row="${s.id}" class="mono ${rCls} ${rDim}" style="cursor:pointer"><strong>${cnt}</strong></td><td class="mono ${sv?'ok':'bad'} ${rDim}">${sv}</td></tr>`;
+    }).join("") + `</tbody>`;
+
+  tbl.querySelectorAll("[data-row]").forEach(el => el.onclick = () => { const id = el.dataset.row; state.hRows = new Set([id]); state.hCols = new Set(m.rSets[id]); state.sel = { type: "row", id }; render(); });
+  tbl.querySelectorAll("[data-col]").forEach(el => el.onclick = () => { const id = el.dataset.col; state.hCols = new Set([id]); state.hRows = new Set(m.cSets[id]); state.sel = { type: "col", id }; render(); });
+  tbl.querySelectorAll("[data-cell]").forEach(el => el.onclick = () => { const [sid, cid] = el.dataset.cell.split(":"); state.hRows = new Set([sid]); state.hCols = new Set([cid]); state.sel = { type: "cell", sid, cid }; render(); });
+
+  document.getElementById("hot-rows").innerHTML = [...m.list].sort((a, b) => m.rSums[b.id] - m.rSums[a.id]).slice(0, 7).map(s => `<button data-pr="${s.id}" class="row-btn ${heatCls(m.rSums[s.id], m.maxR)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong class="mono">${s.id}</strong> ${s.title}</span><strong class="mono">${m.rSums[s.id]}/${m.comps.length}</strong></button>`).join("");
+  document.getElementById("hot-cols").innerHTML = [...m.comps].sort((a, b) => m.cSums[b.id] - m.cSums[a.id]).slice(0, 7).map(c => `<button data-pc="${c.id}" class="row-btn ${heatCls(m.cSums[c.id], m.maxC)}"><span><strong class="mono">${c.id}</strong> ${c.name}</span><strong class="mono">${m.cSums[c.id]}/${m.list.length}</strong></button>`).join("");
+
+  document.getElementById("row-cliques").innerHTML = m.rCliques.length ? m.rCliques.map((cl, idx) => `
+    <button data-rcl="${idx}" class="pair-btn">
+      <div style="display:flex;justify-content:space-between;gap:6px"><strong class="mono">Attractor Clique (${cl.size}): ${cl.members.join(", ")}</strong><span class="tag mono">J=${cl.minJ.toFixed(2)}..${cl.maxJ.toFixed(2)}</span></div>
+      <div class="muted mono">Core shared components (${cl.core.length}): ${cl.core.join(", ") || "overlap chain"}</div>
+    </button>`).join("") : `<div class="muted">No attractor cliques above J=${TH.row_attractor_jaccard}.</div>`;
+
+  document.getElementById("col-cliques").innerHTML = m.cPairs.length ? m.cPairs.slice(0, 8).map(p => `
+    <button data-cp="${p.a},${p.b}" class="pair-btn">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <strong class="mono">${p.a} (${m.compMap[p.a].short}) ~ ${p.b} (${m.compMap[p.b].short})</strong>
+        <span><span class="tag mono">J=${p.j.toFixed(2)} (${p.inter}/${p.uni})</span> <span class="tag ${p.isIntent?'tag-merge':'tag-decouple'}">${p.isIntent?'MERGE BOX':'DECOUPLE'}</span></span>
+      </div>
+      <div class="muted mono">Shared stressors: ${p.shared.join(", ")}</div>
+    </button>`).join("") : `<div class="muted">No coupled column pairs above J=${TH.col_nfr_jaccard}.</div>`;
+
+  document.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => { const id = b.dataset.pr; state.hRows = new Set([id]); state.hCols = new Set(m.rSets[id]); state.sel = { type: "row", id }; render(); });
+  document.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const id = b.dataset.pc; state.hCols = new Set([id]); state.hRows = new Set(m.cSets[id]); state.sel = { type: "col", id }; render(); });
+  document.querySelectorAll("[data-rcl]").forEach(b => b.onclick = () => { const cl = m.rCliques[Number(b.dataset.rcl)]; state.hRows = new Set(cl.members); state.hCols = new Set(cl.core); state.lens = "rows"; state.sel = { type: "rclique", cl }; render(); });
+  document.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => { const [a, bId] = b.dataset.cp.split(","); state.hCols = new Set([a, bId]); state.hRows = new Set([...m.cSets[a]].filter(x => m.cSets[bId].has(x))); state.lens = "cols"; state.sel = { type: "colpair", a, b: bId }; render(); });
+
+  renderInspector(m);
+}
+
+function renderInspector(m) {
+  const el = document.getElementById("inspector");
+  const sel = state.sel;
+  if (sel.type === "row") {
+    const s = m.list.find(x => x.id === sel.id);
+    if (!s) { state.sel = { type: "overview" }; return renderInspector(m); }
+    const ev = m.evMap[s.id];
+    const resHtml = ev.residues.map(r => `<div class="tag" style="display:block;margin-top:4px"><strong class="mono">${r}</strong>: ${RES_MAP[r].name}</div>`).join("");
+    el.innerHTML = `<h2 class="mono">${s.id} (${s.category})</h2><p><strong>${s.title}</strong></p>
+      <div class="muted">Status under <strong>${m.arch.label}</strong>: <strong class="${ev.survives?'ok':'bad'}">${ev.survives?'SURVIVES':'FAILS'}</strong> (${ev.hits.length}/${m.comps.length} hits)</div>
+      <p class="muted">${ev.note}</p>
+      <div><strong>Active residues on this stressor:</strong>${resHtml || '<div class="muted">None active in this prototype</div>'}</div>`;
+  } else if (sel.type === "col") {
+    const c = m.compMap[sel.id];
+    if (!c) { state.sel = { type: "overview" }; return renderInspector(m); }
+    el.innerHTML = `<h2 class="mono">${c.id} &middot; ${c.layer}</h2><p><strong>${c.name}</strong></p>
+      ${c.merged_from ? `<div class="tag tag-merge">Merged recursively from: ${c.merged_from.join(' + ')}</div>` : ''}
+      <p class="muted">Hit by <strong>${m.cSums[c.id]}/${m.list.length}</strong> stressors: <span class="mono">${[...m.cSets[c.id]].join(', ') || 'None'}</span></p>
+      <div><strong>Verified repo code_refs:</strong>${c.code_refs.map(p => `<div class="mono muted">${p}</div>`).join('')}</div>`;
+  } else if (sel.type === "rclique") {
+    const items = sel.cl.members.map(id => { const s = m.list.find(x => x.id === id); return `<li><strong class="mono">${id}</strong>: ${s.title}</li>`; }).join("");
+    el.innerHTML = `<h2>Attractor Clique (${sel.cl.size} stressors)</h2><p class="muted">Different triggers landing in the same failure shape (one residue covers the clique).</p><ul style="padding-left:16px">${items}</ul><div class="mono muted">Core components: ${sel.cl.core.join(', ')}</div>`;
+  } else if (sel.type === "colpair") {
+    const p = m.cPairs.find(x => x.a === sel.a && x.b === sel.b);
+    const ca = m.compMap[sel.a], cb = m.compMap[sel.b];
+    if (!p || !ca || !cb) { state.sel = { type: "overview" }; return renderInspector(m); }
+    el.innerHTML = `<h2 class="mono">${ca.id} ~ ${cb.id} (J=${p.j.toFixed(2)}, ${p.inter}/${p.uni})</h2>
+      <p><span class="tag ${p.isIntent?'tag-merge':'tag-decouple'}">${p.isIntent ? 'MERGE BOX: Intentional shared failure domain' : 'DECOUPLE: Accidental hyperliminal coupling'}</span></p>
+      <p class="muted"><strong>${ca.id}:</strong> ${ca.name}<br><strong>${cb.id}:</strong> ${cb.name}</p>
+      <div class="mono muted">Shared stressors: ${p.shared.join(', ')}</div>`;
+  } else if (sel.type === "cell") {
+    const s = m.list.find(x => x.id === sel.sid), c = m.compMap[sel.cid];
+    if (!s || !c) { state.sel = { type: "overview" }; return renderInspector(m); }
+    const co = [...m.rSets[s.id]].filter(x => x !== c.id);
+    el.innerHTML = `<h2 class="mono">${s.id} &times; ${c.id} (${c.short})</h2><p>${s.title}</p><p class="muted">Co-failing components on ${s.id}: <span class="mono">${co.join(', ') || 'None'}</span></p>`;
+  } else {
+    el.innerHTML = `<h2>Async Stressor Inbox (${MODEL.inbox.length})</h2>
+      <p class="muted">Add shower thoughts anytime via <code>analyze.py --add-stressor</code> without breaking validation.</p>
+      <ul class="muted" style="padding-left:16px;line-height:1.45">${MODEL.inbox.map(i => `<li><strong class="mono">${i.id}</strong> (${i.category}): ${i.title}</li>`).join('')}</ul>`;
+  }
+}
+
+document.getElementById("btn-diff").onclick = () => { state.diff = !state.diff; render(); };
+document.getElementById("btn-sort").onclick = () => { state.sortHeat = !state.sortHeat; render(); };
+document.getElementById("btn-clear").onclick = () => { state.hRows = null; state.hCols = null; state.sel = { type: "overview" }; render(); };
+document.querySelectorAll("[data-lens]").forEach(b => b.onclick = () => { state.lens = b.dataset.lens; render(); });
+render();
+</script>
+</body>
+</html>
