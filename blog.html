@@ -28,8 +28,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-07-25">
-  <title>Broadwing EOC field notes | Island Mountain</title>
-  <meta name="description" content="Field notes on how emergency teams use Broadwing to verify reports, brief the next shift and prepare to work offline.">
+  <title>Emergency Management and AI Field Notes | Island Mountain</title>
+  <link rel="canonical" href="https://islandmountain.io/blog.html">
+  <meta name="description" content="Basho Parks writes about emergency operations, local AI, data custody and what teams learn when they put new technology to work.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Island Mountain">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://islandmountain.io/blog.html">
+  <meta property="og:title" content="Emergency Management and AI Field Notes | Island Mountain">
+  <meta property="og:description" content="Basho Parks writes about emergency operations, local AI, data custody and what teams learn when they put new technology to work.">
+  <meta property="og:image" content="https://islandmountain.io/images/social/blog.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Island Mountain · Basho Parks · Field Notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@IslandMountain_">
+  <meta name="twitter:title" content="Emergency Management and AI Field Notes | Island Mountain">
+  <meta name="twitter:description" content="Basho Parks writes about emergency operations, local AI, data custody and what teams learn when they put new technology to work.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/social/blog.jpg">
+  <meta name="twitter:image:alt" content="Island Mountain · Basho Parks · Field Notes">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
@@ -57,40 +75,88 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   </style>
-  <link rel="canonical" href="https://islandmountain.io/blog.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Broadwing EOC field notes | Island Mountain">
-  <meta property="og:description" content="Field notes on how emergency teams use Broadwing to verify reports, brief the next shift and prepare to work offline.">
-  <meta property="og:url" content="https://islandmountain.io/blog.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s23.webp">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Broadwing EOC field notes | Island Mountain">
-  <meta name="twitter:description" content="Field notes on how emergency teams use Broadwing to verify reports, brief the next shift and prepare to work offline.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s23.webp">
 
   <!-- Blog Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "Island Mountain Blog",
-    "description": "Field notes on forward-deployed AI engineering, agentic security and governance, and data sovereignty",
-    "url": "https://islandmountain.io/blog.html",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Island Mountain",
-      "url": "https://islandmountain.io",
-      "logo": {
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "name": "Island Mountain Blog",
+      "description": "Basho Parks writes about emergency operations, local AI, data custody and what teams learn when they put new technology to work.",
+      "url": "https://islandmountain.io/blog.html",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "@id": "https://islandmountain.io/blog.html#blog",
+      "mainEntityOfPage": {
+        "@id": "https://islandmountain.io/blog.html#page"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://islandmountain.io/blog.html"
+        }
+      ],
+      "@id": "https://islandmountain.io/blog.html#breadcrumb"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/blog.html#page",
+      "url": "https://islandmountain.io/blog.html",
+      "name": "Emergency Management and AI Field Notes | Island Mountain",
+      "description": "Basho Parks writes about emergency operations, local AI, data custody and what teams learn when they put new technology to work.",
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://islandmountain.io/images/broadwing/broadwing-eoc-s23.webp"
+        "@id": "https://islandmountain.io/blog.html#share-image",
+        "url": "https://islandmountain.io/images/social/blog.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Island Mountain · Basho Parks · Field Notes"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://islandmountain.io/#website",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://islandmountain.io/blog.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://islandmountain.io/blog.html#blog"
       }
     }
-  }
+  ]
+}
   </script>
 
   <!-- Blog-specific styles -->
@@ -251,42 +317,30 @@
     }
   </style>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://islandmountain.io/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://islandmountain.io/blog.html"
-    }
-  ]
-}
-</script>
+
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="/css/em-service.css?v=4">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
+  <style>
+    .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
+  </style>
+  <style>
+    .site-path{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem 2rem;padding:1rem max(5vw,calc((100% - 1280px)/2));background:#0e192c;color:#ccd9e8;font:500 .9rem/1.6 Inter,system-ui,sans-serif;border-bottom:1px solid #263a53}.site-path ol{padding:0;margin:0;list-style:none;display:flex;flex-wrap:wrap;gap:.3em .75em}.site-path li+li:before{content:"";display:inline-block;width:.42em;height:.42em;border:solid #91a6bd;border-width:1px 1px 0 0;transform:translateY(-.07em) rotate(45deg);margin-right:.85em}.site-path a{color:#fff;text-decoration:underline;text-decoration-color:#94a9be;text-underline-offset:.23em}.site-path a:hover,.site-path a:focus-visible,.site-path .path-topic{color:#ffc24b}
+  </style>
 </head>
 <body>
 
 
   <div class="em-fixed-backdrop" aria-hidden="true">
-    <img src="/images/broadwing/broadwing-eoc-s23.webp" srcset="/images/broadwing/broadwing-eoc-s23-960.webp 960w, /images/broadwing/broadwing-eoc-s23.webp 1917w" sizes="100vw" width="1917" height="1078" alt="" fetchpriority="high" decoding="async">
+    <picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/s23-768.avif 768w, /images/site-responsive/s23-1280.avif 1280w, /images/site-responsive/s23-1600.avif 1600w" sizes="100vw"><img src="/images/broadwing/broadwing-eoc-s23.webp" srcset="/images/broadwing/broadwing-eoc-s23-960.webp 960w, /images/broadwing/broadwing-eoc-s23.webp 1917w" sizes="100vw" width="1917" height="1078" alt="" fetchpriority="high" decoding="async"></picture>
   </div>
 
   <!-- Navbar -->
-  <nav class="navbar">
+  <a class="site-jump" href="/blog.html#main-content">Skip to main content</a>
+<nav class="navbar" aria-label="Main">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -338,8 +392,9 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
+  <main style="display:contents">
   <!-- Blog Grid -->
-  <section class="section blog-index">
+  <section class="section blog-index" id="main-content" tabindex="-1">
     <div class="container">
       <h1>Blog</h1>
       <div class="blog-grid fade-in">
@@ -350,7 +405,7 @@
           </div>
           <h2><a href="blog/the-moving-ceiling.html">The Moving Ceiling</a></h2>
           <p class="blog-card-excerpt">Basho Parks examines how FEMA’s CPG 201 handles AI-augmented threats and makes the case for analog verification in emergency operations.</p>
-          <a href="blog/the-moving-ceiling.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/the-moving-ceiling.html" class="blog-card-read" aria-label="Read The Moving Ceiling">Read &rarr;</a>
         </div>
         <div class="blog-card beam-card">
           <div class="blog-card-meta">
@@ -360,7 +415,17 @@
           </div>
           <h2><a href="blog/php2shell-patch-window.html">PHP2Shell and the Twelve-Hour Patch Window</a></h2>
           <p class="blog-card-excerpt">PHP2Shell's patch window was negative. Working exploits hit servers about twelve hours before PHP shipped a fix. What to patch, switch off and rotate this week.</p>
-          <a href="blog/php2shell-patch-window.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/php2shell-patch-window.html" class="blog-card-read" aria-label="Read PHP2Shell and the Twelve-Hour Patch Window">Read &rarr;</a>
+        </div>
+        <div class="blog-card beam-card">
+          <div class="blog-card-meta">
+            <span class="blog-card-date">August 28, 2026</span>
+            <span class="blog-card-tag tag-industry">Industry</span>
+            <span class="blog-card-tag tag-financial">#CasinoOperations</span>
+          </div>
+          <h2><a href="blog/surveillance-expertise-is-institutional-memory.html">Surveillance Expertise Is Institutional Memory</a></h2>
+          <p class="blog-card-excerpt">A veteran surveillance lead spots a change in a familiar routine. Explore how teams can pass that judgment on to the next shift.</p>
+          <a href="blog/surveillance-expertise-is-institutional-memory.html" class="blog-card-read" aria-label="Read Surveillance Expertise Is Institutional Memory">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p14 -->
         <div class="blog-card beam-card">
@@ -371,7 +436,7 @@
           </div>
           <h2><a href="blog/an-anomaly-score-can-t-read-the-floor.html">An Anomaly Score Can&#x27;t Read the Floor</a></h2>
           <p class="blog-card-excerpt">Follow one casino AML alert through the night and you'll see where AI belongs in the review, and where it doesn't.</p>
-          <a href="blog/an-anomaly-score-can-t-read-the-floor.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/an-anomaly-score-can-t-read-the-floor.html" class="blog-card-read" aria-label="Read An Anomaly Score Can't Read the Floor">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p13 -->
         <div class="blog-card beam-card">
@@ -382,7 +447,7 @@
           </div>
           <h2><a href="blog/read-the-cloud-contract-beside-the-architecture.html">Read the Cloud Contract Beside the Architecture</a></h2>
           <p class="blog-card-excerpt">Data location and data custody aren't the same thing, so read seven clauses before you believe a cloud region selector.</p>
-          <a href="blog/read-the-cloud-contract-beside-the-architecture.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/read-the-cloud-contract-beside-the-architecture.html" class="blog-card-read" aria-label="Read Read the Cloud Contract Beside the Architecture">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p12 -->
         <div class="blog-card beam-card">
@@ -393,7 +458,7 @@
           </div>
           <h2><a href="blog/running-two-dgx-sparks-locally.html">Running two DGX Sparks locally</a></h2>
           <p class="blog-card-excerpt">Two DGX Sparks running DeepSeek 0731 tied a four-GPU rig on graded output at a quarter of its price and a seventh of its speed.</p>
-          <a href="blog/running-two-dgx-sparks-locally.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/running-two-dgx-sparks-locally.html" class="blog-card-read" aria-label="Read Running two DGX Sparks locally">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p11 -->
         <div class="blog-card beam-card">
@@ -404,7 +469,7 @@
           </div>
           <h2><a href="blog/sovereignty-changes-the-requirements.html">Sovereignty Changes the Requirements</a></h2>
           <p class="blog-card-excerpt">A tribal nation is a sovereign government, not a vertical market, and that one fact reorders every technical question an AI project thought was settled.</p>
-          <a href="blog/sovereignty-changes-the-requirements.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/sovereignty-changes-the-requirements.html" class="blog-card-read" aria-label="Read Sovereignty Changes the Requirements">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p11 -->
         <div class="blog-card beam-card">
@@ -415,7 +480,7 @@
           </div>
           <h2><a href="blog/snake-oil-passing-for-water.html">Snake Oil Passing for Water</a></h2>
           <p class="blog-card-excerpt">Enterprise AI revenue that's really account teams moving money inside license agreements, and why the bookkeeping is the tell.</p>
-          <a href="blog/snake-oil-passing-for-water.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/snake-oil-passing-for-water.html" class="blog-card-read" aria-label="Read Snake Oil Passing for Water">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p10 -->
         <div class="blog-card beam-card">
@@ -426,7 +491,7 @@
           </div>
           <h2><a href="blog/shadow-ai-usually-arrives-before-policy.html">Shadow AI Usually Arrives Before Policy</a></h2>
           <p class="blog-card-excerpt">To the CIO who just discovered forty browser tabs of unapproved AI:</p>
-          <a href="blog/shadow-ai-usually-arrives-before-policy.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/shadow-ai-usually-arrives-before-policy.html" class="blog-card-read" aria-label="Read Shadow AI Usually Arrives Before Policy">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p09 -->
         <div class="blog-card beam-card">
@@ -437,7 +502,7 @@
           </div>
           <h2><a href="blog/a-deployment-should-have-an-ending.html">A Deployment Should Have an Ending</a></h2>
           <p class="blog-card-excerpt">Before the arrival date gets scheduled, I want the departure test written.</p>
-          <a href="blog/a-deployment-should-have-an-ending.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/a-deployment-should-have-an-ending.html" class="blog-card-read" aria-label="Read A Deployment Should Have an Ending">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p08 -->
         <div class="blog-card beam-card">
@@ -448,7 +513,7 @@
           </div>
           <h2><a href="blog/concurrency-is-a-workflow-question.html">Concurrency Is a Workflow Question</a></h2>
           <p class="blog-card-excerpt">Before any sizing conversation we ask for a one-page load profile, because concurrency is a question about the workflow, not the hardware.</p>
-          <a href="blog/concurrency-is-a-workflow-question.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/concurrency-is-a-workflow-question.html" class="blog-card-read" aria-label="Read Concurrency Is a Workflow Question">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p07 -->
         <div class="blog-card beam-card">
@@ -459,7 +524,7 @@
           </div>
           <h2><a href="blog/a-baa-is-not-an-architecture.html">A BAA Is Not an Architecture</a></h2>
           <p class="blog-card-excerpt">“We signed the BAA, so we’re covered.”</p>
-          <a href="blog/a-baa-is-not-an-architecture.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/a-baa-is-not-an-architecture.html" class="blog-card-read" aria-label="Read A BAA Is Not an Architecture">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p06 -->
         <div class="blog-card beam-card">
@@ -470,7 +535,7 @@
           </div>
           <h2><a href="blog/the-docketing-clerk-is-part-of-the-architecture.html">The Docketing Clerk Is Part of the Architecture</a></h2>
           <p class="blog-card-excerpt">It's 4:47 on a Friday, a court notice just landed, and the docketing clerk, not the model, still owns the controlling deadline.</p>
-          <a href="blog/the-docketing-clerk-is-part-of-the-architecture.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/the-docketing-clerk-is-part-of-the-architecture.html" class="blog-card-read" aria-label="Read The Docketing Clerk Is Part of the Architecture">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p05 -->
         <div class="blog-card beam-card">
@@ -481,7 +546,7 @@
           </div>
           <h2><a href="blog/discovery-can-kill-the-project.html">Discovery Can Kill the Project</a></h2>
           <p class="blog-card-excerpt">Discovery runs under six clauses built to make failure possible, because a sales process that can't fail can't be trusted.</p>
-          <a href="blog/discovery-can-kill-the-project.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/discovery-can-kill-the-project.html" class="blog-card-read" aria-label="Read Discovery Can Kill the Project">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p04 -->
         <div class="blog-card beam-card">
@@ -492,7 +557,7 @@
           </div>
           <h2><a href="blog/onboarding-is-part-of-the-system.html">Onboarding Is Part of the System</a></h2>
           <p class="blog-card-excerpt">“Training is the tour at the end, right?”</p>
-          <a href="blog/onboarding-is-part-of-the-system.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/onboarding-is-part-of-the-system.html" class="blog-card-read" aria-label="Read Onboarding Is Part of the System">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p03 -->
         <div class="blog-card beam-card">
@@ -503,7 +568,7 @@
           </div>
           <h2><a href="blog/the-facility-survey-can-sink-a-good-deployment.html">The Facility Survey Can Sink a Good Deployment</a></h2>
           <p class="blog-card-excerpt">Measure the building before you sign for the machine.</p>
-          <a href="blog/the-facility-survey-can-sink-a-good-deployment.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/the-facility-survey-can-sink-a-good-deployment.html" class="blog-card-read" aria-label="Read The Facility Survey Can Sink a Good Deployment">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p02 -->
         <div class="blog-card beam-card">
@@ -514,7 +579,7 @@
           </div>
           <h2><a href="blog/the-compliance-officer-knows-where-the-risk-lives.html">The Compliance Officer Knows Where the Risk Lives</a></h2>
           <p class="blog-card-excerpt">To the compliance officer who just heard there’s an AI pilot starting:</p>
-          <a href="blog/the-compliance-officer-knows-where-the-risk-lives.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/the-compliance-officer-knows-where-the-risk-lives.html" class="blog-card-read" aria-label="Read The Compliance Officer Knows Where the Risk Lives">Read &rarr;</a>
         </div>
         <!-- Article: The smaller system -->
         <div class="blog-card beam-card">
@@ -525,7 +590,7 @@
           </div>
           <h2><a href="blog/right-sizing-ai-infrastructure-smaller-system.html">The Smaller System Is Often the Honest Answer</a></h2>
           <p class="blog-card-excerpt">The smaller system is often the honest answer, because headroom nobody can justify starts billing for power, cooling and attention on day one.</p>
-          <a href="blog/right-sizing-ai-infrastructure-smaller-system.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/right-sizing-ai-infrastructure-smaller-system.html" class="blog-card-read" aria-label="Read The Smaller System Is Often the Honest Answer">Read &rarr;</a>
         </div>
 
         <!-- Article: The idle-GPU problem -->
@@ -537,7 +602,7 @@
           </div>
           <h2><a href="blog/superlinked-sie-self-hosted-inference.html">Self-Hosted Inference and the Idle-GPU Problem: What Superlinked's SIE Changes</a></h2>
           <p class="blog-card-excerpt">Small models didn't move the inference bill because the money sits in idle reserved GPUs, and Superlinked's open-source SIE serves 85-plus models from one process.</p>
-          <a href="blog/superlinked-sie-self-hosted-inference.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/superlinked-sie-self-hosted-inference.html" class="blog-card-read" aria-label="Read Self-Hosted Inference and the Idle-GPU Problem">Read &rarr;</a>
         </div>
 
         <!-- Article: The library that burns -->
@@ -549,7 +614,7 @@
           </div>
           <h2><a href="blog/capturing-institutional-knowledge-without-surveillance.html">When the Expert Retires, the Library Burns: Capturing Institutional Knowledge Without Building Surveillance</a></h2>
           <p class="blog-card-excerpt">Every retirement is a library that burns, and AI can keep the context the expert's judgment ran on without turning into surveillance.</p>
-          <a href="blog/capturing-institutional-knowledge-without-surveillance.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/capturing-institutional-knowledge-without-surveillance.html" class="blog-card-read" aria-label="Read When the Expert Retires, the Library Burns">Read &rarr;</a>
         </div>
 
         <!-- Article: The giant motor mistake -->
@@ -561,7 +626,7 @@
           </div>
           <h2><a href="blog/ai-electricity-analogy-giant-motor.html">AI Is Electricity in 1895, and Everybody&#39;s Shopping for the Biggest Motor in the County</a></h2>
           <p class="blog-card-excerpt">Most AI buying repeats the 1895 mistake, one giant motor where the steam engine stood, when the gains came from a motor on every machine.</p>
-          <a href="blog/ai-electricity-analogy-giant-motor.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/ai-electricity-analogy-giant-motor.html" class="blog-card-read" aria-label="Read The AI Electricity Analogy: Don't Buy the Giant Motor">Read &rarr;</a>
         </div>
 
         <!-- Article: The Island Mountain Doctrine -->
@@ -572,7 +637,7 @@
           </div>
           <h2><a href="blog/the-island-mountain-doctrine.html">The Island Mountain Doctrine, Distilled</a></h2>
           <p class="blog-card-excerpt">Island Mountain's founding doctrine, distilled: the implementation gap it answers, the credo's chain of command, the seven-phase method and the refusals on the record.</p>
-          <a href="blog/the-island-mountain-doctrine.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/the-island-mountain-doctrine.html" class="blog-card-read" aria-label="Read The Island Mountain Doctrine, Distilled">Read &rarr;</a>
         </div>
 
         <!-- Article: ZimReaper session authority -->
@@ -584,7 +649,7 @@
           </div>
           <h2><a href="blog/zimreaper-session-authority-ai-agent-credentials.html">ZimReaper Ran With a Human's Session. So Does Your AI Agent.</a></h2>
           <p class="blog-card-excerpt">ZimReaper ran on a user's own Zimbra session and minted a password that survives a reset, and that's the default shape of an AI agent.</p>
-          <a href="blog/zimreaper-session-authority-ai-agent-credentials.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/zimreaper-session-authority-ai-agent-credentials.html" class="blog-card-read" aria-label="Read ZimReaper: Session Authority and AI Agent Credentials">Read &rarr;</a>
         </div>
 
         <!-- Article: Bonsai 27B -->
@@ -596,7 +661,7 @@
           </div>
           <h2><a href="blog/bonsai-27b-phone-local-ai.html">Bonsai 27B Runs on a Phone. The Sovereignty Math Just Moved Again.</a></h2>
           <p class="blog-card-excerpt">PrismML squeezed a 27B multimodal model into 3.9 GB on a phone, and the category table shows the deepest cuts land on agentic work.</p>
-          <a href="blog/bonsai-27b-phone-local-ai.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/bonsai-27b-phone-local-ai.html" class="blog-card-read" aria-label="Read Bonsai 27B: 1-Bit Quantization Puts a 27B Model on a Phone">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentic Scar Tissue -->
@@ -607,7 +672,7 @@
           </div>
           <h2><a href="blog/agentic-scar-tissue-long-running-agents.html">Agentic Scar Tissue: How Long-Running Agents Drift</a></h2>
           <p class="blog-card-excerpt">Left unchecked, a long-running agent's survival strategies become its architecture, so keep an immutable Hour Zero, demand receipts and fingerprint its behavior.</p>
-          <a href="blog/agentic-scar-tissue-long-running-agents.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/agentic-scar-tissue-long-running-agents.html" class="blog-card-read" aria-label="Read Agentic Scar Tissue: How Long-Running Agents Drift">Read &rarr;</a>
         </div>
 
         <!-- Article: Education Is the Deployment -->
@@ -619,7 +684,7 @@
           </div>
           <h2><a href="blog/education-is-the-deployment.html">Education Is the Deployment</a></h2>
           <p class="blog-card-excerpt">The companies pulling away in AI are learning faster than everyone else, and forward deployed engineering turns out to be an educational discipline.</p>
-          <a href="blog/education-is-the-deployment.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/education-is-the-deployment.html" class="blog-card-read" aria-label="Read Education Is the Deployment">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentic Infrastructure Control Plane -->
@@ -631,7 +696,7 @@
           </div>
           <h2><a href="blog/agentic-infrastructure-control-plane.html">Agentic Infrastructure Is Shedding Its Scaffolding. The Controls Have to Land Somewhere.</a></h2>
           <p class="blog-card-excerpt">Every item on Anthropic's agent roadmap moves a security control out of application code into infrastructure, and the question's whose building it sits in.</p>
-          <a href="blog/agentic-infrastructure-control-plane.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/agentic-infrastructure-control-plane.html" class="blog-card-read" aria-label="Read Agentic Infrastructure Is Shedding Its Scaffolding">Read &rarr;</a>
         </div>
 
         <!-- Article: The American Open-Source LLM Lab -->
@@ -643,7 +708,7 @@
           </div>
           <h2><a href="blog/american-open-source-llm-sovereign-ai.html">Sovereign AI Is Having Its Moment. Now Fund the American Open-Source Lab It Needs.</a></h2>
           <p class="blog-card-excerpt">Even the people selling metered inference admit nobody likes being dependent, so fund an independent American open-weight lab at frontier cadence with no meter.</p>
-          <a href="blog/american-open-source-llm-sovereign-ai.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/american-open-source-llm-sovereign-ai.html" class="blog-card-read" aria-label="Read Fund the American Open-Source AI Lab Sovereignty Needs">Read &rarr;</a>
         </div>
 
         <!-- Article: DGX Spark vs RTX PRO 6000 -->
@@ -656,7 +721,7 @@
           </div>
           <h2><a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html">DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough, and When It Isn't</a></h2>
           <p class="blog-card-excerpt">Two DGX Sparks hold 256GB for one RTX PRO 6000's price but generate 6 to 7 times slower, so they suit one to three users.</p>
-          <a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html" class="blog-card-read" aria-label="Read DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough">Read &rarr;</a>
         </div>
 
         <!-- Article: Self-Hosted AI Inference and the $165,000 Rewrite -->
@@ -668,7 +733,7 @@
           </div>
           <h2><a href="blog/self-hosted-ai-inference-165k-rewrite.html">Self-Hosted AI Inference and the $165,000 Rewrite</a></h2>
           <p class="blog-card-excerpt">Anthropic's Bun rewrite burned $165,000 in tokens it never paid, because it owns the meter, and owning inference changes the same math at your scale.</p>
-          <a href="blog/self-hosted-ai-inference-165k-rewrite.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/self-hosted-ai-inference-165k-rewrite.html" class="blog-card-read" aria-label="Read Self-Hosted AI Inference and the $165,000 Rewrite">Read &rarr;</a>
         </div>
 
         <!-- Article: LLM Harnesses, Saddles, and Paddocks -->
@@ -680,7 +745,7 @@
           </div>
           <h2><a href="blog/llm-harnesses-saddles-paddocks.html">LLM Harnesses, Saddles, and the Paddocks that corral them</a></h2>
           <p class="blog-card-excerpt">As models earn the route, scaffolding becomes a saddle, but reins are only a request; the controls that hold live in the paddock.</p>
-          <a href="blog/llm-harnesses-saddles-paddocks.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/llm-harnesses-saddles-paddocks.html" class="blog-card-read" aria-label="Read LLM Harnesses, Saddles, and the Paddocks that corral them">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentic Orchestration and Security Map -->
@@ -691,7 +756,7 @@
           </div>
           <h2><a href="blog/agentic-orchestration-security-map.html">Agentic Orchestration and Security: The Complete Map of How AI Agents Work, and How They Get Attacked</a></h2>
           <p class="blog-card-excerpt">A five-layer map of how AI agents work and get attacked, and the deterministic controls outside the model that break each attack.</p>
-          <a href="blog/agentic-orchestration-security-map.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/agentic-orchestration-security-map.html" class="blog-card-read" aria-label="Read Agentic Orchestration and Security: The Complete Map">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentjacking Fake Bug Report -->
@@ -703,7 +768,7 @@
           </div>
           <h2><a href="blog/agentjacking-fake-bug-report.html">Agentjacking Hit a $250B Company Through a Fake Bug Report. Air-Gapped Buys You Half the Fix.</a></h2>
           <p class="blog-card-excerpt">One fake Sentry error report hijacked coding agents at a $250 billion company and 100-plus others, and air-gapped hardware only closes half of it.</p>
-          <a href="blog/agentjacking-fake-bug-report.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/agentjacking-fake-bug-report.html" class="blog-card-read" aria-label="Read Agentjacking Hit a $250B Company Through a Fake Bug Report">Read &rarr;</a>
         </div>
 
         <!-- Article: AI Search Visibility Consultant -->
@@ -714,7 +779,7 @@
           </div>
           <h2><a href="blog/ai-search-visibility-consultant.html">AI Search Visibility in 2026: What Three Years of Production AI Taught Me That Most Consultants Haven't Learned Yet</a></h2>
           <p class="blog-card-excerpt">Answer engines decide who gets found now, and watching text go into a model shows why a clean entity definition gets cited and adjectives don't.</p>
-          <a href="blog/ai-search-visibility-consultant.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/ai-search-visibility-consultant.html" class="blog-card-read" aria-label="Read AI Search Visibility in 2026: What Production AI Taught Me">Read &rarr;</a>
         </div>
 
         <!-- Article: The Sovereign Edge On-Device LLMs -->
@@ -725,7 +790,7 @@
           </div>
           <h2><a href="blog/on-device-llm-sovereign-edge.html">The Sovereign Edge: On-Device LLMs and the Coming Micro-Scale Inference Revolution</a></h2>
           <p class="blog-card-excerpt">Put your phone in airplane mode and the model keeps answering, which is the rack-scale sovereignty argument playing out in your pocket.</p>
-          <a href="blog/on-device-llm-sovereign-edge.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/on-device-llm-sovereign-edge.html" class="blog-card-read" aria-label="Read On-Device LLMs: The Sovereign Edge of Micro-Scale AI">Read &rarr;</a>
         </div>
 
         <!-- Article: EU CADA AI Sovereignty -->
@@ -737,7 +802,7 @@
           </div>
           <h2><a href="blog/eu-cada-ai-sovereignty-us-regulated-industries.html">Europe Just Defined AI Sovereignty. The U.S. Is Still Pretending It Does Not Apply to Us.</a></h2>
           <p class="blog-card-excerpt">Europe's proposed CADA shuts any CLOUD Act-reachable provider out of its top sovereignty tier, and American regulated industries carry the same exposure without the vocabulary.</p>
-          <a href="blog/eu-cada-ai-sovereignty-us-regulated-industries.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/eu-cada-ai-sovereignty-us-regulated-industries.html" class="blog-card-read" aria-label="Read Europe Just Defined AI Sovereignty. The U.S. Hasn't.">Read &rarr;</a>
         </div>
 
         <!-- Article: Tribal Sovereignty Data Centers -->
@@ -749,7 +814,7 @@
           </div>
           <h2><a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html">Landlord or Owner: Tribal Nations, Data Centers, and the Sovereignty Question Nobody's Asking</a></h2>
           <p class="blog-card-excerpt">Over 100 hyperscale data center projects have been proposed on or near tribal lands, and only the owner's seat at that table compounds.</p>
-          <a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html" class="blog-card-read" aria-label="Read Tribal Sovereignty and Data Centers: Landlord or Owner?">Read &rarr;</a>
         </div>
 
         <!-- Article: 50K Month Cloud AI Replacement -->
@@ -762,7 +827,7 @@
           </div>
           <h2><a href="blog/50k-month-cloud-ai-local-llm-replacement.html">$50K a Month on Cloud AI Is a Hardware Problem, Not a Budget Problem</a></h2>
           <p class="blog-card-excerpt">A $50,000-a-month cloud AI invoice is rent, all of it, and pricing the replacement by the card instead of the work is the usual mistake.</p>
-          <a href="blog/50k-month-cloud-ai-local-llm-replacement.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/50k-month-cloud-ai-local-llm-replacement.html" class="blog-card-read" aria-label="Read $50K/Month on Cloud AI? The Math on Local LLM Hardware">Read &rarr;</a>
         </div>
 
         <!-- Article: Grid Screaming Aquifers -->
@@ -773,7 +838,7 @@
           </div>
           <h2><a href="blog/grid-screaming-aquifers-on-premises-llm.html">The Grid Is Screaming As Our Aquifers Are Sucked Dry; The Answer Is On-Premises LLM Servers</a></h2>
           <p class="blog-card-excerpt">NERC named data centers in a Level 3 grid alert, and a box sized to your work needs neither the gigawatt build-out nor the aquifer.</p>
-          <a href="blog/grid-screaming-aquifers-on-premises-llm.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/grid-screaming-aquifers-on-premises-llm.html" class="blog-card-read" aria-label="Read The Grid Is Screaming and Aquifers Are Running Dry">Read &rarr;</a>
         </div>
 
 
@@ -787,7 +852,7 @@
           </div>
           <h2><a href="blog/local-llm-vs-cloud-ai-hardware-gap.html">Local LLM vs Cloud AI: Every Con on the List Has a Hardware Fix</a></h2>
           <p class="blog-card-excerpt">A developer logged every con of running a local model on a laptop, and each one is a laptop constraint that dedicated hardware closes.</p>
-          <a href="blog/local-llm-vs-cloud-ai-hardware-gap.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/local-llm-vs-cloud-ai-hardware-gap.html" class="blog-card-read" aria-label="Read Local LLM vs Cloud AI: Every Con Has a Hardware Fix">Read &rarr;</a>
         </div>
         <!-- Article: Second Revolution Local AI -->
         <div class="blog-card beam-card">
@@ -797,7 +862,7 @@
           </div>
           <h2><a href="blog/second-revolution-local-ai.html">The Second Revolution of AI Is Local. The Industry Just Admitted It.</a></h2>
           <p class="blog-card-excerpt">Hugging Face's CEO ran a 27B model on an offline laptop and called it AI's second revolution, which settles the cloud argument for regulated work.</p>
-          <a href="blog/second-revolution-local-ai.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/second-revolution-local-ai.html" class="blog-card-read" aria-label="Read The Second Revolution of AI: Local Inference Wins">Read &rarr;</a>
         </div>
         <!-- Article: AI Sovereignty Framework -->
         <div class="blog-card beam-card">
@@ -809,7 +874,7 @@
           </div>
           <h2><a href="blog/ai-sovereignty-framework-tribal-nations.html">AI Sovereignty Framework for Tribal Nations: Why On-Premise AI Servers Are a Perfect Match for Tribal Governments</a></h2>
           <p class="blog-card-excerpt">A CLOUD Act warrant reaches tribal data through the cloud vendor without telling the tribe, so the infrastructure belongs under tribal control.</p>
-          <a href="blog/ai-sovereignty-framework-tribal-nations.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/ai-sovereignty-framework-tribal-nations.html" class="blog-card-read" aria-label="Read AI Sovereignty and Infrastructure for Tribal Nations">Read &rarr;</a>
         </div>
 
         <!-- Article: MSP Model -->
@@ -820,7 +885,7 @@
           </div>
           <h2><a href="blog/msp-model-accountability-ticket-queue.html">The MSP Model Sold You Accountability. What You Got Was a Ticket Queue.</a></h2>
           <p class="blog-card-excerpt">The MSP model sold you somebody to blame instead of service, and cloud AI subscriptions run the same play line for line.</p>
-          <a href="blog/msp-model-accountability-ticket-queue.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/msp-model-accountability-ticket-queue.html" class="blog-card-read" aria-label="Read The MSP Model Sold Accountability, Not Real Service">Read &rarr;</a>
         </div>
 
         <!-- Article 1 -->
@@ -832,7 +897,7 @@
           </div>
           <h2><a href="blog/deepseek-v4-flash-local-deployment.html">DeepSeek V4-Flash Just Changed the Game for Local AI</a></h2>
           <p class="blog-card-excerpt">DeepSeek V4-Flash fires 13 billion of its 284 billion parameters per token, and bandwidth divided by active weight bytes sizes it on any card.</p>
-          <a href="blog/deepseek-v4-flash-local-deployment.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/deepseek-v4-flash-local-deployment.html" class="blog-card-read" aria-label="Read DeepSeek V4-Flash: A Local AI Deployment Milestone">Read &rarr;</a>
         </div>
 
         <!-- Article 2 -->
@@ -843,7 +908,7 @@
           </div>
           <h2><a href="blog/attorney-client-privilege-cloud-ai.html">Attorney-Client Privilege and Cloud AI: The Structural Problem Law Firms Can't Negotiate Away</a></h2>
           <p class="blog-card-excerpt">Privilege is a rule of evidence and an NDA is a contract, so your cloud AI vendor's terms can't restore what disclosure may waive.</p>
-          <a href="blog/attorney-client-privilege-cloud-ai.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/attorney-client-privilege-cloud-ai.html" class="blog-card-read" aria-label="Read Attorney-Client Privilege at Risk with Cloud AI Use">Read &rarr;</a>
         </div>
 
         <!-- Article 3 -->
@@ -855,7 +920,7 @@
           </div>
           <h2><a href="blog/h100-vs-h200-inference-comparison.html">RTX PRO 6000 Blackwell vs. H100: What the Specs Mean for Your Workload</a></h2>
           <p class="blog-card-excerpt">The H100 keeps a 25 percent bandwidth edge and still loses on cost per token; the decode roofline sizes any card before the parts list.</p>
-          <a href="blog/h100-vs-h200-inference-comparison.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/h100-vs-h200-inference-comparison.html" class="blog-card-read" aria-label="Read RTX PRO 6000 Blackwell vs. H100 Hopper for On-Premises AI">Read &rarr;</a>
         </div>
 
         <!-- Article 4 -->
@@ -866,7 +931,7 @@
           </div>
           <h2><a href="blog/cloud-ai-vs-local-hardware-tco.html">Cloud AI vs. Local Hardware: Building the Honest Five-Year TCO</a></h2>
           <p class="blog-card-excerpt">A $500 cloud AI bill doesn't stay $500, and the five-year number has to carry escalation, overage, compliance and the cost of leaving.</p>
-          <a href="blog/cloud-ai-vs-local-hardware-tco.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/cloud-ai-vs-local-hardware-tco.html" class="blog-card-read" aria-label="Read Cloud AI vs. Local Hardware: 5-Year TCO Comparison">Read &rarr;</a>
         </div>
 
         <!-- Article 5 -->
@@ -877,7 +942,7 @@
           </div>
           <h2><a href="blog/openwebui-admin-setup-guide.html">OpenWebUI for Administrators: Multi-User Access, Permissions, and Conversation Controls</a></h2>
           <p class="blog-card-excerpt">An on-premise AI system without an admin plan is a compliance problem, so set roles, model access, retention, a VPN and local backups first.</p>
-          <a href="blog/openwebui-admin-setup-guide.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/openwebui-admin-setup-guide.html" class="blog-card-read" aria-label="Read OpenWebUI Admin Guide: Users, Permissions &amp; Access">Read &rarr;</a>
         </div>
 
         <!-- Article 6 -->
@@ -888,7 +953,7 @@
           </div>
           <h2><a href="blog/tribal-data-sovereignty-ai-infrastructure.html">Tribal Data Sovereignty and the Cloud AI Problem: Why Sovereign Jurisdictions Need Sovereign Infrastructure</a></h2>
           <p class="blog-card-excerpt">Possession is the OCAP principle cloud AI can't satisfy, because it's a physical fact about where the data sits that no contract changes.</p>
-          <a href="blog/tribal-data-sovereignty-ai-infrastructure.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/tribal-data-sovereignty-ai-infrastructure.html" class="blog-card-read" aria-label="Read Tribal Sovereignty: Why Cloud AI Falls Short on Data">Read &rarr;</a>
         </div>
 
         <!-- Article 7 -->
@@ -899,7 +964,7 @@
           </div>
           <h2><a href="blog/ocap-cloud-act-guide.html">OCAP Principles and the CLOUD Act: Why Tribal Data Requires Local AI Infrastructure</a></h2>
           <p class="blog-card-excerpt">A federal order reaches tribal data through the U.S. provider holding it, wherever it's stored, so OCAP's Possession principle only survives on tribal hardware.</p>
-          <a href="blog/ocap-cloud-act-guide.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/ocap-cloud-act-guide.html" class="blog-card-read" aria-label="Read OCAP Principles &amp; the CLOUD Act: Local AI for Tribes">Read &rarr;</a>
         </div>
 
         <!-- Article 8 -->
@@ -910,7 +975,7 @@
           </div>
           <h2><a href="blog/itar-dfars-ai-self-assessment.html">ITAR and DFARS AI Self-Assessment: Can Your AI Infrastructure Pass an Audit?</a></h2>
           <p class="blog-card-excerpt">One paste into ChatGPT puts CUI outside your CMMC boundary, and with Phase 2 suspended, the self-assessment and DFARS duties still bind.</p>
-          <a href="blog/itar-dfars-ai-self-assessment.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/itar-dfars-ai-self-assessment.html" class="blog-card-read" aria-label="Read ITAR &amp; DFARS AI Self-Assessment for Infrastructure">Read &rarr;</a>
         </div>
 
         <!-- Article 9 -->
@@ -921,7 +986,7 @@
           </div>
           <h2><a href="blog/openai-discovery-risk-law-firms.html">OpenAI Discovery Risk: Why Law Firms Face Subpoena Exposure with Cloud AI</a></h2>
           <p class="blog-card-excerpt">What your attorneys type into cloud AI is discoverable, retained on the vendor's docket and, after Heppner, not privileged.</p>
-          <a href="blog/openai-discovery-risk-law-firms.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/openai-discovery-risk-law-firms.html" class="blog-card-read" aria-label="Read OpenAI Discovery Risk: Subpoena Exposure for Firms">Read &rarr;</a>
         </div>
 
         <!-- Article 10 -->
@@ -932,7 +997,7 @@
           </div>
           <h2><a href="blog/hipaa-technical-checklist.html">HIPAA Technical Safeguards Checklist for Local AI Deployment</a></h2>
           <p class="blog-card-excerpt">OCR fines the practices that didn't know to try, and all ten 164.312 safeguards are easier to prove when AI runs on hardware you own.</p>
-          <a href="blog/hipaa-technical-checklist.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/hipaa-technical-checklist.html" class="blog-card-read" aria-label="Read HIPAA Technical Safeguards for Local AI Deployment">Read &rarr;</a>
         </div>
 
         <!-- Article 11 -->
@@ -943,7 +1008,7 @@
           </div>
           <h2><a href="blog/on-prem-vs-colo-vs-cloud.html">On-Premise vs. Colocation vs. Cloud: A Decision Framework for Regulated Industries</a></h2>
           <p class="blog-card-excerpt">Classify the data before you pick on-premises, colocation or cloud, because the wrong decision is the wrong framework, not the wrong vendor.</p>
-          <a href="blog/on-prem-vs-colo-vs-cloud.html" class="blog-card-read">Read &rarr;</a>
+          <a href="blog/on-prem-vs-colo-vs-cloud.html" class="blog-card-read" aria-label="Read On-Prem vs. Colocation vs. Cloud: AI Decision Guide">Read &rarr;</a>
         </div>
 
       </div>
@@ -962,13 +1027,15 @@
       <p class="cta-subtitle"><i class="ri-phone-line icon-copper-mr-sm"></i>Or call directly: <a href="tel:+13414418740" class="copper-semibold">1-341-441-8740</a></p>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
-  <footer class="footer au-footer">
+  <div class="site-path"><nav aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Blog</li></ol></nav></div>
+<footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -1038,9 +1105,9 @@
     </div>
   </footer>
 
-  <script defer src="js/main.min.js?v=4"></script>
+  <script defer src="js/main.min.js?v=5"></script>
   <script defer src="js/card-nodes.js?v=3"></script>
-  <script defer src="js/chat-widget.min.js?v=4"></script>
+  <script defer src="js/chat-widget.min.js?v=5"></script>
 
 </body>
 </html>

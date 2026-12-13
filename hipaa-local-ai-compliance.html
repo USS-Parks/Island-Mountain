@@ -28,8 +28,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-05-09">
-  <title>Clinic Continuity and HIPAA Considerations | Island Mountain</title>
+  <title>Local AI and HIPAA Considerations | Island Mountain</title>
+  <link rel="canonical" href="https://islandmountain.io/hipaa-local-ai-compliance.html">
   <meta name="description" content="Distinguish a clinic status update from identifiable patient records and review the technical safeguards that apply to a deployment.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Island Mountain">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://islandmountain.io/hipaa-local-ai-compliance.html">
+  <meta property="og:title" content="Local AI and HIPAA Considerations | Island Mountain">
+  <meta property="og:description" content="Distinguish a clinic status update from identifiable patient records and review the technical safeguards that apply to a deployment.">
+  <meta property="og:image" content="https://islandmountain.io/images/social/hipaa-local-ai-compliance.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Island Mountain · Technology &amp; Data Custody · Local AI and HIPAA Considerations">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@IslandMountain_">
+  <meta name="twitter:title" content="Local AI and HIPAA Considerations | Island Mountain">
+  <meta name="twitter:description" content="Distinguish a clinic status update from identifiable patient records and review the technical safeguards that apply to a deployment.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/social/hipaa-local-ai-compliance.jpg">
+  <meta name="twitter:image:alt" content="Island Mountain · Technology &amp; Data Custody · Local AI and HIPAA Considerations">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
@@ -56,95 +74,132 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   </style>
-  <link rel="canonical" href="https://islandmountain.io/hipaa-local-ai-compliance.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Clinic Continuity and HIPAA Considerations | Island Mountain">
-  <meta property="og:description" content="Distinguish a clinic status update from identifiable patient records and review the technical safeguards that apply to a deployment.">
-  <meta property="og:url" content="https://islandmountain.io/hipaa-local-ai-compliance.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/hero-medical-practices.webp">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Clinic Continuity and HIPAA Considerations | Island Mountain">
-  <meta name="twitter:description" content="Distinguish a clinic status update from identifiable patient records and review the technical safeguards that apply to a deployment.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/hero-medical-practices.webp">
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Do I still need a BAA if I run AI on local hardware?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Not for the AI system itself, if no outside service touches a patient's data; a BAA covers a third party handling ePHI on your behalf (45 CFR § 160.103). Your BAAs with EHR vendors and billing services don't change."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I still need a BAA if I run AI on local hardware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for the AI system itself, if no outside service touches a patient's data; a BAA covers a third party handling ePHI on your behalf (45 CFR § 160.103). Your BAAs with EHR vendors and billing services don't change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if there's a breach on local AI hardware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Breach Notification Rule (45 CFR § 164.402) still applies: notify affected individuals without unreasonable delay and no later than 60 calendar days after discovery, report to HHS, and tell local media when 500 or more people are affected. What shrinks is the surface: there's no cloud API or third-party data center to breach."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can local AI hardware be used in telehealth workflows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The video may cross the internet, but the AI documentation stays on-premises and the server doesn't need internet access."
+          }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens if there's a breach on local AI hardware?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Breach Notification Rule (45 CFR § 164.402) still applies: notify affected individuals without unreasonable delay and no later than 60 calendar days after discovery, report to HHS, and tell local media when 500 or more people are affected. What shrinks is the surface: there's no cloud API or third-party data center to breach."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can local AI hardware be used in telehealth workflows?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The video may cross the internet, but the AI documentation stays on-premises and the server doesn't need internet access."
-        }
+      ],
+      "@id": "https://islandmountain.io/hipaa-local-ai-compliance.html#faq",
+      "url": "https://islandmountain.io/hipaa-local-ai-compliance.html",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://islandmountain.io/hipaa-local-ai-compliance.html#page"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Resources",
+          "item": "https://islandmountain.io/resources.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HIPAA & Local AI",
+          "item": "https://islandmountain.io/hipaa-local-ai-compliance.html"
+        }
+      ],
+      "@id": "https://islandmountain.io/hipaa-local-ai-compliance.html#breadcrumb"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/hipaa-local-ai-compliance.html#page",
+      "url": "https://islandmountain.io/hipaa-local-ai-compliance.html",
+      "name": "Local AI and HIPAA Considerations | Island Mountain",
+      "description": "Distinguish a clinic status update from identifiable patient records and review the technical safeguards that apply to a deployment.",
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://islandmountain.io/hipaa-local-ai-compliance.html#share-image",
+        "url": "https://islandmountain.io/images/social/hipaa-local-ai-compliance.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Island Mountain · Technology & Data Custody · Local AI and HIPAA Considerations"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://islandmountain.io/#website",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://islandmountain.io/hipaa-local-ai-compliance.html#breadcrumb"
+      },
+      "hasPart": {
+        "@id": "https://islandmountain.io/hipaa-local-ai-compliance.html#faq"
+      }
+    }
+  ]
+}
   </script>
 
   <!-- BreadcrumbList Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://islandmountain.io/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Resources",
-        "item": "https://islandmountain.io/solutions.html"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "HIPAA and Local AI Compliance",
-        "item": "https://islandmountain.io/hipaa-local-ai-compliance.html"
-      }
-    ]
-  }
-  </script>
+
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="/css/em-service.css?v=4">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
+  <style>
+    .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
+  </style>
 </head>
 <body>
 
 
 
-  <nav class="navbar">
+  <a class="site-jump" href="/hipaa-local-ai-compliance.html#main-content">Skip to main content</a>
+<nav class="navbar" aria-label="Main">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -193,7 +248,8 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <section class="em-service-hero">
+  <main style="display:contents">
+  <section class="em-service-hero" id="main-content" tabindex="-1">
     <div class="container em-service-grid">
       <div>
         <span class="hero-badge">Clinic continuity and privacy</span>
@@ -202,18 +258,14 @@
         <p><a class="clr-copper" href="/medical-practices.html">See the practice continuity example</a></p>
         <p>Where on-premises AI takes the third party out of the ePHI path, and which Security Rule safeguards you'll still put in place.</p>
       </div>
-      <figure class="em-evidence"><img srcset="images/hero-medical-practices-mobile.webp?v=2 800w, images/hero-medical-practices.webp?v=2 1448w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-medical-practices.webp?v=2" alt="A community health clinic on a neighborhood street" fetchpriority="high" decoding="async" width="1448" height="1086"></figure>
+      <figure class="em-evidence"><picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/medical-practices-432.avif 432w, /images/site-responsive/medical-practices-736.avif 736w, /images/site-responsive/medical-practices-1100.avif 1100w, /images/site-responsive/medical-practices-1440.avif 1440w" sizes="(max-width: 760px) 90vw, 530px"><img srcset="images/hero-medical-practices-mobile.webp?v=2 800w, images/hero-medical-practices.webp?v=2 1448w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-medical-practices.webp?v=2" alt="A community health clinic on a neighborhood street" fetchpriority="high" decoding="async" width="1448" height="1086"></picture></figure>
     </div>
   </section>
 
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <div class="container">
-      <ol class="breadcrumb-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="solutions.html">Solutions</a></li>
-        <li aria-current="page">HIPAA &amp; Local AI</li>
-      </ol>
-    </div>
+    <div class="container"><ol class="breadcrumb-list">
+      <li><a href="/">Home</a></li><li><a href="/resources.html">Resources</a></li><li aria-current="page">HIPAA &amp; Local AI</li>
+    </ol></div>
   </nav>
 
   <!-- Direct Answer -->
@@ -286,12 +338,13 @@
       <p class="cta-subtitle"><i class="ri-phone-line icon-copper-mr-sm"></i>Or call directly: <a href="tel:+13414418740" class="copper-semibold">1-341-441-8740</a></p>
     </div>
   </section>
+  </main>
 
   <footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -361,8 +414,8 @@
     </div>
   </footer>
 
-  <script defer src="js/main.min.js?v=4"></script>
-  <script defer src="js/chat-widget.min.js?v=4"></script>
+  <script defer src="js/main.min.js?v=5"></script>
+  <script defer src="js/chat-widget.min.js?v=5"></script>
 
 </body>
 </html>

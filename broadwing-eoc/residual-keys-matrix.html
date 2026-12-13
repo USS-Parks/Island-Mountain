@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="description" content="Interactive Broadwing model comparing key storage, signing, rotation and custody decisions across components.">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
@@ -43,7 +44,7 @@
   #tbl th, #tbl td { padding: 3px 2px; }
   #tbl th.sticky, #tbl td.sticky { width: clamp(180px, 19vw, 340px); text-align: left; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--card); }
   #tbl th.col-comp { line-height: 1.15; overflow: hidden; }
-  #tbl th.col-comp .c-short { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tbl th.col-comp .c-short { color:var(--fg); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #tbl th.col-sum, #tbl th.col-surv { width: 40px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .h-low { background: color-mix(in srgb, var(--c3) 18%, transparent); }
@@ -73,7 +74,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" role="main">
   <div class="top">
     <div>
       <h1>Broadwing C06 Keys, Crypto & Cadence Residual Model (v4.4.0)</h1>

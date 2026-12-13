@@ -28,8 +28,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-06-06">
-  <title>Emergency Management for Insurance | Island Mountain</title>
-  <meta name="description" content="Track unverified loss reports and unresolved requests during a response-to-recovery handoff.">
+  <title>Insurance Data and Local AI | Island Mountain</title>
+  <link rel="canonical" href="https://islandmountain.io/insurance.html">
+  <meta name="description" content="Explore where policyholder information and claims documents go when insurance staff use a cloud service or run AI on local hardware.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Island Mountain">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://islandmountain.io/insurance.html">
+  <meta property="og:title" content="Insurance Data and Local AI | Island Mountain">
+  <meta property="og:description" content="Explore where policyholder information and claims documents go when insurance staff use a cloud service or run AI on local hardware.">
+  <meta property="og:image" content="https://islandmountain.io/images/social/insurance.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Island Mountain · Technology &amp; Data Custody · Insurance Data and Local AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@IslandMountain_">
+  <meta name="twitter:title" content="Insurance Data and Local AI | Island Mountain">
+  <meta name="twitter:description" content="Explore where policyholder information and claims documents go when insurance staff use a cloud service or run AI on local hardware.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/social/insurance.jpg">
+  <meta name="twitter:image:alt" content="Island Mountain · Technology &amp; Data Custody · Insurance Data and Local AI">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
@@ -56,80 +74,130 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   </style>
-  <link rel="canonical" href="https://islandmountain.io/insurance.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Emergency Management for Insurance | Island Mountain">
-  <meta property="og:description" content="Track unverified loss reports and unresolved requests during a response-to-recovery handoff.">
-  <meta property="og:url" content="https://islandmountain.io/insurance.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s22.webp">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emergency Management for Insurance | Island Mountain">
-  <meta name="twitter:description" content="Track unverified loss reports and unresolved requests during a response-to-recovery handoff.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s22.webp">
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Does cloud AI create HIPAA risk for health insurers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. PHI sent to a cloud AI provider needs a BAA, and even with one it's sitting on servers outside your security controls."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does cloud AI create HIPAA risk for health insurers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. PHI sent to a cloud AI provider needs a BAA, and even with one it's sitting on servers outside your security controls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does our carrier need dedicated IT staff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your people run it by the SOPs we write with them on-site, and tiered support's there if you'd rather keep upkeep off your IT desk. Decide who's maintaining the report queue between shifts and which support questions need an owner before you test the handoff."
+          }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Does our carrier need dedicated IT staff?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Your people run it by the SOPs we write with them on-site, and tiered support's there if you'd rather keep upkeep off your IT desk. Decide who's maintaining the report queue between shifts and which support questions need an owner before you test the handoff."
-        }
+      ],
+      "@id": "https://islandmountain.io/insurance.html#faq",
+      "url": "https://islandmountain.io/insurance.html",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://islandmountain.io/insurance.html#page"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insurance",
+          "item": "https://islandmountain.io/insurance.html"
+        }
+      ],
+      "@id": "https://islandmountain.io/insurance.html#breadcrumb"
+    },
+    {
+      "@type": "Service",
+      "serviceType": "On-premises AI configuration and deployment for insurance carriers and agencies",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "areaServed": "US",
+      "description": "Track unverified loss reports and unresolved requests during a response-to-recovery handoff.",
+      "@id": "https://islandmountain.io/insurance.html#service",
+      "url": "https://islandmountain.io/insurance.html"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/insurance.html#page",
+      "url": "https://islandmountain.io/insurance.html",
+      "name": "Insurance Data and Local AI | Island Mountain",
+      "description": "Explore where policyholder information and claims documents go when insurance staff use a cloud service or run AI on local hardware.",
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://islandmountain.io/insurance.html#share-image",
+        "url": "https://islandmountain.io/images/social/insurance.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Island Mountain · Technology & Data Custody · Insurance Data and Local AI"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://islandmountain.io/#website",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://islandmountain.io/insurance.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://islandmountain.io/insurance.html#service"
+      },
+      "hasPart": {
+        "@id": "https://islandmountain.io/insurance.html#faq"
+      }
+    }
+  ]
+}
   </script>
 
   <!-- BreadcrumbList Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://islandmountain.io/"},
-      {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://islandmountain.io/solutions.html"},
-      {"@type": "ListItem", "position": 3, "name": "Insurance", "item": "https://islandmountain.io/insurance.html"}
-    ]
-  }
-  </script>
+
 
   <!-- Service Schema -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "On-premises AI configuration and deployment for insurance carriers and agencies",
-  "provider": {
-    "@type": "Organization",
-    "name": "Island Mountain AI Inc.",
-    "url": "https://islandmountain.io"
-  },
-  "areaServed": "US",
-  "description": "Track unverified loss reports and unresolved requests during a response-to-recovery handoff."
-}
-</script>
+
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="/css/em-service.css?v=4">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
+  <style>
+    .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
+  </style>
 </head>
 <body>
 
@@ -137,9 +205,10 @@
   <!-- Hero background photo -->
 
   <!-- Navbar -->
-  <nav class="navbar">
+  <a class="site-jump" href="/insurance.html#main-content">Skip to main content</a>
+<nav class="navbar" aria-label="Main">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -191,21 +260,20 @@
   </div>
 
   <!-- Hero -->
-  <section class="em-service-hero">
+  <main style="display:contents">
+  <section class="em-service-hero" id="main-content" tabindex="-1">
     <div class="container em-service-grid">
       <div>
         <span class="hero-badge">Emergency management for insurers</span>
         <h1>Policyholder Data Doesn't Belong in Someone Else's Data Center</h1>
         <p>A catastrophe lead has loss reports coming in faster than staff can sort them. Who'll verify the next report, and where will the recovery lead find the requests that are still open?</p>
       </div>
-      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s22.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s22-960.webp" srcset="/images/broadwing/broadwing-eoc-s22-480.webp 480w, /images/broadwing/broadwing-eoc-s22-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="477" alt="Cabin Fault exercise masonry-damage report with verification controls" decoding="async"></a><figcaption>Cabin Fault exercise. The masonry damage report is awaiting verification.</figcaption></figure>
+      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s22.webp" aria-label="Open full screenshot"><picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/s22-inset-480.avif 480w, /images/site-responsive/s22-inset-656.avif 656w" sizes="(max-width: 760px) 90vw, 530px"><img src="/images/broadwing/broadwing-eoc-s22-960.webp" srcset="/images/broadwing/broadwing-eoc-s22-480.webp 480w, /images/broadwing/broadwing-eoc-s22-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="477" alt="Cabin Fault exercise masonry-damage report with verification controls" decoding="async"></picture></a><figcaption>Cabin Fault exercise. The masonry damage report is awaiting verification.</figcaption></figure>
     </div>
   </section>
 
   <!-- Breadcrumb -->
-  <nav class="breadcrumb">
-    <a href="index.html">Home</a><span>&rsaquo;</span><a href="solutions.html">Solutions</a><span>&rsaquo;</span>Insurance
-  </nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page" style="margin:0;color:inherit">Insurance</span></nav>
 
   <!-- The Problem -->
   <section class="section section-first">
@@ -255,32 +323,32 @@
       </div>
       <div class="card-grid card-grid-3 fade-in">
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/remediation-workflow-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/remediation-workflow-icon.webp?v=4" srcset="images/sized/remediation-workflow-icon-104.webp 1x, images/icons/remediation-workflow-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Claims Processing</h3>
           <p>Claim files summarized and inconsistencies caught before adjudication.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/analytics-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/analytics-icon.webp?v=4" srcset="images/sized/analytics-icon-104.webp 1x, images/icons/analytics-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Underwriting Analysis</h3>
           <p>Multi-document submissions turned into underwriting summaries.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/fraud-detection-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/fraud-detection-icon.webp?v=4" srcset="images/sized/fraud-detection-icon-104.webp 1x, images/icons/fraud-detection-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Fraud Detection</h3>
           <p>Claim patterns checked for anomalies worth investigating.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/document-review-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/document-review-icon.webp?v=4" srcset="images/sized/document-review-icon-104.webp 1x, images/icons/document-review-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Policy Document Review</h3>
           <p>Policy language compared across versions for coverage gaps.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/ai-cost-comparison-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/ai-cost-comparison-icon.webp?v=4" srcset="images/sized/ai-cost-comparison-icon-104.webp 1x, images/icons/ai-cost-comparison-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Actuarial Support</h3>
           <p>Actuarial reports and reserve documentation summarized.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/contact-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/contact-icon.webp?v=4" srcset="images/sized/contact-icon-104.webp 1x, images/icons/contact-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Customer Correspondence</h3>
           <p>Denial explanations and renewal notices in consistent language.</p>
         </div>
@@ -350,18 +418,18 @@
       </div>
       <div class="risk-grid fade-in">
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-plugins.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Integrations Are Scoped in Discovery</h4>
+          <div class="risk-icon"><img src="images/ic-plugins.webp?v=4" srcset="images/sized/ic-plugins-104.webp 1x, images/ic-plugins.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Integrations Are Scoped in Discovery</h4>
           <p>There&#39;s no connector catalog. Guidewire or Duck Creek gets connected only if Discovery says it&#39;s safe, on its own expiring credential.</p>
         </div>
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/ai-cost-comparison-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>No Actuarial Modeling Engine</h4>
+          <div class="risk-icon"><img src="images/icons/ai-cost-comparison-icon.webp?v=4" srcset="images/sized/ai-cost-comparison-icon-104.webp 1x, images/icons/ai-cost-comparison-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">No Actuarial Modeling Engine</h4>
           <p>It won&#39;t replace Reserve Pro or Arius. It drafts the prose around the numbers, not the numbers themselves.</p>
         </div>
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-default-access.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Patching Is Part of the Build</h4>
+          <div class="risk-icon"><img src="images/ic-default-access.webp?v=4" srcset="images/sized/ic-default-access-104.webp 1x, images/ic-default-access.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Patching Is Part of the Build</h4>
           <p>Exploits land within hours of a patch now, so the handoff includes the runbook: what gets patched, who approves it, how it rolls back.</p>
         </div>
       </div>
@@ -377,13 +445,13 @@
       </div>
       <div class="risk-grid fade-in">
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/air-gapped-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Does cloud AI create HIPAA risk for health insurers?</h4>
+          <div class="risk-icon"><img src="images/icons/air-gapped-icon.webp?v=4" srcset="images/sized/air-gapped-icon-104.webp 1x, images/icons/air-gapped-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Does cloud AI create HIPAA risk for health insurers?</h4>
           <p>Yes. PHI sent to a cloud AI provider needs a BAA, and even with one it&#39;s sitting on servers outside your security controls.</p>
         </div>
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Does our carrier need dedicated IT staff?</h4>
+          <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" srcset="images/sized/ic-skills-teacher-104.webp 1x, images/ic-skills-teacher.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Does our carrier need dedicated IT staff?</h4>
           <p>No. Your people run it by the SOPs we write with them on-site, and tiered support&#39;s there if you&#39;d rather keep upkeep off your IT desk.</p>
           <p>Decide who's maintaining the report queue between shifts and which support questions need an owner before you test the handoff.</p>
         </div>
@@ -424,13 +492,14 @@
       <p class="bio-note"><a href="solutions.html">See other regulated contexts we work in</a> or explore: <a href="medical-practices.html">Medical Practices</a> &middot; <a href="financial-services.html">Financial Services</a></p>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -500,8 +569,8 @@
     </div>
   </footer>
 
-  <script defer src="js/main.min.js?v=4"></script>
-  <script defer src="js/chat-widget.min.js?v=4"></script>
+  <script defer src="js/main.min.js?v=5"></script>
+  <script defer src="js/chat-widget.min.js?v=5"></script>
 
 </body>
 </html>

@@ -167,7 +167,7 @@
 
 <header>
   <div class="wrap bar">
-    <a href="/" class="site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+    <a href="/" class="site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
     <a class="site-route" href="/broadwing-eoc/download.html">Broadwing</a>
     <nav class="top">
       <a href="#color">Color</a>
@@ -181,7 +181,8 @@
   </div>
 </header>
 
-<div class="hero">
+<main style="display:contents">
+  <div class="hero">
   <div class="wrap">
     <p class="eyebrow">Brand &amp; Style Guide</p>
     <h1>Island&nbsp;Mountain</h1>
@@ -302,7 +303,7 @@
 </section>
 
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;padding-top:24px;padding-bottom:24px;">
-  <figure style="margin:0;"><div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div><figcaption>Company signature on a light field.</figcaption></figure>
+  <figure style="margin:0;"><div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div><figcaption>Company signature on a light field.</figcaption></figure>
   <figure style="margin:0;"><div style="background:var(--ink);padding:16px;border-radius:12px;max-width:272px;"><img src="/images/broadwing/broadwing-signature.webp" alt="Broadwing" width="576" height="576" style="display:block;width:240px;max-width:100%;height:auto;" loading="lazy" decoding="async"></div><figcaption>Product signature on a dark field.</figcaption></figure>
 </div>
 
@@ -314,12 +315,12 @@
     <p class="sec-sub">A library of ~33 icons: white linework on transparent, stored at 1254×1254 webp with luminance-based alpha, frequently carrying the sunburst. Centered over the text, never in a badge.</p>
 
     <div class="iconrow">
-      <div class="icotile"><img src="images/icons/faq-icon.webp?v=4" alt=""><span>faq</span></div>
-      <div class="icotile"><img src="images/icons/resources-icon.webp?v=4" alt=""><span>resources</span></div>
-      <div class="icotile"><img src="images/icons/contact-icon.webp?v=4" alt=""><span>contact</span></div>
-      <div class="icotile"><img src="images/icons/air-gapped-icon.webp?v=4" alt=""><span>air-gapped</span></div>
-      <div class="icotile"><img src="images/icons/WSF-icon.webp?v=4" alt=""><span>WSF</span></div>
-      <div class="icotile"><img src="images/icons/agentic-orchestration-icon.webp?v=4" alt=""><span>agentic-orch</span></div>
+      <div class="icotile"><img src="images/icons/faq-icon.webp?v=4" srcset="images/sized/faq-icon-104.webp 1x, images/icons/faq-icon.webp?v=4 2x" alt="" width="208" height="208"><span>faq</span></div>
+      <div class="icotile"><img src="images/icons/resources-icon.webp?v=4" srcset="images/sized/resources-icon-104.webp 1x, images/icons/resources-icon.webp?v=4 2x" alt="" width="208" height="208"><span>resources</span></div>
+      <div class="icotile"><img src="images/icons/contact-icon.webp?v=4" srcset="images/sized/contact-icon-104.webp 1x, images/icons/contact-icon.webp?v=4 2x" alt="" width="208" height="208"><span>contact</span></div>
+      <div class="icotile"><img src="images/icons/air-gapped-icon.webp?v=4" srcset="images/sized/air-gapped-icon-104.webp 1x, images/icons/air-gapped-icon.webp?v=4 2x" alt="" width="208" height="208"><span>air-gapped</span></div>
+      <div class="icotile"><img src="images/icons/WSF-icon.webp?v=4" srcset="images/sized/WSF-icon-104.webp 1x, images/icons/WSF-icon.webp?v=4 2x" alt="" width="208" height="208"><span>WSF</span></div>
+      <div class="icotile"><img src="images/icons/agentic-orchestration-icon.webp?v=4" srcset="images/sized/agentic-orchestration-icon-104.webp 1x, images/icons/agentic-orchestration-icon.webp?v=4 2x" alt="" width="208" height="208"><span>agentic-orch</span></div>
     </div>
 
     <div class="note"><b>Sizing.</b> <code>.au-ic</code> 54px · <code>.card-icon-im</code> ≤210px centered · <code>.au-vcard-icon</code> 72px. All <code>object-fit:contain</code>, <code>alt=""</code> (the heading labels it), <code>loading="lazy"</code>. To make a new one, see <b>How-To A1 / A6</b> below.</div>
@@ -334,9 +335,9 @@
     <p class="sec-sub">Dark glass, hairline border, rounded, hover-lift - unified across families (<code>.card</code>, <code>.au-card</code>, <code>gpu-card</code>, <code>risk-card</code>) by one animation: a hollow white ring rides the top then the right edge, once, on scroll-in, staggered across a row. It's running live below.</p>
 
     <div class="cardgrid" id="beamdemo">
-      <div class="imcard beam" style="--i:0"><img class="ic" src="images/icons/faq-icon.webp?v=4" alt=""><h4>FAQ</h4><p>Straight answers on deployment, model selection, and air-gapping.</p></div>
-      <div class="imcard beam" style="--i:1"><img class="ic" src="images/icons/resources-icon.webp?v=4" alt=""><h4>Resources</h4><p>Direct-answer briefs on HIPAA, ITAR/CMMC, and the CLOUD Act.</p></div>
-      <div class="imcard beam" style="--i:2"><img class="ic" src="images/icons/contact-icon.webp?v=4" alt=""><h4>Contact</h4><p>Tell us whose desk the work runs through, and we'll tell you straight whether we can help.</p></div>
+      <div class="imcard beam" style="--i:0"><img class="ic" src="images/icons/faq-icon.webp?v=4" srcset="images/sized/faq-icon-104.webp 1x, images/icons/faq-icon.webp?v=4 2x" alt="" width="208" height="208"><h4 aria-level="3">FAQ</h4><p>Straight answers on deployment, model selection, and air-gapping.</p></div>
+      <div class="imcard beam" style="--i:1"><img class="ic" src="images/icons/resources-icon.webp?v=4" srcset="images/sized/resources-icon-104.webp 1x, images/icons/resources-icon.webp?v=4 2x" alt="" width="208" height="208"><h4 aria-level="3">Resources</h4><p>Direct-answer briefs on HIPAA, ITAR/CMMC, and the CLOUD Act.</p></div>
+      <div class="imcard beam" style="--i:2"><img class="ic" src="images/icons/contact-icon.webp?v=4" srcset="images/sized/contact-icon-104.webp 1x, images/icons/contact-icon.webp?v=4 2x" alt="" width="208" height="208"><h4 aria-level="3">Contact</h4><p>Tell us whose desk the work runs through, and we'll tell you straight whether we can help.</p></div>
     </div>
 
     <h3 class="blk">Buttons</h3>
@@ -380,7 +381,7 @@
     <div class="grp">
       <div class="glab"><span>A</span> Asset production</div>
 
-      <div class="howto"><div class="hh"><h4>A1 · Icon → transparent → webp</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">A1 · Icon → transparent → webp</h4>
         <p>Solid-bg PNG → transparent via luminance-keyed alpha (keeps white linework crisp), then lossless webp.</p></div>
         <pre><code><span class="cm"># black bg → transparent, force pure-white RGB</span>
 convert in.png \( +clone -colorspace Gray \) -alpha off \
@@ -388,7 +389,7 @@ convert in.png \( +clone -colorspace Gray \) -alpha off \
   -channel RGB -fill white -colorize 100 +channel PNG32:t.png
 cwebp -quiet -lossless -alpha_q 100 t.png -o <span class="cp">images/icons/name-icon.webp?v=3</span></code></pre></div>
 
-      <div class="howto"><div class="hh"><h4>A2 · Video for web (.au-infographic)</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">A2 · Video for web (.au-infographic)</h4>
         <p>H.264, web-safe pixel format, faststart, no audio - plus a webp poster from the last frame.</p></div>
         <pre><code>ffmpeg -y -framerate 24 -i frames/f_%04d.png \
   -c:v libx264 -pix_fmt yuv420p -crf 20 -preset slow \
@@ -396,15 +397,15 @@ cwebp -quiet -lossless -alpha_q 100 t.png -o <span class="cp">images/icons/name-
 ffmpeg -y -sseof -0.3 -i video/name.mp4 -vframes 1 \
   -c:v libwebp -quality 82 <span class="cp">images/name-poster.webp</span></code></pre></div>
 
-      <div class="howto"><div class="hh"><h4>A3 · Watermark removal</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">A3 · Watermark removal</h4>
         <p>Preferred: full-frame masked inpaint - locate the static glyph via the temporal-minimum across frames, then per-frame <code>cv2.INPAINT_TELEA</code>. Corner-crop only when nothing important lives in the corner. To <em>brand</em> a clip, see <code>VIDEO_BRANDING_WORKFLOW.md</code>.</p></div></div>
 
-      <div class="howto"><div class="hh"><h4>A4 · Infographic translucency</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">A4 · Infographic translucency</h4>
         <p>Soften flat-white embedded graphics so the dark ground shows through; full opacity on hover.</p></div>
         <pre><code>.woven-split-media img{ opacity:.78; transition:opacity .3s }
 .woven-split-media img:hover{ opacity:1 }</code></pre></div>
 
-      <div class="howto"><div class="hh"><h4>A6 · GIF builds - <code>tools/gif_process.py</code></h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">A6 · GIF builds - <code>tools/gif_process.py</code></h4>
         <p>Float a light-bg GIF onto the dark theme (luminance→alpha), recolor (<code>white·copper·gray·keep·fire</code>), protect a central emblem via <code>--radial/--accent</code>, export 8-bit-alpha WebP (preferred) or 1-bit GIF.</p></div>
         <pre><code>python tools/gif_process.py in.gif <span class="cp">images/name.webp</span> \
   --color white --scale 0.5            <span class="cm"># --format gif for 1-bit</span></code></pre></div>
@@ -412,7 +413,7 @@ ffmpeg -y -sseof -0.3 -i video/name.mp4 -vframes 1 \
 
     <div class="grp">
       <div class="glab"><span>B</span> Markup templates</div>
-      <div class="howto"><div class="hh"><h4>B6 / B7 · Card + node animation</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">B6 / B7 · Card + node animation</h4>
         <p>Use <code>.card</code> (component lib) or <code>.au-card</code> (aurora, centered). Add the house motion with <code>beam-card</code> + a staggered <code>--i</code>.</p></div>
         <pre><code>&lt;div class="card <span class="cp">beam-card</span>" style="<span class="cp">--i:0</span>"&gt;
   &lt;div class="card-icon-im"&gt;&lt;img src="images/icons/faq-icon.webp?v=4" alt=""&gt;&lt;/div&gt;
@@ -423,22 +424,22 @@ ffmpeg -y -sseof -0.3 -i video/name.mp4 -vframes 1 \
 
     <div class="grp">
       <div class="glab"><span>C</span> Build, delivery &amp; deploy</div>
-      <div class="howto"><div class="hh"><h4>C10 · CSS change delivery - the gotcha</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">C10 · CSS change delivery - the gotcha</h4>
         <p>Pages load <code>style.min.css</code> and there is <b>no build step</b>. Every change goes in <em>both</em> <code>style.css</code> and <code>style.min.css</code>, then bump the cache key everywhere.</p></div>
         <pre><code>grep -rl 'style.min.css?v=17' --include=*.html . \
   | xargs sed -i 's#style.min.css?v=15#style.min.css?v=15#g'</code></pre></div>
-      <div class="howto"><div class="hh"><h4>C11 · Deploy &amp; verify</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">C11 · Deploy &amp; verify</h4>
         <p>Push to <code>main</code> → the serialized <code>pages.yml</code> workflow. Watch the run to green; don't push and hope. Note: this session's egress blocks fetching islandmountain.io - verify via the GitHub API/tree instead.</p></div></div>
     </div>
 
     <div class="grp">
       <div class="glab"><span>D</span> Verification / QA</div>
-      <div class="howto"><div class="hh"><h4>D13 · HTML integrity scan</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">D13 · HTML integrity scan</h4>
         <p>After editing HTML: no NUL/truncation, terminator present, balanced sections. Two traps: <code>grep -c $'\\x00'</code> collapses to an empty match; <code>grep -c</code> exits non-zero on zero hits.</p></div>
         <pre><code>LC_ALL=C grep -qP '\x00' f.html &amp;&amp; echo "NUL FOUND"   <span class="cm"># correct form</span>
 tail -c 20 f.html | grep -o '&lt;/html&gt;'
 grep -oE '&lt;section' f.html | wc -l   <span class="cm"># vs &lt;/section&gt;</span></code></pre></div>
-      <div class="howto"><div class="hh"><h4>D14 · Render check</h4>
+      <div class="howto"><div class="hh"><h4 aria-level="3">D14 · Render check</h4>
         <p>Drive the preinstalled Chromium - absolute import, 390px mobile / 1000px+ desktop, screenshot <code>el.closest('section')</code>, and <em>measure</em> computed styles rather than eyeballing.</p></div>
         <pre><code>import pkg from '/opt/node22/lib/node_modules/playwright/index.js'
 const {chromium}=pkg
@@ -446,10 +447,11 @@ chromium.launch({executablePath:'/opt/pw-browsers/chromium'})</code></pre></div>
     </div>
   </div>
 </section>
+  </main>
 
 <footer>
   <div class="wrap">
-    <nav class="site-route-group site-route-group--compact site-route-group--end" aria-label="Island Mountain navigation"><a href="/" class="site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a><a class="site-route" href="/broadwing-eoc/download.html">Broadwing</a></nav>
+    <nav class="site-route-group site-route-group--compact site-route-group--end" aria-label="Island Mountain navigation"><a href="/" class="site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a><a class="site-route" href="/broadwing-eoc/download.html">Broadwing</a></nav>
     <p class="canon">Authored and reviewed by Bashō Parks, copyright 2026</p>
     <p class="src">Canonical source: <code>BRAND.md</code> at the repo root. This page is a rendered view of it, in the brand's own type, color, and motion.</p>
   </div>

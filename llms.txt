@@ -4,15 +4,26 @@
 
 Island Mountain helps emergency managers prepare staff, exercise plans, coordinate an activation and carry lessons into the next exercise. In Broadwing EOC, you'll use Training & Exercise for simulated records; when you're handling your organization's own records, there's Real-life Operational. You can use Broadwing on your own. If you'd like help, we'll discuss exercise facilitation, staff onboarding, deployment or local data support with Basho Parks.
 
-With an organization-controlled Windows host running, the local network available and the relevant maps preloaded, staff on that network can share reports and requests. Fresh external feeds and outbound services depend on their own connections and configuration.
+With the organization’s local host running, the local network available and the relevant maps preloaded, staff on that network can share reports and requests. Fresh external feeds and outbound services depend on their own connections and configuration.
+
+## Broadwing EOC
+
+Broadwing EOC is emergency operations center software. Its incident map brings field reports, road closures and Community Lifelines into one view. The [download page](https://islandmountain.io/broadwing-eoc/download#downloads) lists Windows, Linux and Android options. For an exercise, use simulated records in Training & Exercise. Use Real-life Operational for your own incident records.
+
+- [What works if the internet goes down?](https://islandmountain.io/resources.html#question-5)
+- [Where do we keep real incident records?](https://islandmountain.io/resources.html#question-4)
+- [Can partner agencies work from the same incident?](https://islandmountain.io/resources.html#question-8)
+- [How can our team try an exercise?](https://islandmountain.io/resources.html#question-3)
+- [Where do I find help in Broadwing?](https://islandmountain.io/resources.html#question-7)
 
 ## Start here
 
 - [Who We Serve](https://islandmountain.io/solutions.html)
 - [Broadwing EOC](https://islandmountain.io/broadwing-eoc/download)
-- [Simulated SR-27 exercise brief](https://islandmountain.io/broadwing-eoc/download.html#exercise-brief)
+- [Simulated SR-27 exercise brief](https://islandmountain.io/broadwing-eoc/download#exercise-brief)
 - [Forward Deployed](https://islandmountain.io/forward-deployed-ai-engineering.html)
 - [Broadwing EOC resources and frequently asked questions](https://islandmountain.io/resources.html)
+- [About Basho Parks](https://islandmountain.io/about.html)
 - [Field Notes](https://islandmountain.io/blog.html)
 - [Contact and team demos](https://islandmountain.io/contact.html)
 - [Lamprey Harness: separate technical tool](https://islandmountain.io/lamprey.html)
@@ -26,7 +37,7 @@ With an organization-controlled Windows host running, the local network availabl
 - [Utilities & Essential Services](https://islandmountain.io/energy-utilities.html)
 - [Community & Volunteer Groups](https://islandmountain.io/community-volunteers.html)
 
-## Direct-Answer Reference Pages
+## Technical reference guides
 - [CLOUD Act & Tribal Data](https://islandmountain.io/cloud-act-tribal-data.html)
 - [HIPAA & Local AI Compliance](https://islandmountain.io/hipaa-local-ai-compliance.html)
 - [Attorney-Client Privilege & AI Risk](https://islandmountain.io/attorney-client-privilege-ai-risk.html)
@@ -35,7 +46,12 @@ With an organization-controlled Windows host running, the local network availabl
 - [Air-Gapped AI Inference](https://islandmountain.io/air-gapped-ai-inference.html)
 
 ## Blog
+
+Basho Parks writes about emergency management, data custody and local AI. Check the date on each article for the context of its hardware, model and cost examples.
+
+- [The Moving Ceiling](https://islandmountain.io/blog/the-moving-ceiling.html)
 - [PHP2Shell and the Twelve-Hour Patch Window](https://islandmountain.io/blog/php2shell-patch-window.html)
+- [Surveillance Expertise Is Institutional Memory](https://islandmountain.io/blog/surveillance-expertise-is-institutional-memory.html)
 - [An Anomaly Score Can't Read the Floor](https://islandmountain.io/blog/an-anomaly-score-can-t-read-the-floor.html)
 - [Read the Cloud Contract Beside the Architecture](https://islandmountain.io/blog/read-the-cloud-contract-beside-the-architecture.html)
 - [Running two DGX Sparks locally](https://islandmountain.io/blog/running-two-dgx-sparks-locally.html)
@@ -51,39 +67,39 @@ With an organization-controlled Windows host running, the local network availabl
 - [The Facility Survey Can Sink a Good Deployment](https://islandmountain.io/blog/the-facility-survey-can-sink-a-good-deployment.html)
 - [The Compliance Officer Knows Where the Risk Lives](https://islandmountain.io/blog/the-compliance-officer-knows-where-the-risk-lives.html)
 - [The Smaller System Is Often the Honest Answer](https://islandmountain.io/blog/right-sizing-ai-infrastructure-smaller-system.html)
-- [Agentic Scar Tissue: How Long-Running Agents Drift](https://islandmountain.io/blog/agentic-scar-tissue-long-running-agents.html)
-- [Agentic Orchestration and Security: The Complete Map](https://islandmountain.io/blog/agentic-orchestration-security-map.html)
-- [Agentjacking: Fake Bug Reports Hijack AI Coding Agents](https://islandmountain.io/blog/agentjacking-fake-bug-report.html)
-- [AI Search Visibility in 2026](https://islandmountain.io/blog/ai-search-visibility-consultant.html)
-- [AI Sovereignty Framework for Tribal Nations](https://islandmountain.io/blog/ai-sovereignty-framework-tribal-nations.html)
-- [Attorney-Client Privilege & Cloud AI](https://islandmountain.io/blog/attorney-client-privilege-cloud-ai.html)
-- [$50K/Month on Cloud AI? The Math on Local Replacement](https://islandmountain.io/blog/50k-month-cloud-ai-local-llm-replacement.html)
-- [Cloud AI vs. Local Hardware: 5-Year TCO](https://islandmountain.io/blog/cloud-ai-vs-local-hardware-tco.html)
-- [DeepSeek V4-Flash Local Deployment](https://islandmountain.io/blog/deepseek-v4-flash-local-deployment.html)
-- [EU CADA and AI Sovereignty for US Regulated Industries](https://islandmountain.io/blog/eu-cada-ai-sovereignty-us-regulated-industries.html)
-- [The Grid Is Screaming and Aquifers Are Running Dry](https://islandmountain.io/blog/grid-screaming-aquifers-on-premises-llm.html)
-- [RTX PRO 6000 Blackwell vs. H100 Comparison](https://islandmountain.io/blog/h100-vs-h200-inference-comparison.html)
-- [HIPAA Technical Safeguards for Local AI](https://islandmountain.io/blog/hipaa-technical-checklist.html)
-- [ITAR & DFARS AI Self-Assessment](https://islandmountain.io/blog/itar-dfars-ai-self-assessment.html)
-- [Local LLM vs Cloud AI: Every Con Has a Hardware Fix](https://islandmountain.io/blog/local-llm-vs-cloud-ai-hardware-gap.html)
-- [The MSP Model Sold Accountability, Not Real Service](https://islandmountain.io/blog/msp-model-accountability-ticket-queue.html)
-- [OCAP Principles & the CLOUD Act](https://islandmountain.io/blog/ocap-cloud-act-guide.html)
-- [On-Device LLMs: The Sovereign Edge](https://islandmountain.io/blog/on-device-llm-sovereign-edge.html)
-- [On-Prem vs. Colocation vs. Cloud: Decision Guide](https://islandmountain.io/blog/on-prem-vs-colo-vs-cloud.html)
-- [OpenAI Discovery Risk: Subpoena Exposure for Firms](https://islandmountain.io/blog/openai-discovery-risk-law-firms.html)
-- [OpenWebUI Admin Guide](https://islandmountain.io/blog/openwebui-admin-setup-guide.html)
-- [The Second Revolution of AI: Local Inference](https://islandmountain.io/blog/second-revolution-local-ai.html)
-- [Self-Hosted Inference and the Idle-GPU Problem: Superlinked SIE](https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html)
-- [Tribal Data Sovereignty: Why Cloud AI Falls Short](https://islandmountain.io/blog/tribal-data-sovereignty-ai-infrastructure.html)
-- [Tribal Sovereignty and Data Centers: Landlord or Owner?](https://islandmountain.io/blog/tribal-sovereignty-data-centers-landlord-or-owner.html)
-- [When the Expert Retires, the Library Burns: Capturing Institutional Knowledge Without Building Surveillance](https://islandmountain.io/blog/capturing-institutional-knowledge-without-surveillance.html)
-- [AI Is Electricity in 1895, and Everybody's Shopping for the Biggest Motor in the County](https://islandmountain.io/blog/ai-electricity-analogy-giant-motor.html)
+- [Self-Hosted Inference and the Idle-GPU Problem](https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html)
+- [When the Expert Retires, the Library Burns](https://islandmountain.io/blog/capturing-institutional-knowledge-without-surveillance.html)
+- [The AI Electricity Analogy: Don't Buy the Giant Motor](https://islandmountain.io/blog/ai-electricity-analogy-giant-motor.html)
 - [The Island Mountain Doctrine, Distilled](https://islandmountain.io/blog/the-island-mountain-doctrine.html)
-- [ZimReaper Ran With a Human's Session. So Does Your AI Agent.](https://islandmountain.io/blog/zimreaper-session-authority-ai-agent-credentials.html)
-- [Bonsai 27B Runs on a Phone. The Sovereignty Math Just Moved Again.](https://islandmountain.io/blog/bonsai-27b-phone-local-ai.html)
+- [ZimReaper: Session Authority and AI Agent Credentials](https://islandmountain.io/blog/zimreaper-session-authority-ai-agent-credentials.html)
+- [Bonsai 27B: 1-Bit Quantization Puts a 27B Model on a Phone](https://islandmountain.io/blog/bonsai-27b-phone-local-ai.html)
+- [Agentic Scar Tissue: How Long-Running Agents Drift](https://islandmountain.io/blog/agentic-scar-tissue-long-running-agents.html)
 - [Education Is the Deployment](https://islandmountain.io/blog/education-is-the-deployment.html)
-- [Agentic Infrastructure Is Shedding Its Scaffolding. The Controls Have to Land Somewhere.](https://islandmountain.io/blog/agentic-infrastructure-control-plane.html)
-- [Sovereign AI Is Having Its Moment. Now Fund the American Open-Source Lab It Needs.](https://islandmountain.io/blog/american-open-source-llm-sovereign-ai.html)
-- [DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough, and When It Isn't](https://islandmountain.io/blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html)
+- [Agentic Infrastructure Is Shedding Its Scaffolding](https://islandmountain.io/blog/agentic-infrastructure-control-plane.html)
+- [Fund the American Open-Source AI Lab Sovereignty Needs](https://islandmountain.io/blog/american-open-source-llm-sovereign-ai.html)
+- [DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough](https://islandmountain.io/blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html)
 - [Self-Hosted AI Inference and the $165,000 Rewrite](https://islandmountain.io/blog/self-hosted-ai-inference-165k-rewrite.html)
 - [LLM Harnesses, Saddles, and the Paddocks that corral them](https://islandmountain.io/blog/llm-harnesses-saddles-paddocks.html)
+- [Agentic Orchestration and Security: The Complete Map](https://islandmountain.io/blog/agentic-orchestration-security-map.html)
+- [Agentjacking Hit a $250B Company Through a Fake Bug Report](https://islandmountain.io/blog/agentjacking-fake-bug-report.html)
+- [AI Search Visibility in 2026: What Production AI Taught Me](https://islandmountain.io/blog/ai-search-visibility-consultant.html)
+- [On-Device LLMs: The Sovereign Edge of Micro-Scale AI](https://islandmountain.io/blog/on-device-llm-sovereign-edge.html)
+- [Europe Just Defined AI Sovereignty. The U.S. Hasn't.](https://islandmountain.io/blog/eu-cada-ai-sovereignty-us-regulated-industries.html)
+- [$50K/Month on Cloud AI? The Math on Local LLM Hardware](https://islandmountain.io/blog/50k-month-cloud-ai-local-llm-replacement.html)
+- [Tribal Sovereignty and Data Centers: Landlord or Owner?](https://islandmountain.io/blog/tribal-sovereignty-data-centers-landlord-or-owner.html)
+- [The Grid Is Screaming and Aquifers Are Running Dry](https://islandmountain.io/blog/grid-screaming-aquifers-on-premises-llm.html)
+- [Local LLM vs Cloud AI: Every Con Has a Hardware Fix](https://islandmountain.io/blog/local-llm-vs-cloud-ai-hardware-gap.html)
+- [The Second Revolution of AI: Local Inference Wins](https://islandmountain.io/blog/second-revolution-local-ai.html)
+- [AI Sovereignty and Infrastructure for Tribal Nations](https://islandmountain.io/blog/ai-sovereignty-framework-tribal-nations.html)
+- [The MSP Model Sold Accountability, Not Real Service](https://islandmountain.io/blog/msp-model-accountability-ticket-queue.html)
+- [DeepSeek V4-Flash: A Local AI Deployment Milestone](https://islandmountain.io/blog/deepseek-v4-flash-local-deployment.html)
+- [Attorney-Client Privilege at Risk with Cloud AI Use](https://islandmountain.io/blog/attorney-client-privilege-cloud-ai.html)
+- [RTX PRO 6000 Blackwell vs. H100 Hopper for On-Premises AI](https://islandmountain.io/blog/h100-vs-h200-inference-comparison.html)
+- [Cloud AI vs. Local Hardware: 5-Year TCO Comparison](https://islandmountain.io/blog/cloud-ai-vs-local-hardware-tco.html)
+- [OpenWebUI Admin Guide: Users, Permissions & Access](https://islandmountain.io/blog/openwebui-admin-setup-guide.html)
+- [Tribal Sovereignty: Why Cloud AI Falls Short on Data](https://islandmountain.io/blog/tribal-data-sovereignty-ai-infrastructure.html)
+- [OCAP Principles & the CLOUD Act: Local AI for Tribes](https://islandmountain.io/blog/ocap-cloud-act-guide.html)
+- [ITAR & DFARS AI Self-Assessment for Infrastructure](https://islandmountain.io/blog/itar-dfars-ai-self-assessment.html)
+- [OpenAI Discovery Risk: Subpoena Exposure for Firms](https://islandmountain.io/blog/openai-discovery-risk-law-firms.html)
+- [HIPAA Technical Safeguards for Local AI Deployment](https://islandmountain.io/blog/hipaa-technical-checklist.html)
+- [On-Prem vs. Colocation vs. Cloud: AI Decision Guide](https://islandmountain.io/blog/on-prem-vs-colo-vs-cloud.html)

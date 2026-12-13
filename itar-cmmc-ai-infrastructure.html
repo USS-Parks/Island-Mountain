@@ -28,8 +28,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-05-09">
-  <title>Controlled Information and Facility Continuity | Island Mountain</title>
+  <title>ITAR and CMMC Considerations for AI | Island Mountain</title>
+  <link rel="canonical" href="https://islandmountain.io/itar-cmmc-ai-infrastructure.html">
   <meta name="description" content="Compare a shareable facility update with the controlled annex and review the ITAR and CMMC considerations.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Island Mountain">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://islandmountain.io/itar-cmmc-ai-infrastructure.html">
+  <meta property="og:title" content="ITAR and CMMC Considerations for AI | Island Mountain">
+  <meta property="og:description" content="Compare a shareable facility update with the controlled annex and review the ITAR and CMMC considerations.">
+  <meta property="og:image" content="https://islandmountain.io/images/social/itar-cmmc-ai-infrastructure.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Island Mountain · Technology &amp; Data Custody · ITAR and CMMC Considerations for AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@IslandMountain_">
+  <meta name="twitter:title" content="ITAR and CMMC Considerations for AI | Island Mountain">
+  <meta name="twitter:description" content="Compare a shareable facility update with the controlled annex and review the ITAR and CMMC considerations.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/social/itar-cmmc-ai-infrastructure.jpg">
+  <meta name="twitter:image:alt" content="Island Mountain · Technology &amp; Data Custody · ITAR and CMMC Considerations for AI">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
@@ -56,87 +74,124 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   </style>
-  <link rel="canonical" href="https://islandmountain.io/itar-cmmc-ai-infrastructure.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Controlled Information and Facility Continuity | Island Mountain">
-  <meta property="og:description" content="Compare a shareable facility update with the controlled annex and review the ITAR and CMMC considerations.">
-  <meta property="og:url" content="https://islandmountain.io/itar-cmmc-ai-infrastructure.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/hero-defense-contractors.webp">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Controlled Information and Facility Continuity | Island Mountain">
-  <meta name="twitter:description" content="Compare a shareable facility update with the controlled annex and review the ITAR and CMMC considerations.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/hero-defense-contractors.webp">
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Can on-premises AI be air-gapped for SCIF environments?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Our deployments don't need the internet, so they'll run inside SCIFs and networks governed by ICD 503 or CNSS Instruction 1253."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can on-premises AI be air-gapped for SCIF environments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our deployments don't need the internet, so they'll run inside SCIFs and networks governed by ICD 503 or CNSS Instruction 1253."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What NIST SP 800-171 controls apply to on-premises AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every applicable control in the 14 families, from access control (3.1) to system and communications protection (3.13). The difference is you're in control of the whole boundary."
+          }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "What NIST SP 800-171 controls apply to on-premises AI?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every applicable control in the 14 families, from access control (3.1) to system and communications protection (3.13). The difference is you're in control of the whole boundary."
-        }
+      ],
+      "@id": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html#faq",
+      "url": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html#page"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Resources",
+          "item": "https://islandmountain.io/resources.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ITAR / CMMC & AI",
+          "item": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html"
+        }
+      ],
+      "@id": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html#breadcrumb"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html#page",
+      "url": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html",
+      "name": "ITAR and CMMC Considerations for AI | Island Mountain",
+      "description": "Compare a shareable facility update with the controlled annex and review the ITAR and CMMC considerations.",
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html#share-image",
+        "url": "https://islandmountain.io/images/social/itar-cmmc-ai-infrastructure.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Island Mountain · Technology & Data Custody · ITAR and CMMC Considerations for AI"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://islandmountain.io/#website",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html#breadcrumb"
+      },
+      "hasPart": {
+        "@id": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html#faq"
+      }
+    }
+  ]
+}
   </script>
 
   <!-- BreadcrumbList Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://islandmountain.io/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Resources",
-        "item": "https://islandmountain.io/solutions.html"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "ITAR CMMC AI Infrastructure",
-        "item": "https://islandmountain.io/itar-cmmc-ai-infrastructure.html"
-      }
-    ]
-  }
-  </script>
+
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="/css/em-service.css?v=4">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
+  <style>
+    .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
+  </style>
 </head>
 <body>
 
 
 
-  <nav class="navbar">
+  <a class="site-jump" href="/itar-cmmc-ai-infrastructure.html#main-content">Skip to main content</a>
+<nav class="navbar" aria-label="Main">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -185,7 +240,8 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <section class="em-service-hero">
+  <main style="display:contents">
+  <section class="em-service-hero" id="main-content" tabindex="-1">
     <div class="container em-service-grid">
       <div>
         <span class="hero-badge">Facility continuity and information release</span>
@@ -194,18 +250,14 @@
         <p><a class="clr-copper" href="/defense-contractors.html">See the facility approval handoff</a></p>
         <p>Where cloud AI runs into ITAR, DFARS 252.204-7012 and CMMC Level 2, and where on-premises AI fits.</p>
       </div>
-      <figure class="em-evidence"><img srcset="images/hero-defense-contractors-mobile.webp?v=2 800w, images/hero-defense-contractors.webp?v=2 1535w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-defense-contractors.webp?v=2" alt="A defense contractor's headquarters at dusk, US flag at the entrance" fetchpriority="high" decoding="async" width="1535" height="1024"></figure>
+      <figure class="em-evidence"><picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/defense-contractors-480.avif 480w, /images/site-responsive/defense-contractors-656.avif 656w, /images/site-responsive/defense-contractors-1080.avif 1080w" sizes="(max-width: 760px) 90vw, 530px"><img srcset="images/hero-defense-contractors-mobile.webp?v=2 800w, images/hero-defense-contractors.webp?v=2 1535w" sizes="(max-width: 760px) 90vw, 530px" src="images/hero-defense-contractors.webp?v=2" alt="A defense contractor's headquarters at dusk, US flag at the entrance" fetchpriority="high" decoding="async" width="1535" height="1024"></picture></figure>
     </div>
   </section>
 
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <div class="container">
-      <ol class="breadcrumb-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="solutions.html">Solutions</a></li>
-        <li aria-current="page">ITAR / CMMC &amp; AI</li>
-      </ol>
-    </div>
+    <div class="container"><ol class="breadcrumb-list">
+      <li><a href="/">Home</a></li><li><a href="/resources.html">Resources</a></li><li aria-current="page">ITAR / CMMC &amp; AI</li>
+    </ol></div>
   </nav>
 
   <!-- Direct Answer -->
@@ -275,12 +327,13 @@
       <p class="cta-subtitle"><i class="ri-phone-line icon-copper-mr-sm"></i>Or call directly: <a href="tel:+13414418740" class="copper-semibold">1-341-441-8740</a></p>
     </div>
   </section>
+  </main>
 
   <footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -350,8 +403,8 @@
     </div>
   </footer>
 
-  <script defer src="js/main.min.js?v=4"></script>
-  <script defer src="js/chat-widget.min.js?v=4"></script>
+  <script defer src="js/main.min.js?v=5"></script>
+  <script defer src="js/chat-widget.min.js?v=5"></script>
 
 </body>
 </html>

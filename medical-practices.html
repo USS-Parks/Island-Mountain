@@ -28,8 +28,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-06-06">
-  <title>Emergency Management for Medical Practices | Island Mountain</title>
-  <meta name="description" content="Work through clinic continuity, partner service updates and a hospital liaison&#x27;s simulated SR-27 transport question.">
+  <title>Patient Data and Local AI in Medical Practices | Island Mountain</title>
+  <link rel="canonical" href="https://islandmountain.io/medical-practices.html">
+  <meta name="description" content="See how a medical practice can evaluate where patient information travels when clinicians use local or cloud AI tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Island Mountain">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://islandmountain.io/medical-practices.html">
+  <meta property="og:title" content="Patient Data and Local AI in Medical Practices | Island Mountain">
+  <meta property="og:description" content="See how a medical practice can evaluate where patient information travels when clinicians use local or cloud AI tools.">
+  <meta property="og:image" content="https://islandmountain.io/images/social/medical-practices.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Island Mountain · Technology &amp; Data Custody · Patient Data and Local AI in Medical Practices">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@IslandMountain_">
+  <meta name="twitter:title" content="Patient Data and Local AI in Medical Practices | Island Mountain">
+  <meta name="twitter:description" content="See how a medical practice can evaluate where patient information travels when clinicians use local or cloud AI tools.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/social/medical-practices.jpg">
+  <meta name="twitter:image:alt" content="Island Mountain · Technology &amp; Data Custody · Patient Data and Local AI in Medical Practices">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
@@ -56,78 +74,128 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   </style>
-  <link rel="canonical" href="https://islandmountain.io/medical-practices.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Emergency Management for Medical Practices | Island Mountain">
-  <meta property="og:description" content="Work through clinic continuity, partner service updates and a hospital liaison&#x27;s simulated SR-27 transport question.">
-  <meta property="og:url" content="https://islandmountain.io/medical-practices.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s33.webp">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Emergency Management for Medical Practices | Island Mountain">
-  <meta name="twitter:description" content="Work through clinic continuity, partner service updates and a hospital liaison&#x27;s simulated SR-27 transport question.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s33.webp">
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Do I need a BAA to use local AI with patient data?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Not with a cloud AI vendor, because there isn't one in the data path. Whether our crew is your business associate gets settled first, in the engagement agreement."
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a BAA to use local AI with patient data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not with a cloud AI vendor, because there isn't one in the data path. Whether our crew is your business associate gets settled first, in the engagement agreement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can non-technical staff use it without IT training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. They log in from a web browser on the office network, there's nothing to install, and onboarding and SOPs come with the build."
+          }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Can non-technical staff use it without IT training?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. They log in from a web browser on the office network, there's nothing to install, and onboarding and SOPs come with the build."
-        }
+      ],
+      "@id": "https://islandmountain.io/medical-practices.html#faq",
+      "url": "https://islandmountain.io/medical-practices.html",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://islandmountain.io/medical-practices.html#page"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Medical Practices",
+          "item": "https://islandmountain.io/medical-practices.html"
+        }
+      ],
+      "@id": "https://islandmountain.io/medical-practices.html#breadcrumb"
+    },
+    {
+      "@type": "Service",
+      "serviceType": "On-premises AI configuration and deployment for medical practices",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "areaServed": "US",
+      "description": "Work through clinic continuity, partner service updates and a hospital liaison's simulated SR-27 transport question.",
+      "@id": "https://islandmountain.io/medical-practices.html#service",
+      "url": "https://islandmountain.io/medical-practices.html"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/medical-practices.html#page",
+      "url": "https://islandmountain.io/medical-practices.html",
+      "name": "Patient Data and Local AI in Medical Practices | Island Mountain",
+      "description": "See how a medical practice can evaluate where patient information travels when clinicians use local or cloud AI tools.",
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://islandmountain.io/medical-practices.html#share-image",
+        "url": "https://islandmountain.io/images/social/medical-practices.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Island Mountain · Technology & Data Custody · Patient Data and Local AI in Medical Practices"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://islandmountain.io/#website",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
+      },
+      "breadcrumb": {
+        "@id": "https://islandmountain.io/medical-practices.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://islandmountain.io/medical-practices.html#service"
+      },
+      "hasPart": {
+        "@id": "https://islandmountain.io/medical-practices.html#faq"
+      }
+    }
+  ]
+}
   </script>
 
   <!-- BreadcrumbList Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://islandmountain.io/"},
-      {"@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://islandmountain.io/solutions.html"},
-      {"@type": "ListItem", "position": 3, "name": "Medical Practices", "item": "https://islandmountain.io/medical-practices.html"}
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "On-premises AI configuration and deployment for medical practices",
-  "provider": {
-    "@type": "Organization",
-    "name": "Island Mountain AI Inc.",
-    "url": "https://islandmountain.io"
-  },
-  "areaServed": "US",
-  "description": "Work through clinic continuity, partner service updates and a hospital liaison's simulated SR-27 transport question."
-}
-</script>
+
+
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="/css/em-service.css?v=4">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
+  <style>
+    .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
+  </style>
 </head>
 <body>
 
@@ -135,9 +203,10 @@
   <!-- Hero background photo -->
 
   <!-- Navbar -->
-  <nav class="navbar">
+  <a class="site-jump" href="/medical-practices.html#main-content">Skip to main content</a>
+<nav class="navbar" aria-label="Main">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -189,21 +258,20 @@
   </div>
 
   <!-- Hero -->
-  <section class="em-service-hero">
+  <main style="display:contents">
+  <section class="em-service-hero" id="main-content" tabindex="-1">
     <div class="container em-service-grid">
       <div>
         <span class="hero-badge">Emergency management for medical practices</span>
         <h1>PHI Stays on Your Hardware. No Cloud AI Vendor in the Chain.</h1>
         <p>When the power goes out, the practice manager needs to know which appointments can go ahead and who's receiving the patients the practice can't see. Share the service update with partners. Keep patient information on the proper clinical channel.</p>
       </div>
-      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s33.webp" aria-label="Open full screenshot"><img src="/images/broadwing/broadwing-eoc-s33-960.webp" srcset="/images/broadwing/broadwing-eoc-s33-480.webp 480w, /images/broadwing/broadwing-eoc-s33-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="517" alt="Albuquerque Respiratory Outbreak exercise map with facilities and layer panel" decoding="async"></a><figcaption>Albuquerque Respiratory Outbreak exercise. The facility layer and map support the planning question.</figcaption></figure>
+      <figure class="em-evidence"><a href="/images/broadwing/broadwing-eoc-s33.webp" aria-label="Open full screenshot"><picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/s33-480.avif 480w, /images/site-responsive/s33-672.avif 672w, /images/site-responsive/s33-960.avif 960w" sizes="(max-width: 760px) 90vw, 530px"><img src="/images/broadwing/broadwing-eoc-s33-960.webp" srcset="/images/broadwing/broadwing-eoc-s33-480.webp 480w, /images/broadwing/broadwing-eoc-s33-960.webp 960w" sizes="(max-width: 760px) 90vw, 530px" width="960" height="517" alt="Albuquerque Respiratory Outbreak exercise map with facilities and layer panel" decoding="async"></picture></a><figcaption>Albuquerque Respiratory Outbreak exercise. The facility layer and map support the planning question.</figcaption></figure>
     </div>
   </section>
 
   <!-- Breadcrumb -->
-  <nav class="breadcrumb">
-    <a href="index.html">Home</a><span>&rsaquo;</span><a href="solutions.html">Solutions</a><span>&rsaquo;</span>Medical Practices
-  </nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page" style="margin:0;color:inherit">Medical Practices</span></nav>
 
   <!-- The Cloud AI Problem for Medical Practices -->
   <section class="section section-first">
@@ -253,12 +321,12 @@
       </div>
       <div class="card-grid card-grid-3 fade-in">
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/document-drafting-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/document-drafting-icon.webp?v=4" srcset="images/sized/document-drafting-icon-104.webp 1x, images/icons/document-drafting-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Clinical Note Drafting</h3>
           <p>First-draft SOAP notes from dictation, finalized by the provider.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/regulatory-filing-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/regulatory-filing-icon.webp?v=4" srcset="images/sized/regulatory-filing-icon-104.webp 1x, images/icons/regulatory-filing-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Prior Authorization Letters</h3>
           <p>Justification letters written against common payer denial patterns.</p>
         </div>
@@ -270,17 +338,17 @@
           <p>Plain-language handouts at your patients&#39; reading level.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/document-review-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/document-review-icon.webp?v=4" srcset="images/sized/document-review-icon-104.webp 1x, images/icons/document-review-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Coding Documentation Review</h3>
           <p>Documentation gaps caught before they affect code selection.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/contact-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/contact-icon.webp?v=4" srcset="images/sized/contact-icon-104.webp 1x, images/icons/contact-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Administrative Correspondence</h3>
           <p>Referral, appeal and recall letters in your practice&#39;s format.</p>
         </div>
         <div class="card">
-          <div class="card-icon-im"><img src="images/icons/multilingual-support-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <div class="card-icon-im"><img src="images/icons/multilingual-support-icon.webp?v=4" srcset="images/sized/multilingual-support-icon-104.webp 1x, images/icons/multilingual-support-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
           <h3>Multilingual Support</h3>
           <p>Patient letters and discharge instructions in your patients&#39; languages.</p>
         </div>
@@ -349,18 +417,18 @@
       </div>
       <div class="risk-grid fade-in">
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-plugins.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Integrations Are Scoped in Discovery</h4>
+          <div class="risk-icon"><img src="images/ic-plugins.webp?v=4" srcset="images/sized/ic-plugins-104.webp 1x, images/ic-plugins.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Integrations Are Scoped in Discovery</h4>
           <p>There&#39;s no connector catalog. Epic or Athenahealth gets connected only if Discovery says it&#39;s safe, on its own expiring credential.</p>
         </div>
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/hipaa-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Not a Medical Device</h4>
+          <div class="risk-icon"><img src="images/icons/hipaa-ai-icon.webp?v=4" srcset="images/sized/hipaa-ai-icon-104.webp 1x, images/icons/hipaa-ai-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Not a Medical Device</h4>
           <p>It carries no FDA classification and isn&#39;t clinical decision support, so clinical judgment stays with the provider.</p>
         </div>
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-default-access.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Patching Is Part of the Build</h4>
+          <div class="risk-icon"><img src="images/ic-default-access.webp?v=4" srcset="images/sized/ic-default-access-104.webp 1x, images/ic-default-access.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Patching Is Part of the Build</h4>
           <p>Exploits land within hours of a patch now, so the handoff includes the runbook: what gets patched, who approves it, how it rolls back.</p>
         </div>
       </div>
@@ -376,13 +444,13 @@
       </div>
       <div class="risk-grid fade-in">
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/icons/hipaa-ai-icon.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Do I need a BAA to use local AI with patient data?</h4>
+          <div class="risk-icon"><img src="images/icons/hipaa-ai-icon.webp?v=4" srcset="images/sized/hipaa-ai-icon-104.webp 1x, images/icons/hipaa-ai-icon.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Do I need a BAA to use local AI with patient data?</h4>
           <p>Not with a cloud AI vendor, because there isn&#39;t one in the data path. Whether our crew is your business associate gets settled first, in the engagement agreement.</p>
         </div>
         <div class="risk-card">
-          <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
-          <h4>Can non-technical staff use it without IT training?</h4>
+          <div class="risk-icon"><img src="images/ic-skills-teacher.webp?v=4" srcset="images/sized/ic-skills-teacher-104.webp 1x, images/ic-skills-teacher.webp?v=4 2x" alt="" loading="lazy" decoding="async" width="104" height="104"></div>
+          <h4 aria-level="3">Can non-technical staff use it without IT training?</h4>
           <p>Yes. They log in from a web browser on the office network, there&#39;s nothing to install, and onboarding and SOPs come with the build.</p>
         </div>
       </div>
@@ -459,13 +527,14 @@
       <p class="bio-note"><a href="solutions.html">See other regulated contexts we work in</a> or explore: <a href="law-firms.html">Law Firms</a> &middot; <a href="tribal-nations.html">Tribal Nations</a></p>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -535,8 +604,8 @@
     </div>
   </footer>
 
-  <script defer src="js/main.min.js?v=4"></script>
-  <script defer src="js/chat-widget.min.js?v=4"></script>
+  <script defer src="js/main.min.js?v=5"></script>
+  <script defer src="js/chat-widget.min.js?v=5"></script>
 
 </body>
 </html>

@@ -26,15 +26,38 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/images/site-responsive/denver-small-560.avif 560w, /images/site-responsive/denver-phone-724.avif 724w, /images/site-responsive/denver-narrow-756.avif 756w" imagesizes="100vw" fetchpriority="high" media="(max-width: 620px) and (orientation: portrait)">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-12-11">
-  <title>Resources &amp; FAQ | Broadwing EOC | Island Mountain</title>
-  <meta name="description" content="Explore Broadwing EOC exercises and maps, learn how teams work offline and find answers about local AI, security, compliance and deployment.">
+  <title>Broadwing EOC Resources and FAQs | Island Mountain</title>
+  <link rel="canonical" href="https://islandmountain.io/resources.html">
+  <meta name="description" content="Find answers about Broadwing EOC, from preparing offline maps and sharing an incident with partners to running the SR-27 exercise.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Island Mountain">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://islandmountain.io/resources.html">
+  <meta property="og:title" content="Broadwing EOC Resources and FAQs | Island Mountain">
+  <meta property="og:description" content="Find answers about Broadwing EOC, from preparing offline maps and sharing an incident with partners to running the SR-27 exercise.">
+  <meta property="og:image" content="https://islandmountain.io/images/social/resources.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Island Mountain · Broadwing EOC · Resources &amp; FAQ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@IslandMountain_">
+  <meta name="twitter:title" content="Broadwing EOC Resources and FAQs | Island Mountain">
+  <meta name="twitter:description" content="Find answers about Broadwing EOC, from preparing offline maps and sharing an incident with partners to running the SR-27 exercise.">
+  <meta name="twitter:image" content="https://islandmountain.io/images/social/resources.jpg">
+  <meta name="twitter:image:alt" content="Island Mountain · Broadwing EOC · Resources &amp; FAQ">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=7">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=7">
-  <link rel="stylesheet" href="css/style.min.css?v=17">
-  <link rel="stylesheet" href="css/aurora.min.css?v=13">
+  <style data-first-screen="css/style.min.css">:root{--primary-dark: #0f172a;--secondary-dark: #1e293b;--tertiary-dark: #334155;--hero-bg-warm: #1a1608;--hero-bg-mid: #1e1b0e;--copper: #f59e0b;--copper-light: #fbbf24;--copper-deep: #d97706;--copper-darker: #b45309;--copper-glow: rgba(245, 158, 11, .25);--amber: #f59e0b;--amber-deep: #d97706;--slate-400: #94a3b8;--slate-300: #cbd5e1;--slate-500: #64748b;--red-accent: #ef4444;--text-light: #f1f5f9;--text-muted: #94a3b8;--text-dark: #1e293b;--card-bg: rgba(30, 41, 59, .7);--card-bg-solid: #1e293b;--card-border: rgba(148, 163, 184, .12);--glass-blur: 16px;--white: #ffffff;--nav-height: 80px;--max-width: 1200px;--transition-speed: .3s;--border-radius: 12px;--border-radius-sm: 8px;--border-radius-lg: 16px}*,:after,:before{margin:0;padding:0;box-sizing:border-box}body,html{overflow-x:hidden;scrollbar-gutter:stable both-edges}html{scroll-behavior:smooth;font-size:16px;background:linear-gradient(#b84410,#d06020,#e07830 300px,#e89848,#c09070 700px,#7a8a98 1000px,#4a6580 1400px,#2a4060 1900px,#182e4a 2500px,#0f2038 3200px,#0a1828 4000px,#081420 5000px) no-repeat #081420}body{font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:var(--text-light);background:0px 0px;line-height:1.7;-webkit-font-smoothing:antialiased}a{text-decoration:none}img{max-width:100%;display:block}h1,h2,h3,h4,h5,h6{line-height:1.2;font-weight:700;color:var(--text-light)}h1{font-size:3.2rem;font-family:Space Grotesk,sans-serif}h2{font-size:2.4rem}h3{font-size:1.5rem}p{margin-bottom:1rem;color:var(--text-muted)}.container{max-width:var(--max-width);margin:0 auto;padding:0 24px}.navbar{position:fixed;top:0;left:0;height:var(--nav-height);z-index:1000;transition:background var(--transition-speed),box-shadow var(--transition-speed);background:0px 0px;overflow:visible}.navbar,.navbar .container{display:flex;align-items:center;width:100%}.navbar .container{justify-content:space-between}.nav-logo{display:inline-flex;align-items:center;transform:translateY(-5px);margin-right:auto}.nav-links{display:flex;align-items:center;gap:22px;list-style:none}.nav-links a,a{transition:color var(--transition-speed)}.nav-links a{color:#fff;font-size:.85rem;font-weight:500;position:relative}.nav-links a.active,.nav-links a:hover,a{color:var(--copper)}.nav-links a.active:after{content:"";position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:var(--copper);border-radius:2px}.nav-cta,.nav-cta:hover{color:var(--white)!important}.nav-cta{background:linear-gradient(135deg,var(--copper),var(--copper-deep));padding:10px 24px;border-radius:8px;font-weight:600;font-size:.9rem;transition:box-shadow var(--transition-speed),transform var(--transition-speed);box-shadow:0 0 20px var(--copper-glow);-webkit-text-fill-color:var(--white)!important}.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:0px 0px;border:0px;padding:8px;z-index:1100}.hamburger span{display:block;width:24px;height:2px;background:var(--text-light);border-radius:2px;transition:transform var(--transition-speed),opacity var(--transition-speed)}.mobile-sidebar{position:fixed;top:0;right:-300px;width:300px;bottom:0;background:var(--secondary-dark);z-index:1050;padding:100px 32px 32px;transition:right var(--transition-speed) ease;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain}.mobile-sidebar a,table td,table th{border-bottom:1px solid var(--card-border)}.mobile-sidebar a{color:#fff;font-size:1.1rem;padding:12px 0;display:block;transition:color var(--transition-speed),padding-left var(--transition-speed)}.mobile-sidebar a.active,.mobile-sidebar a:hover{color:var(--copper);padding-left:8px}.mobile-sidebar .nav-cta{display:inline-block;text-align:center;margin-top:16px;border-bottom-width:medium;border-bottom-style:none;border-bottom-color:currentcolor}.sidebar-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#0009;z-index:1040;opacity:0;pointer-events:none;transition:opacity var(--transition-speed)}@media(max-width:992px){h1{font-size:2.6rem}h2{font-size:2rem}}@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}@media(max-width:600px){html{font-size:15px}.container{padding:0 16px}}.navbar .container{max-width:1320px}.nav-links{gap:18px}.nav-links a{font-size:.8rem;white-space:nowrap}.nav-cta{padding:9px 18px}@media(max-width:1240px){.nav-links{display:none}.hamburger{display:flex}}html:root{--document-link: color-mix(in srgb, var(--copper-darker) 70%, var(--text-dark));--text-muted: var(--slate-300);--au-muted: var(--slate-300);--hero-shade: color-mix(in srgb, var(--primary-dark) 39%, transparent);--hero-shade-edge: color-mix(in srgb, var(--primary-dark) 65%, transparent);background:var(--primary-dark);font-size:100%}body{font-size:1.125rem}body .navbar{background:var(--primary-dark)}.nav-links>li>a{font-size:1rem}.hamburger{justify-content:center;min-width:44px;min-height:44px}@media(width<=1320px){.nav-links{display:none}.hamburger{display:flex}}body :is(.nav-cta,.btn-primary),body :is(.nav-cta,.btn-primary):hover{color:var(--primary-dark)!important;-webkit-text-fill-color:var(--primary-dark)!important}:where(p,dd,figcaption,.article-body li)>a:not(.btn,.nav-cta,.article-back,.blog-rail-btn){text-underline-offset:.18em;text-decoration:underline}</style>
+  <link rel="stylesheet" href="css/style.min.css?v=17" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="css/style.min.css?v=17"></noscript>
+  <style data-first-screen="css/aurora.min.css">:root{--au-copper: #f59e0b;--au-copper-light: #fbbf24;--au-copper-deep: #d97706;--au-white-hot: #fff7ed;--au-ink: #080d18;--au-slate: #0f172a;--au-slate-2: #131c31;--au-slate-3: #0d1424;--au-line: rgba(148,163,184,.14);--au-muted: #93a3ba}</style>
+  <link rel="stylesheet" href="css/aurora.min.css?v=13" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="css/aurora.min.css?v=13"></noscript>
   <link rel="stylesheet" href="icons/remixicon.css">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -56,256 +79,352 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
   </style>
-  <link rel="canonical" href="https://islandmountain.io/resources.html">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Resources &amp; FAQ | Broadwing EOC | Island Mountain">
-  <meta property="og:description" content="Explore Broadwing EOC exercises and maps, learn how teams work offline and find answers about local AI, security, compliance and deployment.">
-  <meta property="og:url" content="https://islandmountain.io/resources.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Island Mountain">
-  <meta property="og:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s32.webp">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Resources &amp; FAQ | Broadwing EOC | Island Mountain">
-  <meta name="twitter:description" content="Explore Broadwing EOC exercises and maps, learn how teams work offline and find answers about local AI, security, compliance and deployment.">
-  <meta name="twitter:image" content="https://islandmountain.io/images/broadwing/broadwing-eoc-s32.webp">
 
   <!-- BreadcrumbList Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://islandmountain.io/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Resources & FAQ",
-        "item": "https://islandmountain.io/resources.html"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://islandmountain.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Resources & FAQ",
+          "item": "https://islandmountain.io/resources.html"
+        }
+      ],
+      "@id": "https://islandmountain.io/resources.html#breadcrumb"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://islandmountain.io/resources.html#faq",
+      "url": "https://islandmountain.io/resources.html",
+      "name": "Resources & FAQ",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What works if the internet goes down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the host and local network running and load the maps ahead of time. Staff on that network can still share reports and requests. Live feeds and outbound services need their own connections."
+          },
+          "url": "https://islandmountain.io/resources.html#question-5",
+          "@id": "https://islandmountain.io/resources.html#question-5"
+        },
+        {
+          "@type": "Question",
+          "name": "Where do we keep real incident records?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Real-life Operational for active incidents. It uses your organization’s records and sign-in. Training & Exercise uses simulated records so your team can practice a decision before it has to make one on duty."
+          },
+          "url": "https://islandmountain.io/resources.html#question-4",
+          "@id": "https://islandmountain.io/resources.html#question-4"
+        },
+        {
+          "@type": "Question",
+          "name": "Who is Broadwing for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Broadwing is for emergency-management teams and their partners. A county duty officer, a Tribal emergency manager and a hospital liaison can work from the same incident record."
+          },
+          "url": "https://islandmountain.io/resources.html#question-1",
+          "@id": "https://islandmountain.io/resources.html#question-1"
+        },
+        {
+          "@type": "Question",
+          "name": "Can partner agencies work from the same incident?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With federation configured, jurisdictions can share an incident while keeping their own servers. Decide which boards and records each partner can share before the activation."
+          },
+          "url": "https://islandmountain.io/resources.html#question-8",
+          "@id": "https://islandmountain.io/resources.html#question-8"
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I find help in Broadwing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press F1 on the screen you're using to open that chapter of the manual. You'll find additional examples in the Broadwing resources."
+          },
+          "url": "https://islandmountain.io/resources.html#question-7",
+          "@id": "https://islandmountain.io/resources.html#question-7"
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I get Broadwing for Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You’ll find the Windows version on the Broadwing downloads page."
+          },
+          "url": "https://islandmountain.io/resources.html#question-2",
+          "@id": "https://islandmountain.io/resources.html#question-2"
+        },
+        {
+          "@type": "Question",
+          "name": "How can our team try an exercise?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Training & Exercise and choose an incident. In the SR-27 exercise, the incoming shift has to explain why a route is closed and find the latest update."
+          },
+          "url": "https://islandmountain.io/resources.html#question-3",
+          "@id": "https://islandmountain.io/resources.html#question-3"
+        },
+        {
+          "@type": "Question",
+          "name": "When should we bring in on-site support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you’re still deciding who updates the map or briefs the incoming shift, bring those desks to a scoping call. We’ll agree on the exercise, staff onboarding and the debrief before we plan the engagement."
+          },
+          "url": "https://islandmountain.io/resources.html#question-6",
+          "@id": "https://islandmountain.io/resources.html#question-6"
+        },
+        {
+          "@type": "Question",
+          "name": "What is local AI, and how is it different from cloud AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's a server on your premises that runs AI models, so prompts and answers never leave your network. You'll own the hardware and the open-weight models, and the tradeoff's that open releases trail proprietary ones by weeks to months."
+          },
+          "url": "https://islandmountain.io/resources.html#question-9",
+          "@id": "https://islandmountain.io/resources.html#question-9"
+        },
+        {
+          "@type": "Question",
+          "name": "Does sovereign AI hardware work fully air-gapped, with no internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes: the models, serving software and interface run on your network with every outbound feature off, and your IT team can confirm it. New models and security updates cross the gap as verified bundles your team controls, and the updates aren't optional."
+          },
+          "url": "https://islandmountain.io/resources.html#question-10",
+          "@id": "https://islandmountain.io/resources.html#question-10"
+        },
+        {
+          "@type": "Question",
+          "name": "What does a forward deployment look like, and how long are you on-site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We sit with the people who do the job until we've seen the exceptions, and that study becomes the system design before anyone names hardware. One department's a short stay, a dozen handoffs take longer, and we'll train your team before we leave."
+          },
+          "url": "https://islandmountain.io/resources.html#question-11",
+          "@id": "https://islandmountain.io/resources.html#question-11"
+        },
+        {
+          "@type": "Question",
+          "name": "Who should NOT buy sovereign AI hardware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you need the newest proprietary model on release day, or your data isn't sensitive and cloud AI's fine for a few casual users, it won't earn its keep. It belongs where cloud creates exposure: regulated, privileged or sovereign data and governed agentic workflows."
+          },
+          "url": "https://islandmountain.io/resources.html#question-12",
+          "@id": "https://islandmountain.io/resources.html#question-12"
+        },
+        {
+          "@type": "Question",
+          "name": "Who approves a briefing before it goes to a partner agency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the person responsible for the records to name the reviewer. Have that reviewer check the recipients, the version of the briefing and each attachment before anyone sends it."
+          },
+          "url": "https://islandmountain.io/resources.html#question-13",
+          "@id": "https://islandmountain.io/resources.html#question-13"
+        },
+        {
+          "@type": "Question",
+          "name": "What should the next shift know about a shared briefing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Record which copy went out, who approved it, who received it and when. Leave the incoming team a way to find that copy and the name of the person handling corrections."
+          },
+          "url": "https://islandmountain.io/resources.html#question-14",
+          "@id": "https://islandmountain.io/resources.html#question-14"
+        },
+        {
+          "@type": "Question",
+          "name": "Does running AI locally comply with HIPAA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask your privacy team to review how staff will handle protected health information. Include access controls, audit records, encryption and staff training in the review. We don’t certify HIPAA compliance."
+          },
+          "url": "https://islandmountain.io/resources.html#question-15",
+          "@id": "https://islandmountain.io/resources.html#question-15"
+        },
+        {
+          "@type": "Question",
+          "name": "Can a law firm use local AI without waiving attorney-client privilege?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Client data sent to a third-party API is disclosed to a third party, and ABA Model Rule 1.6 makes preventing that your duty. Local AI keeps every prompt and document on a server in your office, leaving only your own policy on who uses it."
+          },
+          "url": "https://islandmountain.io/resources.html#question-16",
+          "@id": "https://islandmountain.io/resources.html#question-16"
+        },
+        {
+          "@type": "Question",
+          "name": "Can a tribal government run AI without cloud providers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes: it runs on tribal premises, on hardware and weights the nation owns outright, under no cloud terms of service and no outside jurisdiction. It'll run air-gapped if you want, and we read each model's license with tribal counsel before production."
+          },
+          "url": "https://islandmountain.io/resources.html#question-17",
+          "@id": "https://islandmountain.io/resources.html#question-17"
+        },
+        {
+          "@type": "Question",
+          "name": "Does local AI meet ITAR and CMMC requirements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the records, the people who need access and the evidence your reviewers expect. Ask your compliance team to assess the proposed deployment. We don’t provide ITAR or CMMC certification."
+          },
+          "url": "https://islandmountain.io/resources.html#question-18",
+          "@id": "https://islandmountain.io/resources.html#question-18"
+        },
+        {
+          "@type": "Question",
+          "name": "What hardware do we end up with, and can you use gear we own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whatever Discovery says the work needs, from a couple of desktop-class machines to a rack-mounted estate, and nobody can size that from a phone call. Gear you already own, like DGX Spark or Strix Halo boxes, gets wired in if it fits, and we'll tell you if it doesn't."
+          },
+          "url": "https://islandmountain.io/resources.html#question-19",
+          "@id": "https://islandmountain.io/resources.html#question-19"
+        },
+        {
+          "@type": "Question",
+          "name": "Which models do we get, and are we stuck with them?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discovery picks open-weight models you own outright, run on your GPUs with nothing sent to the lab, and swap as better ones ship. Licenses vary: some are MIT or Apache 2.0, and Meta's Llama-family licenses carry use restrictions, so we'll read each one with your counsel before production."
+          },
+          "url": "https://islandmountain.io/resources.html#question-20",
+          "@id": "https://islandmountain.io/resources.html#question-20"
+        },
+        {
+          "@type": "Question",
+          "name": "What does it need from our facility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Power, cooling, network and floor space, set by the configuration: a desktop-class machine wants a wall outlet, while rack-mounted accelerators want a dedicated circuit, server-room airflow and a rack. We'll scope it with your facilities people before anything's ordered."
+          },
+          "url": "https://islandmountain.io/resources.html#question-21",
+          "@id": "https://islandmountain.io/resources.html#question-21"
+        },
+        {
+          "@type": "Question",
+          "name": "How does pricing work, and how long until we're running?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pricing comes after Discovery: a scoping call and time on-site produce a written quote for a one-time hardware purchase with no subscription, per-token or licensing fees. Lead time's roughly 3 to 5 weeks, overlapping the workflow study, and you'll get 30 days of support from the engineer who built it."
+          },
+          "url": "https://islandmountain.io/resources.html#question-22",
+          "@id": "https://islandmountain.io/resources.html#question-22"
+        },
+        {
+          "@type": "Question",
+          "name": "You're a new company. What if a part fails, or you go out of business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every system ships with a 1-year hardware warranty, and we diagnose failures remotely and replace parts through supplier RMA agreements. If we closed you'd lose that support, but the open-source software needs no license or connection to us, and any competent Linux administrator can maintain it."
+          },
+          "url": "https://islandmountain.io/resources.html#question-23",
+          "@id": "https://islandmountain.io/resources.html#question-23"
+        },
+        {
+          "@type": "Question",
+          "name": "Why pay you when I could build a similar server myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you're a developer running experiments, you probably should, since the software's the same. A regulated organization in production pays for what a DIY box lacks: procurement records an auditor can follow, an RMA chain that keeps replacements in that trail, and direct access to the builder."
+          },
+          "url": "https://islandmountain.io/resources.html#question-24",
+          "@id": "https://islandmountain.io/resources.html#question-24"
+        }
+      ],
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://islandmountain.io/resources.html#page"
       }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": "https://islandmountain.io/resources.html#faq",
-    "url": "https://islandmountain.io/resources.html",
-    "name": "Resources & FAQ",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What works if the internet goes down?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Keep the host and local network running and load the maps ahead of time. Staff on that network can still share reports and requests. Live feeds and outbound services need their own connections."
-        }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://islandmountain.io/resources.html#page",
+      "url": "https://islandmountain.io/resources.html",
+      "name": "Broadwing EOC Resources and FAQs | Island Mountain",
+      "description": "Find answers about Broadwing EOC, from preparing offline maps and sharing an incident with partners to running the SR-27 exercise.",
+      "inLanguage": "en-US",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://islandmountain.io/resources.html#share-image",
+        "url": "https://islandmountain.io/images/social/resources.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "Island Mountain · Broadwing EOC · Resources & FAQ"
       },
-      {
-        "@type": "Question",
-        "name": "Where do we keep real incident records?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Use Real-life Operational for active incidents. It uses your organization’s records and sign-in. Training & Exercise uses simulated records so your team can practice a decision before it has to make one on duty."
-        }
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://islandmountain.io/#website",
+        "name": "Island Mountain",
+        "url": "https://islandmountain.io/"
       },
-      {
-        "@type": "Question",
-        "name": "Who is Broadwing for?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Broadwing is for emergency-management teams and their partners. A county duty officer, a Tribal emergency manager and a hospital liaison can work from the same incident record."
-        }
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://islandmountain.io/#organization",
+        "name": "Island Mountain AI Inc.",
+        "url": "https://islandmountain.io/",
+        "logo": "https://islandmountain.io/images/island-mountain-ems-signature.webp"
       },
-      {
-        "@type": "Question",
-        "name": "Can partner agencies work from the same incident?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "With federation configured, jurisdictions can share an incident while keeping their own servers. Decide which boards and records each partner can share before the activation."
-        }
+      "breadcrumb": {
+        "@id": "https://islandmountain.io/resources.html#breadcrumb"
       },
-      {
-        "@type": "Question",
-        "name": "Where do I find help in Broadwing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Press F1 on the screen you're using to open that chapter of the manual. You'll find additional examples in the Broadwing resources."
-        }
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://islandmountain.io/broadwing-eoc/download#software",
+        "name": "Broadwing EOC",
+        "url": "https://islandmountain.io/broadwing-eoc/download"
       },
-      {
-        "@type": "Question",
-        "name": "Where do I get Broadwing for Windows?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You’ll find the Windows version on the Broadwing downloads page."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How can our team try an exercise?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Open Training & Exercise and choose an incident. In the SR-27 exercise, the incoming shift has to explain why a route is closed and find the latest update."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "When should we bring in on-site support?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If you’re still deciding who updates the map or briefs the incoming shift, bring those desks to a scoping call. We’ll agree on the exercise, staff onboarding and the debrief before we plan the engagement."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is local AI, and how is it different from cloud AI?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It's a server on your premises that runs AI models, so prompts and answers never leave your network. You'll own the hardware and the open-weight models, and the tradeoff's that open releases trail proprietary ones by weeks to months."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does sovereign AI hardware work fully air-gapped, with no internet?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes: the models, serving software and interface run on your network with every outbound feature off, and your IT team can confirm it. New models and security updates cross the gap as verified bundles your team controls, and the updates aren't optional."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does a forward deployment look like, and how long are you on-site?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We sit with the people who do the job until we've seen the exceptions, and that study becomes the system design before anyone names hardware. One department's a short stay, a dozen handoffs take longer, and we'll train your team before we leave."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Who should NOT buy sovereign AI hardware?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If you need the newest proprietary model on release day, or your data isn't sensitive and cloud AI's fine for a few casual users, it won't earn its keep. It belongs where cloud creates exposure: regulated, privileged or sovereign data and governed agentic workflows."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Who approves a briefing before it goes to a partner agency?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ask the person responsible for the records to name the reviewer. Have that reviewer check the recipients, the version of the briefing and each attachment before anyone sends it."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What should the next shift know about a shared briefing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Record which copy went out, who approved it, who received it and when. Leave the incoming team a way to find that copy and the name of the person handling corrections."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does running AI locally comply with HIPAA?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ask your privacy team to review how staff will handle protected health information. Include access controls, audit records, encryption and staff training in the review. We don’t certify HIPAA compliance."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can a law firm use local AI without waiving attorney-client privilege?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Client data sent to a third-party API is disclosed to a third party, and ABA Model Rule 1.6 makes preventing that your duty. Local AI keeps every prompt and document on a server in your office, leaving only your own policy on who uses it."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can a tribal government run AI without cloud providers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes: it runs on tribal premises, on hardware and weights the nation owns outright, under no cloud terms of service and no outside jurisdiction. It'll run air-gapped if you want, and we read each model's license with tribal counsel before production."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does local AI meet ITAR and CMMC requirements?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Start with the records, the people who need access and the evidence your reviewers expect. Ask your compliance team to assess the proposed deployment. We don’t provide ITAR or CMMC certification."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What hardware do we end up with, and can you use gear we own?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Whatever Discovery says the work needs, from a couple of desktop-class machines to a rack-mounted estate, and nobody can size that from a phone call. Gear you already own, like DGX Spark or Strix Halo boxes, gets wired in if it fits, and we'll tell you if it doesn't."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Which models do we get, and are we stuck with them?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Discovery picks open-weight models you own outright, run on your GPUs with nothing sent to the lab, and swap as better ones ship. Licenses vary: some are MIT or Apache 2.0, and Meta's Llama-family licenses carry use restrictions, so we'll read each one with your counsel before production."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does it need from our facility?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Power, cooling, network and floor space, set by the configuration: a desktop-class machine wants a wall outlet, while rack-mounted accelerators want a dedicated circuit, server-room airflow and a rack. We'll scope it with your facilities people before anything's ordered."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does pricing work, and how long until we're running?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Pricing comes after Discovery: a scoping call and time on-site produce a written quote for a one-time hardware purchase with no subscription, per-token or licensing fees. Lead time's roughly 3 to 5 weeks, overlapping the workflow study, and you'll get 30 days of support from the engineer who built it."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "You're a new company. What if a part fails, or you go out of business?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every system ships with a 1-year hardware warranty, and we diagnose failures remotely and replace parts through supplier RMA agreements. If we closed you'd lose that support, but the open-source software needs no license or connection to us, and any competent Linux administrator can maintain it."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why pay you when I could build a similar server myself?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If you're a developer running experiments, you probably should, since the software's the same. A regulated organization in production pays for what a DIY box lacks: procurement records an auditor can follow, an RMA chain that keeps replacements in that trail, and direct access to the builder."
-        }
+      "hasPart": {
+        "@id": "https://islandmountain.io/resources.html#faq"
       }
-    ]
-  }
+    }
+  ]
+}
   </script>
-  <link rel="stylesheet" href="/css/site-identity.css?v=4">
+
+  <style data-first-screen="css/site-identity.css">.site-identity{display:inline-flex;align-items:center;gap:10px;color:var(--text-light, #f1f5f9);font-size:1rem;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}.navbar .site-identity{transform:none}.site-identity .site-emblem{display:block;flex:0 0 auto;position:relative;width:61.6px;height:61.6px;overflow:hidden}:is(.site-emblem,.site-signature-panel) img{position:absolute;top:-2%;left:50%;width:146%;max-width:none;height:auto;transform:translate(-50%)}.mobile-sidebar a[aria-current=page]{color:var(--copper-light, #fbbf24);font-weight:700}@media(min-width:1241px){.navbar .site-identity{margin-right:18px}}</style>
+  <link rel="stylesheet" href="/css/site-identity.css?v=4" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/site-identity.css?v=4"></noscript>
   <link rel="stylesheet" href="css/resources.css?v=1">
   <noscript><style>.finder, .read-all { display: none !important; }</style></noscript>
-  <link rel="stylesheet" href="/css/site-audiences.css?v=2">
+  <style data-first-screen="css/site-audiences.css">.audience-nav{position:relative}.audience-nav summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;font:inherit;color:#fff;white-space:nowrap}.audience-nav summary::-webkit-details-marker{display:none}.audience-nav summary:after{content:"";width:7px;height:7px;margin-top:-3px;border-style:solid;border-color:currentcolor;border-image:none;border-width:0px 1.6px 1.6px 0px;transform:rotate(45deg)}.nav-links .audience-nav summary{min-height:44px;font-size:1rem;font-weight:500}.nav-links .audience-links{position:absolute;z-index:5;top:calc(100% + 6px);left:50%;transform:translate(-50%);width:max-content;min-width:282px;max-height:calc(100dvh - var(--nav-height, 80px) - 16px);overflow-y:auto;padding:8px;border:1px solid rgb(48,65,87);border-radius:10px;background:#0d1b2d;box-shadow:#02091252 0 18px 45px}.nav-links .audience-links a{display:block;padding:12px 14px;border-radius:5px;line-height:1.4;font-size:.94rem;font-weight:540;white-space:nowrap}.audience-links a:last-child{margin-top:5px;border-top:1px solid rgb(51,71,97)}.nav-links .audience-links a:last-child,.mobile-sidebar .audience-links a:last-child{color:var(--copper-light, #ffbc40);font-weight:650}.mobile-sidebar .audience-nav{flex:0 0 auto}.mobile-sidebar .audience-nav summary{padding:12px 0;justify-content:space-between;font-size:1.1rem;border-bottom:1px solid var(--card-border)}.mobile-sidebar .audience-links{margin:8px 0 0;padding-left:14px;border-left:2px solid rgb(76,96,121)}.mobile-sidebar .audience-links a{padding:11px 3px;line-height:1.45;font-size:.965rem;border:0px;min-height:44px}.mobile-sidebar .audience-links a:last-child{border-top:1px solid rgb(51,71,97)}@media(min-width:1321px)and (max-width:1500px){.navbar .nav-links{gap:clamp(12px,1.21vw,18px)}}@media(max-width:1320px){.navbar .nav-links{display:none}.navbar .hamburger{display:flex}}@media(max-width:1320px){body .mobile-sidebar{top:var(--nav-height, 80px);padding-top:16px;padding-bottom:max(32px,env(safe-area-inset-bottom))}body .navbar .hamburger{min-width:44px;min-height:44px;align-items:center;justify-content:center}}</style>
+  <link rel="stylesheet" href="/css/site-audiences.css?v=2" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/site-audiences.css?v=2"></noscript>
   <script defer src="/js/site-audiences.js?v=1"></script>
+  <style>
+    .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
+  </style>
+  <style>
+    .site-path{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem 2rem;padding:1rem max(5vw,calc((100% - 1280px)/2));background:#0e192c;color:#ccd9e8;font:500 .9rem/1.6 Inter,system-ui,sans-serif;border-bottom:1px solid #263a53}.site-path ol{padding:0;margin:0;list-style:none;display:flex;flex-wrap:wrap;gap:.3em .75em}.site-path li+li:before{content:"";display:inline-block;width:.42em;height:.42em;border:solid #91a6bd;border-width:1px 1px 0 0;transform:translateY(-.07em) rotate(45deg);margin-right:.85em}.site-path a{color:#fff;text-decoration:underline;text-decoration-color:#94a9be;text-underline-offset:.23em}.site-path a:hover,.site-path a:focus-visible,.site-path .path-topic{color:#ffc24b}
+  </style>
 </head>
 <body>
-  <nav class="navbar">
+  <a class="site-jump" href="/resources.html#top">Skip to main content</a>
+<nav class="navbar" aria-label="Main">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -354,8 +473,8 @@
     <a href="contact.html" class="nav-cta">Start a Scoping Call</a>
   </div>
 
-  <main class="library" id="top">
-    <div class="library-bg" aria-hidden="true"><img src="images/broadwing/broadwing-eoc-s32.webp" alt="" fetchpriority="high" width="1917" height="1078" decoding="async"></div>
+  <main class="library" id="top" tabindex="-1">
+    <div class="library-bg" aria-hidden="true"><picture style="display:contents"><source type="image/avif" media="(max-width: 620px) and (orientation: portrait)" srcset="/images/site-responsive/denver-small-560.avif 560w, /images/site-responsive/denver-phone-724.avif 724w, /images/site-responsive/denver-narrow-756.avif 756w" sizes="100vw"><source type="image/avif" srcset="/images/site-responsive/s32-768.avif 768w, /images/site-responsive/s32-1280.avif 1280w, /images/site-responsive/s32-1600.avif 1600w" sizes="100vw"><img src="images/broadwing/broadwing-eoc-s32.webp" alt="" fetchpriority="high" width="1917" height="1078" decoding="async"></picture></div>
     <header class="library-hero hero-compact">
       <div class="measure">
         <div>
@@ -482,14 +601,14 @@
             <div class="map-set">
               <figure id="reference-1" data-search="Reference map" data-terms="Santa Luisa Del Mar exercise grid legend">
                 <button type="button" data-map="0" aria-label="Enlarge Full Santa Luisa Del Mar exercise reference map with grid and legend">
-                  <img src="/images/broadwing/broadwing-eoc-s16.webp" alt="Full Santa Luisa Del Mar exercise reference map with grid and legend" width="988" height="661" loading="lazy" decoding="async">
+                  <picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/s16-480.avif 480w, /images/site-responsive/s16-672.avif 672w, /images/site-responsive/s16-960.avif 960w" sizes="(max-width: 760px) 90vw, 530px"><img src="/images/broadwing/broadwing-eoc-s16.webp" alt="Full Santa Luisa Del Mar exercise reference map with grid and legend" width="988" height="661" loading="lazy" decoding="async"></picture>
                   <span><i class="ri-search-eye-line" aria-hidden="true"></i> Enlarge map</span>
                 </button>
                 <figcaption><b>Santa Luisa Del Mar</b><span>Santa Luisa Del Mar exercise reference map. Open the complete frame for its grid, legend and attribution.</span></figcaption>
               </figure>
               <figure id="reference-2" data-search="Reference map" data-terms="Santa Luisa Del Mar exercise inundation bands details">
                 <button type="button" data-map="1" aria-label="Enlarge Detail of Santa Luisa Del Mar exercise map with inundation bands and time labels">
-                  <img src="/images/broadwing/broadwing-eoc-s17.webp" alt="Detail of Santa Luisa Del Mar exercise map with inundation bands and time labels" width="1170" height="756" loading="lazy" decoding="async">
+                  <picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/s17-480.avif 480w, /images/site-responsive/s17-672.avif 672w, /images/site-responsive/s17-960.avif 960w" sizes="(max-width: 760px) 90vw, 530px"><img src="/images/broadwing/broadwing-eoc-s17.webp" alt="Detail of Santa Luisa Del Mar exercise map with inundation bands and time labels" width="1170" height="756" loading="lazy" decoding="async"></picture>
                   <span><i class="ri-search-eye-line" aria-hidden="true"></i> Enlarge map</span>
                 </button>
                 <figcaption><b>Inundation detail</b><span>Detail from the same map. Inundation bands and time labels remain in view.</span></figcaption>
@@ -606,7 +725,7 @@
             <h2>Compliance and data custody guides</h2>
             <div class="resource-grid compliance">
               <a id="custody-1" class="resource-unit" href="cloud-act-tribal-data.html" data-search="Compliance guide" data-terms="tribal sovereignty law">
-                <img width="208" height="208" alt="" src="images/icons/CLOUD-tribal-icon.webp" loading="lazy" decoding="async">
+                <img width="208" height="208" alt="" src="images/icons/CLOUD-tribal-icon.webp" srcset="images/sized/CLOUD-tribal-icon-104.webp 1x, images/icons/CLOUD-tribal-icon.webp 2x" loading="lazy" decoding="async">
                 <div>
                   <h3>CLOUD Act and Tribal Data</h3>
                   <p>18 U.S.C. § 2713 reaches tribal data on a U.S. provider's servers without tribal consent; OCAP®, CARE and the Indian Health Care Improvement Act apply.</p>
@@ -614,7 +733,7 @@
                 <i class="ri-arrow-right-line" aria-hidden="true"></i>
               </a>
               <a id="custody-2" class="resource-unit" href="hipaa-local-ai-compliance.html" data-search="Compliance guide" data-terms="HIPAA ePHI health">
-                <img width="208" height="208" alt="" src="images/icons/hipaa-ai-icon.webp" loading="lazy" decoding="async">
+                <img width="208" height="208" alt="" src="images/icons/hipaa-ai-icon.webp" srcset="images/sized/hipaa-ai-icon-104.webp 1x, images/icons/hipaa-ai-icon.webp 2x" loading="lazy" decoding="async">
                 <div>
                   <h3>HIPAA and Local AI</h3>
                   <p>Local hardware keeps ePHI off a vendor's servers, but 45 CFR § 164.312 safeguards still apply.</p>
@@ -622,7 +741,7 @@
                 <i class="ri-arrow-right-line" aria-hidden="true"></i>
               </a>
               <a id="custody-3" class="resource-unit" href="attorney-client-privilege-ai-risk.html" data-search="Compliance guide" data-terms="legal law firm attorney">
-                <img width="208" height="208" alt="" src="images/icons/attorney-client-priv-icon.webp" loading="lazy" decoding="async">
+                <img width="208" height="208" alt="" src="images/icons/attorney-client-priv-icon.webp" srcset="images/sized/attorney-client-priv-icon-104.webp 1x, images/icons/attorney-client-priv-icon.webp 2x" loading="lazy" decoding="async">
                 <div>
                   <h3>Attorney-Client Privilege and AI</h3>
                   <p>Cloud AI adds a third party to every confidentiality review under ABA Model Rule 1.6, Formal Opinions 477R and 512 and FRE 502(b); on-premises doesn't.</p>
@@ -630,7 +749,7 @@
                 <i class="ri-arrow-right-line" aria-hidden="true"></i>
               </a>
               <a id="custody-4" class="resource-unit" href="itar-cmmc-ai-infrastructure.html" data-search="Compliance guide" data-terms="defense CMMC ITAR">
-                <img width="208" height="208" alt="" src="images/icons/itarr-cmmc-ai-icon.webp" loading="lazy" decoding="async">
+                <img width="208" height="208" alt="" src="images/icons/itarr-cmmc-ai-icon.webp" srcset="images/sized/itarr-cmmc-ai-icon-104.webp 1x, images/icons/itarr-cmmc-ai-icon.webp 2x" loading="lazy" decoding="async">
                 <div>
                   <h3>ITAR/CMMC AI Infrastructure</h3>
                   <p>ITAR and DFARS 252.204-7012 don't let controlled data reach unauthorized servers, and on-premises supports NIST SP 800-171 and CMMC Level 2+ assessment.</p>
@@ -683,7 +802,7 @@
             <h2>Local infrastructure planning tools</h2>
             <div class="resource-grid planning">
               <a id="tool-1" class="resource-unit" href="on-premises-ai-cost-comparison.html" data-search="Planning tool" data-terms="cost comparison">
-                <img width="208" height="208" alt="" src="images/icons/ai-cost-comparison-icon.webp" loading="lazy" decoding="async">
+                <img width="208" height="208" alt="" src="images/icons/ai-cost-comparison-icon.webp" srcset="images/sized/ai-cost-comparison-icon-104.webp 1x, images/icons/ai-cost-comparison-icon.webp 2x" loading="lazy" decoding="async">
                 <div>
                   <h3>On-Premises AI Cost Comparison</h3>
                   <p>Cloud spend climbs with usage; run your five-year number in the worksheet and we'll set the owned side beside it.</p>
@@ -691,7 +810,7 @@
                 <i class="ri-arrow-right-line" aria-hidden="true"></i>
               </a>
               <a id="tool-2" class="resource-unit" href="air-gapped-ai-inference.html" data-search="Planning tool" data-terms="offline local network">
-                <img width="208" height="208" alt="" src="images/icons/local-ai-inference-icon.webp" loading="lazy" decoding="async">
+                <img width="208" height="208" alt="" src="images/icons/local-ai-inference-icon.webp" srcset="images/sized/local-ai-inference-icon-104.webp 1x, images/icons/local-ai-inference-icon.webp 2x" loading="lazy" decoding="async">
                 <div>
                   <h3>Air-Gapped AI Inference</h3>
                   <p>Models run pre-loaded on local GPUs, so there's no internet in the loop for SCIFs, classified networks and field work.</p>
@@ -835,11 +954,12 @@
     <div class="lightimage"><img alt=""></div>
   </dialog>
 
-  <footer class="footer au-footer">
+  <div class="site-path"><nav aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Resources &amp; FAQ</li></ol></nav></div>
+<footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/badge-240.avif 240w, /images/site-responsive/badge-420.avif 420w" sizes="234px"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></picture></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -909,8 +1029,8 @@
     </div>
   </footer>
 
-  <script defer src="js/main.min.js?v=4"></script>
-  <script defer src="js/chat-widget.min.js?v=4"></script>
+  <script defer src="js/main.min.js?v=5"></script>
+  <script defer src="js/chat-widget.min.js?v=5"></script>
   <script defer src="js/resources.js?v=1"></script>
 
 </body>

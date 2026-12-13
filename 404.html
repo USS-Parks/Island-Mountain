@@ -107,7 +107,7 @@
 
   <nav class="navbar">
     <div class="container">
-      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+      <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
       <ul class="nav-links">
         <li><a href="/index.html">Home</a></li>
         <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -157,9 +157,10 @@
   </div>
 
   <!-- Breadcrumb -->
+  <main style="display:contents">
   <div class="breadcrumb-bar" style="background:var(--secondary-dark);padding:12px 0;border-bottom:1px solid var(--tertiary-dark);">
     <div class="container" style="font-size:0.85rem;color:var(--text-muted);">
-      <a href="/index.html" style="color:var(--copper);text-decoration:none;">Home</a>
+      <a href="/index.html" style="color:var(--copper);text-decoration:underline;">Home</a>
       <span style="margin:0 8px;">/</span>
       <span>404</span>
     </div>
@@ -167,7 +168,7 @@
 
   <section class="em-service-hero">
     <div class="container">
-      <img src="/images/404-mascot.webp" alt="A weary Island Mountain badge mascot, worn out from a wrong turn" width="900" height="795" style="display:block;margin:0 auto 24px;width:auto;max-width:min(240px,58%);height:auto;" fetchpriority="high" decoding="async">
+      <picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/lost-256.avif 256w, /images/site-responsive/lost-480.avif 480w" sizes="235px"><img src="/images/404-mascot.webp" alt="A weary Island Mountain badge mascot, worn out from a wrong turn" width="900" height="795" style="display:block;margin:0 auto 24px;width:auto;max-width:min(240px,58%);height:auto;" fetchpriority="high" decoding="async"></picture>
       <span class="hero-badge">Page Not Found</span>
       <h1>404 - Page Not Found</h1>
       <p>We couldn't find that page. Choose Broadwing, Solutions or Home to get back to the work.</p>
@@ -187,12 +188,13 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="footer au-footer">
     <div class="container">
       <div class="footer-grid footer-grid--verticals">
         <div class="footer-brand">
-          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+          <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div>
           <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
           <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
           <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -202,14 +204,14 @@
           </div>
         </div>
         <div>
-          <h3>What We Do</h3>
+          <h3 aria-level="2">What We Do</h3>
           <ul class="footer-links">
             <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
             <li><a href="/forward-deployed-ai-engineering.html">Forward Deployed</a></li>
           </ul>
         </div>
         <div>
-          <h3><a href="/solutions.html">Who We Serve</a></h3>
+          <h3 aria-level="2"><a href="/solutions.html">Who We Serve</a></h3>
           <ul class="footer-links audience-footer">
             <li><a href="/government.html">Local Government</a></li>
             <li><a href="/tribal-nations.html">Tribal Nations &amp; Rancherias</a></li>
@@ -220,7 +222,7 @@
           </ul>
         </div>
         <div>
-          <h3>Company</h3>
+          <h3 aria-level="2">Company</h3>
           <ul class="footer-links">
             <li><a href="/about.html">About</a></li>
             <li><a href="/partnerships.html">Partnerships</a></li>
@@ -262,8 +264,8 @@
     </div>
   </footer>
 
-  <script defer src="/js/main.min.js?v=4"></script>
-  <script defer src="/js/chat-widget.min.js?v=4"></script>
+  <script defer src="/js/main.min.js?v=5"></script>
+  <script defer src="/js/chat-widget.min.js?v=5"></script>
 
 </body>
 </html>

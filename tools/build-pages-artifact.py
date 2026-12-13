@@ -45,6 +45,7 @@ REQUIRED_ASSETS = (
     "images/gate-standing.webp",
 )
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+BROADWING_DOWNLOAD = "broadwing-eoc/download.html"
 REFRESH_RE = re.compile(
     r'http-equiv=["\']refresh["\'][^>]*url=|url=[^>]*http-equiv=["\']refresh["\']',
     re.IGNORECASE,
@@ -98,7 +99,7 @@ class ResourceParser(HTMLParser):
             if value:
                 self.urls.append((value, name != "href"))
 
-        srcset = values.get("srcset")
+        srcset = values.get("srcset") or values.get("imagesrcset")
         if srcset:
             for candidate in srcset.split(","):
                 url = candidate.strip().split()[0] if candidate.strip() else ""
@@ -142,7 +143,10 @@ def local_path(raw_url: str, referring_file: PurePosixPath) -> PurePosixPath | N
         normalized = "index.html"
     if normalized == ".." or normalized.startswith("../"):
         raise ValueError(f"path escapes the site root: {raw_url!r} from {referring_file}")
-    if parsed.path.endswith("/"):
+    # Resolve the public URLs emitted by public_loc() back to their source files.
+    if normalized == BROADWING_DOWNLOAD.removesuffix(".html"):
+        normalized = BROADWING_DOWNLOAD
+    elif parsed.path.endswith("/") and normalized != "index.html":
         normalized = f"{normalized}/index.html"
     return PurePosixPath(normalized)
 
@@ -207,7 +211,7 @@ def public_loc(relative: PurePosixPath) -> str:
     path = relative.as_posix()
     if path == "index.html":
         path = ""
-    elif path == "broadwing-eoc/download.html":
+    elif path == BROADWING_DOWNLOAD:
         path = path.removesuffix(".html")
     return f"https://islandmountain.io/{path}"
 

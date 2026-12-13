@@ -92,12 +92,22 @@
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
+  <style>
+    .careers-page .navbar .audience-nav summary {color:var(--careers-copy)} .careers-page .navbar .audience-links a {color:#f8fafc}
+  </style>
+  <style>
+    @media screen and (max-width: 760px) {
+      html:not(:has(:target)) .career-job-section { content-visibility: auto; contain-intrinsic-block-size: auto 62rem; }
+      html:not(:has(:target)) .career-job-section:nth-child(2) { contain-intrinsic-block-size: auto 175rem; }
+      html:not(:has(:target)) .career-job-section:nth-child(3) { contain-intrinsic-block-size: auto 108rem; }
+    }
+  </style>
 </head>
 <body class="careers-page career-job-page">
 <a class="career-skip-link" href="#job-description">Skip to job description</a>
 <nav class="navbar">
   <div class="container">
-    <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288"></span><span>Island Mountain</span></a>
+    <a href="/" class="nav-logo site-identity" aria-label="Island Mountain home"><span class="site-emblem"><picture style="display:contents"><source type="image/avif" srcset="/images/night-watch/responsive/hawk-96.avif 96w, /images/night-watch/responsive/hawk-160.avif 160w, /images/night-watch/responsive/hawk-192.avif 192w, /images/night-watch/responsive/hawk-288.avif 288w" sizes="90px"><img src="/images/island-mountain-navy-hawk-nav.webp" alt="" width="288" height="288" srcset="/images/night-watch/responsive/hawk-96.webp 96w, /images/night-watch/responsive/hawk-160.webp 160w, /images/night-watch/responsive/hawk-192.webp 192w, /images/island-mountain-navy-hawk-nav.webp 288w" sizes="90px"></picture></span><span>Island Mountain</span></a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="/broadwing-eoc/download.html">Broadwing</a></li>
@@ -155,7 +165,7 @@
       <span class="career-meta-pill"><i class="ri-briefcase-line" aria-hidden="true"></i>Full-time</span>
       <span class="career-meta-pill"><i class="ri-team-line" aria-hidden="true"></i>Reports to Chief Technology Officer</span>
     </div>
-    <div class="career-job-actions"><a class="career-primary-action" href="#apply">Apply now <i class="ri-arrow-down-line" aria-hidden="true"></i></a><a class="career-secondary-action" href="careers.html"><i class="ri-arrow-left-line" aria-hidden="true"></i>All open positions</a></div>
+    <div class="career-job-actions"><a class="career-primary-action" href="/career-principal-agentic-security-governance-engineer.html#apply">Apply now <i class="ri-arrow-down-line" aria-hidden="true"></i></a><a class="career-secondary-action" href="careers.html"><i class="ri-arrow-left-line" aria-hidden="true"></i>All open positions</a></div>
   </div>
 </header>
 <main id="job-description" class="career-job-main">
@@ -207,7 +217,7 @@
     <aside class="career-job-aside" aria-label="Role summary">
       <h2>Role summary</h2>
       <dl class="career-fact-list"><div><dt>Team</dt><dd>AI Security &amp; Governance Engineering</dd></div><div><dt>Location</dt><dd>Remote/Hybrid, United States; periodic customer and production-site travel</dd></div><div><dt>Employment</dt><dd>Full-time</dd></div><div><dt>Reports to</dt><dd>Chief Technology Officer</dd></div></dl>
-      <a class="career-primary-action" href="#apply">Apply now</a>
+      <a class="career-primary-action" href="/career-principal-agentic-security-governance-engineer.html#apply">Apply now</a>
       <p class="career-aside-email">Questions or email applications: <a href="mailto:info@islandmountain.io?subject=Application%3A%20Principal%20Agentic%20Security%20%26%20Governance%20Engineer">info@islandmountain.io</a></p>
     </aside>
   </div>
@@ -251,7 +261,7 @@
   <div class="container">
     <div class="footer-grid footer-grid--verticals">
       <div class="footer-brand">
-        <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async"></div>
+        <div class="site-signature-panel"><img src="/images/island-mountain-navy-hawk-badge.webp" alt="Island Mountain" width="576" height="576" loading="lazy" decoding="async" srcset="/images/night-watch/responsive/badge-240.webp 240w, /images/night-watch/responsive/badge-480.webp 480w, /images/island-mountain-navy-hawk-badge.webp 576w" sizes="234px"></div>
         <p>Island Mountain helps emergency managers prepare their teams, exercise their plans and coordinate an activation. Use Broadwing EOC or ask us about exercise facilitation and deployment support.</p>
         <p class="mt-8"><i class="ri-phone-line icon-copper-mr"></i><a href="tel:+13414418740" class="clr-muted">1-341-441-8740</a></p>
         <p class="mt-8"><i class="ri-mail-line icon-copper-mr"></i><a href="mailto:basho@islandmountain.io" class="clr-muted">basho@islandmountain.io</a></p>
@@ -316,7 +326,7 @@
     </div>
   </div>
 </footer>
-<script defer src="js/main.min.js?v=4"></script>
-<script defer src="js/chat-widget.min.js?v=4"></script>
+<script defer src="js/main.min.js?v=5"></script>
+<script defer src="js/chat-widget.min.js?v=5"></script>
 </body>
 </html>
