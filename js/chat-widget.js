@@ -148,7 +148,6 @@
     launcher.addEventListener('click', function () { openPanel(); });
     root.appendChild(launcher);
     document.body.appendChild(root);
-    fetchVoiceConfig();
     // Stay open across page changes: if it was open on the previous page, reopen.
     if (isOpenFlag()) openPanel(true);
   }
@@ -291,6 +290,8 @@
 
   function openPanel(auto) {
     buildPanel();
+    // Voice is only available in the panel, including when a saved session reopens.
+    fetchVoiceConfig();
     launcher.classList.add('imchat-hidden');
     isOpen = true;
     setOpenFlag(true);

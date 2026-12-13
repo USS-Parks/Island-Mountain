@@ -14,8 +14,9 @@
   --view: calc(100svh - var(--nav-height));
   --space: clamp(66px, 8vw, 148px);
 }
-html { scrollbar-gutter: auto; }
-body { overflow-x: clip; }
+/* Keep the same viewport while the shared body,html reset loads. */
+html:root { scrollbar-gutter: auto; }
+:root body { overflow-x: clip; }
 main { padding-top: var(--nav-height); color: var(--paper); }
 main [id] { scroll-margin-top: var(--nav-height); }
 .hero-backdrop {
@@ -99,6 +100,10 @@ main .night-button:focus-visible { outline-color: var(--paper); }
   text-wrap: pretty;
 }
 .storm-actions { display: flex; margin-top: clamp(20px, 4vh, 40px); }
+
+/* Keep the map labels and action steady while the icon font loads. */
+.storm-actions i, .pin-tag i { flex: none; width: 1em; height: 1em; }
+.pin-road .pin-tag b { min-width: 11.2em; }
 
 /* The pin coordinates follow the 1839 x 855 image as object-fit crops it. */
 .storm-records {

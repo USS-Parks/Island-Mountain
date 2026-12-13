@@ -17,7 +17,8 @@
     }
   }
   window.addEventListener('scroll', handleNavScroll, { passive: true });
-  requestAnimationFrame(handleNavScroll);
+  // After the frame paints, so reading scrollY never forces a layout during load.
+  requestAnimationFrame(function () { setTimeout(handleNavScroll, 0); });
 
   // --- Mobile menu toggle ---
   var hamburger = document.querySelector('.hamburger');

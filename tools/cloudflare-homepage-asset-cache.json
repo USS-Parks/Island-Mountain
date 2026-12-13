@@ -1,0 +1,15 @@
+{
+  "ref": "homepage_static_browser_cache",
+  "description": "Cache homepage styles, scripts, fonts and responsive images in browsers for 30 days. Change the URL and update this list when replacing a file.",
+  "expression": "(http.host eq \"islandmountain.io\" and http.response.code in {200 304} and (http.request.uri in {\"/css/style.min.css?v=17\" \"/css/aurora.min.css?v=13\" \"/css/site-identity.css?v=4\" \"/css/home-em.css?v=11\" \"/css/site-audiences.css?v=2\" \"/js/site-audiences.js?v=1\" \"/js/home-em.js?v=2\" \"/js/main.min.js?v=5\" \"/js/chat-widget.min.js?v=5\" \"/fonts/inter-latin.woff2\" \"/fonts/space-grotesk-latin.woff2\" \"/icons/remixicon.css\" \"/icons/remixicon.woff2\"} or starts_with(http.request.uri.path, \"/images/night-watch/responsive/\")))",
+  "action": "rewrite",
+  "action_parameters": {
+    "headers": {
+      "cache-control": {
+        "operation": "set",
+        "value": "public, max-age=2592000"
+      }
+    }
+  },
+  "enabled": true
+}
