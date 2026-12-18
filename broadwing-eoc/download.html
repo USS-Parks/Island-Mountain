@@ -106,17 +106,26 @@
   .eoc-dl-size { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .eoc-dl-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--border-radius-sm); border: 1px solid rgb(224 148 92 / .5); background: rgb(224 148 92 / .08); color: var(--copper-light); font-weight: 600; font-size: .88rem; text-decoration: none; white-space: nowrap; transition: background .18s ease, border-color .18s ease, color .18s ease; }
   .eoc-dl-link:hover, .eoc-dl-link:focus-visible { background: var(--au-copper); border-color: var(--au-copper); color: #0a101b; }
-  .eoc-dl-verify { margin-top: 22px; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--border-radius); background: transparent; text-align: left; }
+  .eoc-dl-verify { margin-top: 22px; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--border-radius); background: rgb(12 22 38 / .89); text-align: left; }
   .eoc-dl-verify summary { padding: 13px 16px; color: var(--text-muted); font-size: .9rem; font-weight: 600; cursor: pointer; }
   .eoc-dl-verify summary:hover { color: var(--text-light); }
   .eoc-dl-verify[open] summary { border-bottom: 1px solid rgb(255 255 255 / .09); color: var(--text-light); }
-  .eoc-dl-verify-body { padding: 16px 18px 18px; display: grid; gap: 14px; font-size: .86rem; color: var(--text-muted); }
+  .eoc-dl-verify-body { padding: 16px 18px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow-wrap: anywhere; font-size: .86rem; color: var(--text-muted); }
   .eoc-dl-verify-item { padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / .07); }
   .eoc-dl-verify-item:last-child { padding-bottom: 0; border-bottom: 0; }
-  .eoc-dl-verify-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 5px; color: var(--text-light); font-weight: 600; }
-  .eoc-dl-verify-links { display: flex; flex-wrap: wrap; gap: 12px; font-weight: 500; font-size: .82rem; }
-  .eoc-hash { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .78rem; word-break: break-all; user-select: all; color: var(--copper-light); }
-  .eoc-code { display: block; margin: 8px 0 0; padding: 10px 12px; background: var(--au-ink); border: 1px solid var(--au-line); border-radius: var(--border-radius-sm); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .78rem; color: var(--text-light); overflow-x: auto; white-space: nowrap; }
+  .eoc-dl-verify-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; margin-bottom: 7px; color: var(--text-light); font-size: 1rem; line-height: 1.4; font-weight: 650; }
+  .eoc-dl-verify-top small { display: block; color: var(--text-muted); font-weight: 450; font-size: .82rem; line-height: 1.55; }
+  .eoc-dl-verify-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .eoc-dl-verify-links .eoc-text-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 12px; border: 1px solid rgb(245 170 53 / .34); border-radius: 7px; background: rgb(255 179 38 / .05); font-size: .875rem; font-weight: 600; text-decoration: none; }
+  .eoc-dl-verify-links .eoc-text-link:is(:hover, :focus-visible) { background: rgb(255 179 38 / .15); text-decoration: underline; }
+  @media (max-width: 670px) {
+    .eoc-dl-verify-body { padding: 14px; }
+    .eoc-dl-verify-top { grid-template-columns: minmax(0, 1fr); margin-bottom: 10px; }
+    .eoc-dl-verify-links { gap: 6px; }
+    .eoc-dl-verify-links .eoc-text-link { flex: 1 0 auto; min-height: 44px; padding: 0 6px; }
+  }
+  .eoc-hash { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .89rem; line-height: 1.55; user-select: all; color: var(--copper-light); }
+  .eoc-code { display: block; margin: 8px 0 0; padding: 10px 12px; background: var(--au-ink); border: 1px solid var(--au-line); border-radius: var(--border-radius-sm); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85rem; line-height: 1.65; color: var(--text-light); white-space: pre-wrap; overflow-wrap: anywhere; }
   .eoc-section { padding: 48px 0; }
   .eoc-intro, .eoc-section > .container {
     padding-block: clamp(18px, 2.5vw, 32px);
@@ -434,7 +443,7 @@
           <div class="eoc-dl-verify-body">
             <div class="eoc-dl-verify-item">
               <div class="eoc-dl-verify-top">
-                <span>broadwing_4.2.0_amd64.deb (2,147,579,488 bytes)</span>
+                <span>broadwing_4.2.0_amd64.deb<small> (2,147,579,488 bytes)</small></span>
                 <span class="eoc-dl-verify-links">
                   <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing_4.2.0_amd64.deb.asc">GPG .asc</a>
                   <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing_4.2.0_amd64.deb.sha256">SHA-256</a>
@@ -446,7 +455,7 @@
 
             <div class="eoc-dl-verify-item">
               <div class="eoc-dl-verify-top">
-                <span>broadwing-4.2.0-1.x86_64.rpm (2,147,402,910 bytes)</span>
+                <span>broadwing-4.2.0-1.x86_64.rpm<small> (2,147,402,910 bytes)</small></span>
                 <span class="eoc-dl-verify-links">
                   <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-4.2.0-1.x86_64.rpm.asc">GPG .asc</a>
                   <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-4.2.0-1.x86_64.rpm.sha256">SHA-256</a>
@@ -458,7 +467,7 @@
 
             <div class="eoc-dl-verify-item">
               <div class="eoc-dl-verify-top">
-                <span>Broadwing-4.2.0-x86_64.AppImage (2,147,277,150 bytes)</span>
+                <span>Broadwing-4.2.0-x86_64.AppImage<small> (2,147,277,150 bytes)</small></span>
                 <span class="eoc-dl-verify-links">
                   <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-4.2.0-x86_64.AppImage.asc">GPG .asc</a>
                   <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-4.2.0-x86_64.AppImage.sha256">SHA-256</a>
@@ -470,7 +479,7 @@
 
             <div class="eoc-dl-verify-item">
               <div class="eoc-dl-verify-top">
-                <span>Broadwing-EOC-4.2.0-android.apk (85,131,024 bytes)</span>
+                <span>Broadwing-EOC-4.2.0-android.apk<small> (85,131,024 bytes)</small></span>
                 <span class="eoc-dl-verify-links">
                   <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/Broadwing-EOC-4.2.0-android.apk.sha256">SHA-256</a>
                 </span>
@@ -480,7 +489,7 @@
             </div>
 
             <div class="eoc-dl-verify-item">
-              <div>Release signing key: <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-release-key.asc">broadwing-release-key.asc</a> (<span class="eoc-hash">FCD6 94CC 07E2 A49D 7B0A 8ED4 512E 7B95 A937 2997</span>)</div>
+              <div>Release signing key: <a class="eoc-text-link" href="https://cdn.islandmountain.io/broadwing-eoc/broadwing-release-key.asc">broadwing-release-key.asc</a><br>(<span class="eoc-hash">FCD6 94CC 07E2 A49D 7B0A 8ED4 512E 7B95 A937 2997</span>)</div>
               <code class="eoc-code">curl -fsSLO https://cdn.islandmountain.io/broadwing-eoc/broadwing-release-key.asc &amp;&amp; gpg --import broadwing-release-key.asc</code>
               <code class="eoc-code">sha256sum -c broadwing_4.2.0_amd64.deb.sha256 &amp;&amp; gpg --verify broadwing_4.2.0_amd64.deb.asc broadwing_4.2.0_amd64.deb</code>
               <code class="eoc-code">adb install -r Broadwing-EOC-4.2.0-android.apk</code>
