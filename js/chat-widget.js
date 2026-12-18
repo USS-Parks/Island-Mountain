@@ -14,6 +14,7 @@
 
   // --- Config ---------------------------------------------------------------
   var CFG = window.IM_CHAT_CONFIG || {};
+  var responsive = document.currentScript && document.currentScript.hasAttribute('data-responsive');
   var isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var API_BASE =
     CFG.apiBase ||
@@ -122,6 +123,136 @@
     '.imchat-hidden{display:none!important;}',
   ].join('');
 
+  if (responsive) CSS += [
+    '.imchat-launch{min-width:44px;min-height:44px;white-space:nowrap;}',
+    '.imchat-launch.imchat-docked{bottom:auto;top:calc(var(--nav-height,80px)/2 - 22px);left:var(--chat-left);right:auto;box-shadow:none;}',
+    '.imchat-launch.imchat-compact{padding:12px;}',
+    '.imchat-compact span{display:none;}',
+    '@media(max-width:520px){.navbar .site-identity{max-width:calc(100% - 104px);white-space:normal;}}',
+    '@media(max-width:360px){.navbar .site-identity .site-emblem{width:48px;height:48px;}}',
+    '.imchat-panel{bottom:calc(12px + var(--chat-inset,0px));right:max(16px,env(safe-area-inset-right));max-height:calc(var(--chat-height,100dvh) - 24px);}',
+    '.imchat-in{min-width:0;font-size:16px;}',
+    '@media(max-height:420px){.imchat-head,.imchat-foot{padding:8px 12px;}.imchat-msgs{padding:6px 12px;}}'
+  ].join('');
+
+  // Observe the space a full launcher would occupy, even when it is docked.
+  // Use actual text lines within that space so empty columns and artwork stay clear.
+  function positionLauncher() {
+    var brand = document.querySelector('.navbar .site-identity');
+    var menu = document.querySelector('.navbar .hamburger');
+    var links = document.querySelector('.navbar .nav-links');
+    if (!brand || !menu || !links) return;
+    var controls = 'a,button,input,textarea,select,label,summary,video[controls],[role="button"],[role="alert"]';
+    var content = controls + ',p,li,dt,dd,h1,h2,h3,h4,h5,h6,td,th,figcaption,blockquote,pre,small,span';
+    var nearby = new Set(), watched = new Set(), observer, corner, frame, held = false;
+    var viewport = window.visualViewport;
+    var range = document.createRange();
+
+    function intersects(rect) {
+      return rect.left < corner.right && rect.top < corner.bottom &&
+        rect.right > corner.left && rect.bottom > corner.top;
+    }
+    function covered(el) {
+      if (!el.isConnected || !intersects(el.getBoundingClientRect()) ||
+          getComputedStyle(el).visibility !== 'visible') return false;
+      if (el.matches(controls)) return true;
+      range.selectNodeContents(el);
+      return Array.from(range.getClientRects()).some(intersects);
+    }
+    function watch(el) {
+      if (root.contains(el)) return;
+      watched.add(el);
+      if (observer) observer.observe(el);
+    }
+    function observe(node) {
+      if (node.matches(content)) watch(node);
+      node.querySelectorAll(content).forEach(watch);
+    }
+    function update() {
+      frame = 0;
+      if (held || isOpen || !launcher.offsetWidth) return;
+      var mobile = !!menu.offsetWidth;
+      var start = brand.getBoundingClientRect().right;
+      var end = (mobile ? menu : links).getBoundingClientRect().left;
+      var compact = end - start < 204;
+      var dock = mobile || !observer || Array.from(nearby).some(covered);
+      launcher.classList.toggle('imchat-compact', dock && compact);
+      launcher.classList.toggle('imchat-docked', dock);
+      if (dock) {
+        var width = launcher.offsetWidth;
+        var left = mobile ? end - width - 8 : (start + end - width) / 2;
+        launcher.style.setProperty('--chat-left', Math.round(left) + 'px');
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function refresh() {
+      if (isOpen) return;
+      if (observer) observer.disconnect();
+      observer = null;
+      nearby.clear();
+      if (!menu.offsetWidth && window.IntersectionObserver) {
+        launcher.classList.remove('imchat-compact');
+        var right = document.documentElement.clientWidth - 20;
+        var bottom = document.documentElement.clientHeight - 20;
+        corner = {right: right, bottom: bottom, left: right - launcher.offsetWidth, top: bottom - launcher.offsetHeight};
+        observer = new IntersectionObserver(function (entries, source) {
+          if (source !== observer) return;
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) nearby.add(entry.target);
+            else nearby.delete(entry.target);
+          });
+          schedule();
+        }, {rootMargin: -corner.top + 'px -20px -20px ' + -corner.left + 'px'});
+        watched.forEach(function (el) {
+          if (el.isConnected) observer.observe(el);
+          else watched.delete(el);
+        });
+      }
+      update();
+    }
+    function panelSize() {
+      root.style.setProperty('--chat-height', viewport.height + 'px');
+      root.style.setProperty('--chat-inset', Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px');
+    }
+    if (viewport) {
+      panelSize();
+      viewport.addEventListener('resize', panelSize);
+      viewport.addEventListener('scroll', panelSize);
+    }
+    launcher.addEventListener('pointerdown', function () { held = true; });
+    function release() { if (held) { held = false; schedule(); } }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    window.addEventListener('scroll', schedule, { passive: true });
+    var resizeFrame;
+    function resized() {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(refresh);
+    }
+    window.addEventListener('resize', resized);
+    window.addEventListener('load', resized, {once: true});
+    // The home page loads the header rules in stages. Measure the final slot.
+    if (window.ResizeObserver) {
+      var sizes = new ResizeObserver(resized);
+      [brand, brand.parentElement, links, menu].forEach(function (el) { sizes.observe(el); });
+    }
+    brand.closest('.navbar').addEventListener('transitionend', schedule);
+    document.addEventListener('toggle', schedule, true);
+    if (document.fonts) document.fonts.ready.then(refresh);
+    observe(document.body);
+    new MutationObserver(function (changes) {
+      changes.forEach(function (change) {
+        change.addedNodes.forEach(function (node) {
+          if (node.nodeType === 1 && !root.contains(node)) observe(node);
+        });
+      });
+    }).observe(document.body, {childList:true, subtree:true});
+    refresh();
+    return refresh;
+  }
+
   function injectStyles() {
     if (document.getElementById('imchat-styles')) return;
     var s = document.createElement('style');
@@ -137,6 +268,7 @@
   var SEND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 
   function init() {
+    if (root) return;
     injectStyles();
     root = document.createElement('div');
     root.className = 'imchat-root' + (REDUCED ? ' imchat-reduced' : '');
@@ -148,6 +280,7 @@
     launcher.addEventListener('click', function () { openPanel(); });
     root.appendChild(launcher);
     document.body.appendChild(root);
+    if (responsive) refreshLauncher = positionLauncher();
     // Stay open across page changes: if it was open on the previous page, reopen.
     if (isOpenFlag()) openPanel(true);
   }
@@ -300,11 +433,17 @@
     if (auto !== true) track('chat_open', { page: location.pathname });
   }
 
+  var refreshLauncher;
   function closePanel() {
     isOpen = false;
     setOpenFlag(false);
     panel.classList.remove('imchat-open');
-    var done = function () { launcher.classList.remove('imchat-hidden'); try { launcher.focus(); } catch (e) {} };
+    var done = function () {
+      if (isOpen) return;
+      launcher.classList.remove('imchat-hidden');
+      if (refreshLauncher) refreshLauncher();
+      try { launcher.focus(); } catch (e) {}
+    };
     if (REDUCED) done(); else setTimeout(done, 220);
   }
 
