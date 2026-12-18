@@ -142,6 +142,7 @@
     var menu = document.querySelector('.navbar .hamburger');
     var links = document.querySelector('.navbar .nav-links');
     if (!brand || !menu || !links) return;
+    var header = brand.closest('.navbar');
     var controls = 'a,button,input,textarea,select,label,summary,video[controls],[role="button"],[role="alert"]';
     var content = controls + ',p,li,dt,dd,h1,h2,h3,h4,h5,h6,td,th,figcaption,blockquote,pre,small,span';
     var nearby = new Set(), watched = new Set(), observer, corner, frame, held = false;
@@ -181,7 +182,8 @@
       if (dock) {
         var width = launcher.offsetWidth;
         var left = mobile ? end - width - 8 : (start + end - width) / 2;
-        launcher.style.setProperty('--chat-left', Math.round(left) + 'px');
+        // Fixed offsets start inside the reserved scrollbar gutter on desktop.
+        launcher.style.setProperty('--chat-left', Math.round(left - header.getBoundingClientRect().left) + 'px');
       }
     }
     function schedule() {
@@ -194,7 +196,7 @@
       nearby.clear();
       if (!menu.offsetWidth && window.IntersectionObserver) {
         launcher.classList.remove('imchat-compact');
-        var right = document.documentElement.clientWidth - 20;
+        var right = header.getBoundingClientRect().right - 20;
         var bottom = document.documentElement.clientHeight - 20;
         corner = {right: right, bottom: bottom, left: right - launcher.offsetWidth, top: bottom - launcher.offsetHeight};
         observer = new IntersectionObserver(function (entries, source) {
@@ -204,7 +206,7 @@
             else nearby.delete(entry.target);
           });
           schedule();
-        }, {rootMargin: -corner.top + 'px -20px -20px ' + -corner.left + 'px'});
+        }, {rootMargin: -corner.top + 'px -20px -20px ' + (20 + launcher.offsetWidth - document.documentElement.clientWidth) + 'px'});
         watched.forEach(function (el) {
           if (el.isConnected) observer.observe(el);
           else watched.delete(el);
@@ -238,7 +240,7 @@
       var sizes = new ResizeObserver(resized);
       [brand, brand.parentElement, links, menu].forEach(function (el) { sizes.observe(el); });
     }
-    brand.closest('.navbar').addEventListener('transitionend', schedule);
+    header.addEventListener('transitionend', schedule);
     document.addEventListener('toggle', schedule, true);
     if (document.fonts) document.fonts.ready.then(refresh);
     observe(document.body);
