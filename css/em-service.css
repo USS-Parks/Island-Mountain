@@ -50,19 +50,26 @@
 .em-resource-section .risk-card h3 { font-size: 1.2rem; margin-bottom: 0.5em; }
 :is(.em-resource-section, .faq-aurora .au-section)[id] { scroll-margin-top: calc(var(--nav-height) + 16px); }
 
+/* About */
+.about-page { scrollbar-gutter: auto; }
 .about-team-hero {
   position: relative;
   isolation: isolate;
-  padding-bottom: clamp(48px, 9vw, 128px);
+  padding-block: calc(var(--nav-height) + clamp(24px, 7svh, 80px)) clamp(36px, 8svh, 96px);
 }
 .about-team-map {
   position: absolute;
   z-index: -1;
   inset: 0;
+  overflow: hidden;
+}
+.about-team-map img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 65% 43%;
+  /* Keep the map's captured controls outside the backdrop. */
+  transform: scale(1.06);
 }
 .about-team-hero::after {
   position: absolute;
@@ -73,15 +80,70 @@
 }
 .about-team-intro {
   display: grid;
-  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-  max-width: 42rem;
-  padding: clamp(20px, 4vw, 36px);
+  grid-template-columns: 32% minmax(0, 1fr);
+  grid-template-areas: "portrait heading" "portrait bio";
+  gap: 20px clamp(28px, 3.5vw, 48px);
+  max-width: 65rem;
+  margin-inline: auto;
+  padding: clamp(24px, 3vw, 36px);
+  border-color: color-mix(in srgb, var(--slate-300) 24%, transparent);
+  border-radius: var(--border-radius-lg);
+  background: color-mix(in srgb, var(--primary-dark) 92%, transparent);
+  box-shadow: 0 16px 44px var(--hero-shade);
+  backdrop-filter: blur(12px);
 }
-.about-team-intro img { width: 100%; height: auto; border-radius: var(--border-radius-sm); }
-.about-team-intro h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
-.about-team-intro .about-team-role { font-weight: 650; color: var(--copper-light); margin: 4px 0 16px; }
+.about-team-portrait { grid-area: portrait; align-self: center; }
+.about-team-portrait img { width: 100%; height: auto; border-radius: var(--border-radius); }
+.about-team-heading { grid-area: heading; align-self: end; }
+.about-team-heading h1 { font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.1; }
+.about-team-role {
+  margin: 6px 0 0;
+  color: var(--copper-light);
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.about-team-bio { grid-area: bio; align-self: start; line-height: 1.6; }
+.about-team-bio p { text-wrap: pretty; }
+.about-team-bio .btn { margin-top: 4px; text-decoration: none; }
+
+.about-page .section { padding-block: clamp(40px, 5vw, 72px); }
+.about-page .section-header { margin-bottom: clamp(20px, 2.5vw, 32px); }
+.about-page .section-header > :last-child,
+.about-page .section p:last-child { margin-bottom: 0; }
+.about-page .section h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); text-wrap: balance; }
+.about-page .risk-card h4 { justify-content: center; text-align: center; text-wrap: balance; }
+
+@media (max-width: 54rem) {
+  .about-team-hero { padding-block: calc(var(--nav-height) + 28px) 36px; }
+  .about-team-intro {
+    grid-template-columns: min(23vw, 8rem) minmax(0, 1fr);
+    grid-template-areas: "portrait heading" "bio bio";
+    gap: 20px clamp(12px, 4vw, 24px);
+    padding: clamp(16px, 5vw, 28px);
+    font-size: clamp(1rem, 2.5vw, 1.125rem);
+  }
+  .about-team-heading { align-self: center; }
+  .about-team-heading h1 { font-size: clamp(1.5rem, 8vw, 2.5rem); }
+  .about-team-bio .btn { padding: 12px 20px; }
+  .about-page .section .risk-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* Dock chat beside the menu so it can't cover the bio or demo link. */
+  .about-page .imchat-launch {
+    top: calc(var(--nav-height) / 2 - 22px);
+    right: 80px;
+    bottom: auto;
+    box-shadow: none;
+  }
+}
+@media (max-width: 32.5rem) {
+  .about-page .imchat-launch { right: 68px; padding: 12px; }
+  .about-page .imchat-launch span { display: none; }
+  .about-page .site-identity { max-width: calc(100% - 104px); white-space: normal; }
+}
+@media (max-width: 22.5rem) {
+  .about-page .site-identity .site-emblem { width: 48px; height: 48px; }
+}
 
 .faq-aurora .faq-topics a {
   background: var(--primary-dark);
@@ -96,13 +158,6 @@
 .faq-aurora .faq-item h3 { padding-inline: clamp(16px, 4vw, 26px); }
 .faq-aurora #broadwing-questions .card h3 { margin: 0 0 12px; }
 .faq-aurora #broadwing-questions .card p:last-child { margin-bottom: 0; }
-@media (max-width: 760px) {
-  .about-team-hero { padding-top: calc(var(--nav-height) + 9rem); }
-  .about-team-map { height: 24rem; object-position: center 40%; }
-  .about-team-hero::after { height: 24rem; }
-  .about-team-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .about-team-intro img { width: min(6.5rem, 100%); }
-}
 
 body:has(> .em-fixed-backdrop) { isolation: isolate; }
 .em-fixed-backdrop {

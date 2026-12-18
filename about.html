@@ -206,7 +206,7 @@
 
 
   <link rel="stylesheet" href="/css/site-identity.css?v=4">
-  <link rel="stylesheet" href="/css/em-service.css?v=4">
+  <link rel="stylesheet" href="/css/em-service.css?v=5">
   <link rel="stylesheet" href="/css/site-audiences.css?v=2">
   <script defer src="/js/site-audiences.js?v=1"></script>
   <style>
@@ -216,7 +216,7 @@
     .site-path{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem 2rem;padding:1rem max(5vw,calc((100% - 1280px)/2));background:#0e192c;color:#ccd9e8;font:500 .9rem/1.6 Inter,system-ui,sans-serif;border-bottom:1px solid #263a53}.site-path ol{padding:0;margin:0;list-style:none;display:flex;flex-wrap:wrap;gap:.3em .75em}.site-path li+li:before{content:"";display:inline-block;width:.42em;height:.42em;border:solid #91a6bd;border-width:1px 1px 0 0;transform:translateY(-.07em) rotate(45deg);margin-right:.85em}.site-path a{color:#fff;text-decoration:underline;text-decoration-color:#94a9be;text-underline-offset:.23em}.site-path a:hover,.site-path a:focus-visible,.site-path .path-topic{color:#ffc24b}
   </style>
 </head>
-<body>
+<body class="about-page">
 
 
   <!-- Hero background photo -->
@@ -275,13 +275,18 @@
 
   <main style="display:contents">
   <section class="em-service-hero about-team-hero" id="main-content" tabindex="-1">
-    <picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/reservoir-736.avif 736w, /images/site-responsive/reservoir-1360.avif 1360w" sizes="100vw"><img class="about-team-map" src="/images/about-horsetooth-reservoir.webp" srcset="/images/about-horsetooth-reservoir-960.webp 960w, /images/about-horsetooth-reservoir.webp 1917w" sizes="100vw" width="1917" height="1078" alt="Broadwing terrain view of Horsetooth Reservoir, Colorado" fetchpriority="high" decoding="async"></picture>
+    <picture class="about-team-map"><source type="image/avif" srcset="/images/site-responsive/reservoir-736.avif 736w, /images/site-responsive/reservoir-1360.avif 1360w" sizes="100vw"><img src="/images/about-horsetooth-reservoir.webp" srcset="/images/about-horsetooth-reservoir-960.webp 960w, /images/about-horsetooth-reservoir.webp 1917w" sizes="100vw" width="1917" height="1078" alt="Broadwing terrain view of Horsetooth Reservoir, Colorado" fetchpriority="high" decoding="async"></picture>
     <div class="container">
       <div class="em-service-choice about-team-intro">
-        <picture style="display:contents"><source type="image/avif" srcset="/images/site-responsive/founder-384.avif 384w, /images/site-responsive/founder-640.avif 640w, /images/site-responsive/founder-960.avif 960w" sizes="(max-width: 680px) 82vw, 420px"><img src="/images/founder-basho.webp" alt="Basho Parks, founder of Island Mountain" width="1122" height="1402" decoding="async"></picture>
-        <div>
+        <picture class="about-team-portrait">
+          <source type="image/avif" srcset="/images/site-responsive/founder-384.avif 384w, /images/site-responsive/founder-640.avif 640w, /images/site-responsive/founder-960.avif 960w" sizes="(max-width: 54rem) min(23vw, 8rem), min(28vw, 19.5rem)">
+          <img src="/images/founder-basho.webp" alt="Basho Parks, founder of Island Mountain" width="1122" height="1402" decoding="async">
+        </picture>
+        <header class="about-team-heading">
           <h1>Basho Parks</h1>
           <p class="about-team-role">Founder and product development lead</p>
+        </header>
+        <div class="about-team-bio">
           <p>Basho founded Island Mountain and serves the Yurok Tribe as an Emergency Manager. His work spans emergency planning, project management, cybersecurity, technical writing, grant writing and local AI deployments.</p>
           <p>He leads Broadwing development and works with the teams who’ll brief the incident, pass the reports and take the next shift.</p>
           <a href="/contact.html" class="btn btn-primary">Arrange a team demo</a>
