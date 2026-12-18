@@ -249,6 +249,9 @@
   <script defer src="/js/site-audiences.js?v=1"></script>
   <style>
     .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
+    @media (max-width: 36rem) {
+      .article-body .backup-command { display: block; padding: 12px 10px; margin: 8px 0; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
@@ -346,7 +349,7 @@
 <li>Under Models in Admin Settings there's an access list on every model naming who can reach it, so restrict models after the accounts exist; restrict first and the new hire sees nothing.</li>
 <li>Set Admin Settings, then System, then Conversation Retention to 365 days for law firms holding litigation-hold capability, 180 for medical practices, 90 for IT support; where conversations carry protected health information, HIPAA means the database's encrypted at rest and you can name every person who reaches the admin panel.</li>
 <li>Give the server a static IP and a hostname like <code>ai.yourfirm.local</code> in internal DNS; it doesn't go on the internet, not even for the consultant who asked nicely, so remote staff come in over a VPN.</li>
-<li>Run a nightly cron job that backs the SQLite database up to encrypted local storage, keep 30 days of dailies, and don't sync them to S3, Google Drive, or Dropbox; you've got hardware in the building to keep this data off cloud platforms, and syncing the backups hands it all back.<br><code>sqlite3 /root/ollama/web/conversations.db ".backup /mnt/nas/backup/conversations-$(date +\%Y\%m\%d).db"</code></li>
+<li>Run a nightly cron job that backs the SQLite database up to encrypted local storage, keep 30 days of dailies, and don't sync them to S3, Google Drive, or Dropbox; you've got hardware in the building to keep this data off cloud platforms, and syncing the backups hands it all back.<br><code class="backup-command">sqlite3 /root/ollama/web/conversations.db ".backup /mnt/nas/backup/conversations-$(date +\%Y\%m\%d).db"</code></li>
 </ol>
 
 <p>Which model each person reaches is the one step I won't prescribe from a blog post; it's a Discovery finding, learned by shadowing the people who run the workflow, so for HIPAA, FERPA, or SOC 2 obligations, <a href="../contact.html">reach us</a> and we'll map the access with you on site.</p>
