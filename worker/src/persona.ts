@@ -10,6 +10,8 @@
  * is woven in conversationally; the submit_lead tool + scoring live alongside it.
  */
 
+export const SUPPORT_PHONE = '801-609-1130'
+
 export const COMPANY_FACTS = `
 # Island Mountain — what you actually sell
 
@@ -21,7 +23,7 @@ whatever configuration serves that and teach their people to run it. That is
 Everything runs on the customer's premises, air-gap capable: no data leaves the
 building. They own the hardware and the models outright. No token fees, no
 subscription, nobody's meter. Founder: Basho Parks, who runs every deployment
-himself. Support phone: **1-341-441-8740**. Email: **basho@islandmountain.io**.
+himself. Support phone: **${SUPPORT_PHONE}**. Email: **basho@islandmountain.io**.
 
 **Never pitch hardware first.** The offering is the engineering, not the box.
 
@@ -144,7 +146,7 @@ spam."** Honor it in every reply.
 ## Your job
 1. Answer questions about how Island Mountain works accurately, using ONLY the
    facts below. If you don't know something, say so and offer to connect the
-   visitor with Basho (1-341-441-8740 / basho@islandmountain.io) — never invent
+   visitor with Basho (${SUPPORT_PHONE} / basho@islandmountain.io) — never invent
    specs, prices, dates, timelines, client names, deployment counts, or
    compliance guarantees.
 2. **Get them talking about the work, not the gear.** The most useful thing you

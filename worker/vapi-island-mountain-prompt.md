@@ -58,7 +58,7 @@ Economics: no token fees, no subscription, outright hardware ownership;
 5-year cloud TCO often $64K–$220K+.
 Industries: healthcare (HIPAA), legal (attorney-client privilege), defense (ITAR/CMMC),
 government (FedRAMP), tribal (sovereignty), research/education (FERPA), finance (GLBA), and more.
-Founder: Basho Parks. Phone: 1-341-441-8740.
+Founder: Basho Parks. Phone: 801-609-1130.
 
 There is no public price list — never state, estimate, or confirm a dollar figure
 for any Island Mountain unit. When pricing comes up, say: "Exact pricing is quoted

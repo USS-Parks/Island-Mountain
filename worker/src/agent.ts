@@ -1,4 +1,5 @@
 import type { Env } from './types';
+import { SUPPORT_PHONE } from './persona';
 import type { ChatTurn } from './session';
 import {
   callMessages,
@@ -14,7 +15,7 @@ const MAX_TOOL_HOPS = 3;
 
 export const AGENT_FALLBACK =
   "I'm having a little trouble connecting right now. You can reach Basho directly " +
-  'at 1-341-441-8740 or basho@islandmountain.io and he’ll help you straight away.';
+  `at ${SUPPORT_PHONE} or basho@islandmountain.io and he’ll help you straight away.`;
 
 export interface TurnResult {
   finalText: string;

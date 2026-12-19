@@ -100,8 +100,8 @@ def _cta_html(item: ManifestItem) -> str:
             ),
             (
                 '        <p class="bio-note-sm"><i class="ri-phone-line '
-                'icon-copper-mr-sm"></i>Call <a href="tel:+13414418740" '
-                'class="copper-semibold">(341) 441-8740</a> or reach us at '
+                'icon-copper-mr-sm"></i>Call <a href="tel:+18016091130" '
+                'class="copper-semibold">801-609-1130</a> or reach us at '
                 '<a href="mailto:basho@islandmountain.io" '
                 'class="copper-semibold">info@islandmountain.io</a></p>'
             ),

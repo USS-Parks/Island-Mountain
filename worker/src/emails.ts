@@ -1,4 +1,5 @@
 import { esc } from './integrations/resend'
+import { SUPPORT_PHONE } from './persona'
 import type { LeadFields, ScoreResult } from './qualifier'
 import type { LeadContext } from './lead-processor'
 
@@ -82,7 +83,7 @@ export function docsEmail(fields: LeadFields): { subject: string; html: string }
         <li><a href="https://islandmountain.io/faq.html">Frequently asked questions</a></li>
       </ul>
       <p>When you're ready to talk specifics, just reply to this email or call
-      <strong>1-341-441-8740</strong> and Basho will help directly.</p>
+      <strong>${SUPPORT_PHONE}</strong> and Basho will help directly.</p>
       <p style="color:#64748b;font-size:13px">— Island Mountain</p>
     </div>`
   return { subject, html }
@@ -216,7 +217,7 @@ export function worksheetEmail(
       brief with the statute citations.</p>
       <p>When you want the exact number for your build, it is one conversation:
       <a href="https://islandmountain.io/contact.html">book a scoping call</a> or call
-      <strong>1-341-441-8740</strong>. No pressure, no follow-up spam.</p>
+      <strong>${SUPPORT_PHONE}</strong>. No pressure, no follow-up spam.</p>
       <p style="color:#64748b;font-size:13px">— Basho Parks, Island Mountain · hand-built in California</p>
     </div>`
   return { subject, html }
@@ -241,7 +242,7 @@ export function slotEmail(name: string, calLink?: string): { subject: string; ht
         <li>If the timing is not right, say so and I release the slot. No questions, no follow-up spam.</li>
       </ul>
       ${scheduleLine}
-      <p>Direct line: <strong>1-341-441-8740</strong> — you are talking to the person who
+      <p>Direct line: <strong>${SUPPORT_PHONE}</strong> — you are talking to the person who
       runs the deployment.</p>
       <p style="color:#64748b;font-size:13px">— Basho Parks, Island Mountain · built in California</p>
     </div>`

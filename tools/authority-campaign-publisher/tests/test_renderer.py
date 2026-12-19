@@ -42,6 +42,7 @@ def test_f1_f3_f6_f8_golden_render_is_stable(
     second = render_article(item, template_path)
 
     assert first.html == second.html
+    assert first.html.count(b'href="tel:+18016091130"') == 3
     assert hashlib.sha256(first.html).hexdigest() == GOLDEN_SHA256[campaign_id]
 
 
@@ -93,8 +94,8 @@ def test_hashtags_are_separate_and_copy_is_html_escaped(manifest, template_path:
 
 
 GOLDEN_SHA256 = {
-    "p03": "5617fdc23e1866c26a181cf8b2d1483c0bd357732836f7f7cdcfb39f966e1bb8",
-    "p06": "ec723a3c220009e424b9474ab2cd6962e79a3fe9b35b19fdc4a702a24d6b2fb4",
-    "p07": "444c328cc312146ac8731ac9b2fd46ec2144d6c34399e241f9a5a9a9b4cd3f66",
-    "p08": "b9bdf9ade11c23d76d3e54be088ff1d57074b565b0ba0a18a0a15244824150db",
+    "p03": "12b58dfa20fcf2d3f0f6b437690dbba34bc901451b64cfe11a4ec3c8f43342cf",
+    "p06": "c93aefdd29975c1e87b74cc7339680c49d3c771d69ab93e93c8bdfeef5aa59be",
+    "p07": "6d98e9bcda84362dfdffd766704fed7e16eecbdcf167ac81408af8863a8644c2",
+    "p08": "dd661f59911573712f2c6cfc8a26d8f5ab29930b10b82bbdce06228190d9bf1a",
 }

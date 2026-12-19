@@ -25,7 +25,8 @@ def test_extracted_template_preserves_canonical_shell(repository_root: Path) -> 
     assert "googletagmanager.com/gtag/js?id=G-R674E394D4" in template
     assert '<nav class="navbar">' in template
     assert '<footer class="footer au-footer">' in template
-    assert '../../../css/style.min.css?v=16' in template
+    assert '../../../css/style.min.css?v=17' in template
+    assert template.count('href="tel:+18016091130"') == 2
     assert '../../../css/blog.css?v=4' in template
     assert '../../../js/chat-widget.min.js?v=4' in template
     assert '"@type": "BlogPosting"' in template
