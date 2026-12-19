@@ -33,7 +33,10 @@ async function extract() {
             // Leave the archive entries hidden from the start. Otherwise the
             // browser lays out dozens of extra posts before home-em.css arrives.
             const archive = selector.includes('.night-notes') && rule.style.display === 'none';
-            if (archive || (selector && document.querySelector(selector))) text += rule.cssText;
+            // The shared emblem rule also absolutely positions the footer badge.
+            // Its containing block must ship with it, even outside the header sample.
+            const badge = selector === '.site-signature-panel';
+            if (archive || badge || (selector && document.querySelector(selector))) text += rule.cssText;
           }
         }
         return text;
