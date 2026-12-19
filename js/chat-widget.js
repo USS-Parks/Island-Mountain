@@ -112,7 +112,7 @@
     '.imchat-send:disabled{opacity:.5;cursor:not-allowed;}',
     '.imchat-send:focus-visible{outline:3px solid #fff;outline-offset:1px;}',
     '.imchat-send svg{width:18px;height:18px;}',
-    '.imchat-note{margin:8px 2px 0;font-size:11px;color:var(--mut);text-align:center;}',
+    '.imchat-note{margin:8px 2px 0;font-size:11px;color:var(--mut);text-align:center;}.imchat-note a{color:inherit;white-space:nowrap;}',
     '.imchat-voice{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-bottom:8px;padding:9px 12px;border-radius:12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--c);background:transparent;border:1px solid var(--bd);}',
     '.imchat-voice:hover{border-color:var(--c);}',
     '.imchat-voice:focus-visible{outline:2px solid var(--c);}',
@@ -203,7 +203,7 @@
           '<textarea class="imchat-in" rows="1" placeholder="Ask about the work…" aria-label="Type your message"></textarea>' +
           '<button class="imchat-send" type="button" aria-label="Send message">' + SEND_ICON + '</button>' +
         '</div>' +
-        '<p class="imchat-note">Answers from Island Mountain’s AI. For anything urgent: 1-341-441-8740</p>' +
+        '<p class="imchat-note">Answers from Island Mountain’s AI. <a href="tel:+18016091130">Call 801-609-1130</a> or <a href="sms:+18016091130">text us</a>.</p>' +
       '</div>';
     root.appendChild(panel);
     msgsEl = panel.querySelector('.imchat-msgs');
@@ -310,7 +310,7 @@
       vapi.start(VOICE.vapiAssistantId);
     }).catch(function () {
       btn.textContent = '🎙️ Talk to an AI specialist';
-      addBot('I couldn’t start the voice call. Please call 1-341-441-8740 instead.');
+      addBot('I couldn’t start the voice call. Please call 801-609-1130 instead.');
     });
   }
 
@@ -474,7 +474,7 @@
   }
 
   function fallbackText() {
-    return "I'm having a little trouble connecting right now. You can reach Basho directly at 1-341-441-8740 or basho@islandmountain.io.";
+    return "I'm having a little trouble connecting right now. You can reach Basho directly at 801-609-1130 or basho@islandmountain.io.";
   }
 
   // Public API: let on-page CTAs open the chat (e.g. contact.html bot-lead button).
