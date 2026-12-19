@@ -5,7 +5,7 @@ import { insertLead, findLead, type LeadRow } from './integrations/d1';
 import { appendToSheet } from './integrations/sheets';
 import { sendEmail } from './integrations/resend';
 import { ga4Event, attributionParams } from './integrations/ga4';
-import { alertEmail, docsEmail } from './emails';
+import { alertEmail, docsEmail, contactAlert, contactReceipt } from './emails';
 
 export interface ProcessedLead {
   id: string;
@@ -13,6 +13,7 @@ export interface ProcessedLead {
   recommendedAction: ScoreResult['recommendedAction'];
   persisted: boolean;
   emailed: boolean;
+  confirmed?: boolean;
   tracked: boolean;
   duplicate: boolean;
 }
@@ -55,6 +56,8 @@ export async function processLead(
   const existing = email ? await findLead(env, ctx.sessionId, email) : null;
   const id = existing?.id ?? crypto.randomUUID();
   const clientId = ctx.sessionId;
+  const action = scored.recommendedAction;
+  const isContact = action === 'demo' || action === 'callback';
 
   const row: LeadRow = {
     id,
@@ -94,6 +97,12 @@ export async function processLead(
   const persistedSheet = await appendToSheet(env, sheetRow(row, scored));
   const persisted = persistedD1 || persistedSheet;
 
+  // A storage failure is retryable. Do not send a receipt, count a conversion or cache it.
+  if (isContact && !persisted) {
+    return { id, score: scored.score, recommendedAction: action, persisted, emailed: false,
+      confirmed: false, tracked: false, duplicate: false };
+  }
+
   // GA4 conversion event.
   const tracked = await ga4Event(
     env,
@@ -104,8 +113,7 @@ export async function processLead(
       source: ctx.source,
       organization: fields.organization ?? '',
       tier_interest: fields.system_interest ?? '',
-      currency: 'USD',
-      value: estimatedValue(scored.score),
+      ...(isContact ? {} : { currency: 'USD', value: estimatedValue(scored.score) }),
       ...attributionParams(ctx.meta),
     },
     clientId,
@@ -113,7 +121,15 @@ export async function processLead(
 
   // Route: hot/scoping → alert Basho; researching/docs → docs to the lead.
   let emailed = false;
-  if (scored.score === 'hot' || scored.recommendedAction === 'scoping_call') {
+  let confirmed = false;
+  if (isContact) {
+    const alert = contactAlert(fields, ctx.source);
+    [emailed, confirmed] = await Promise.all([
+      sendEmail(env, { ...alert, to: env.ALERT_EMAIL, replyTo: fields.email }),
+      email ? sendEmail(env, { ...contactReceipt(fields.name!, action), to: email, replyTo: env.ALERT_EMAIL })
+            : Promise.resolve(false),
+    ]);
+  } else if (scored.score === 'hot' || scored.recommendedAction === 'scoping_call') {
     const { subject, html } = alertEmail(fields, scored, ctx, id);
     emailed = await sendEmail(env, {
       to: env.ALERT_EMAIL,
@@ -132,6 +148,7 @@ export async function processLead(
     recommendedAction: scored.recommendedAction,
     persisted,
     emailed,
+    confirmed,
     tracked,
     duplicate: false,
   };
@@ -139,7 +156,7 @@ export async function processLead(
   await env.SESSIONS.put(dedupeKey, JSON.stringify(result), { expirationTtl: DEDUPE_TTL }).catch(() => {});
   console.log(
     `[lead ${id}] score=${scored.score} action=${scored.recommendedAction} ` +
-      `persisted=${persisted} emailed=${emailed} tracked=${tracked} source=${ctx.source}`,
+      `persisted=${persisted} emailed=${emailed} confirmed=${confirmed} tracked=${tracked} source=${ctx.source}`,
   );
   return result;
 }

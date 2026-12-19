@@ -23,7 +23,7 @@
 
   // --- Tracking -------------------------------------------------------------
   // Standard funnel events: chat_open, chat_first_message (client) +
-  // qualify_started, generate_lead, schedule_call, voice_session (server-side MP).
+  // qualify_started, generate_lead, voice_session (server-side MP).
   function track(event, params) {
     try {
       if (typeof window.gtag === 'function') {
@@ -54,28 +54,28 @@
   var META = captureMeta();
 
   // --- Session id (per tab) -------------------------------------------------
-  function getSessionId() { try { return sessionStorage.getItem('im_chat_sid') || ''; } catch (e) { return ''; } }
-  function setSessionId(id) { try { sessionStorage.setItem('im_chat_sid', id); } catch (e) {} }
+  function getSessionId() { try { return sessionStorage.getItem('bw_chat_sid') || ''; } catch (e) { return ''; } }
+  function setSessionId(id) { try { sessionStorage.setItem('bw_chat_sid', id); } catch (e) {} }
 
   // --- Visible conversation log (persists across same-tab page navigations) --
   var MAX_LOG = 60;
   function loadLog() {
-    try { return JSON.parse(sessionStorage.getItem('im_chat_log') || '[]') || []; } catch (e) { return []; }
+    try { return JSON.parse(sessionStorage.getItem('bw_chat_log') || '[]') || []; } catch (e) { return []; }
   }
   function saveLog() {
     try {
       if (chatLog.length > MAX_LOG) chatLog = chatLog.slice(-MAX_LOG);
-      sessionStorage.setItem('im_chat_log', JSON.stringify(chatLog));
+      sessionStorage.setItem('bw_chat_log', JSON.stringify(chatLog));
     } catch (e) {}
   }
   function logMsg(who, text) { chatLog.push({ who: who, text: text }); saveLog(); }
   var chatLog = loadLog();
 
-  var GREETING = 'Hi, I’m Island Mountain’s automated chat. What’s your team working on: an exercise, an activation, or getting ready for one?';
+  var GREETING = 'Sorry there’s an AI in the middle. I’m here to screen out bots and NPCs so you can reach Basho. How can I help?';
 
   // Remember whether the panel is open, so it stays open across page changes.
-  function setOpenFlag(v) { try { sessionStorage.setItem('im_chat_open', v ? '1' : '0'); } catch (e) {} }
-  function isOpenFlag() { try { return sessionStorage.getItem('im_chat_open') === '1'; } catch (e) { return false; } }
+  function setOpenFlag(v) { try { sessionStorage.setItem('bw_chat_open', v ? '1' : '0'); } catch (e) {} }
+  function isOpenFlag() { try { return sessionStorage.getItem('bw_chat_open') === '1'; } catch (e) { return false; } }
 
   // --- Styles ---------------------------------------------------------------
   var CSS = [
@@ -117,9 +117,10 @@
     '.imchat-voice:hover{border-color:var(--c);}',
     '.imchat-voice:focus-visible{outline:2px solid var(--c);}',
     '.imchat-voice[data-state="incall"]{color:#22c55e;border-color:#22c55e;}',
-    '.imchat-book{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;color:#0f172a;background:linear-gradient(135deg,var(--c),var(--cd));box-shadow:0 4px 14px rgba(245,158,11,.3);}',
-    '.imchat-book:hover{filter:brightness(1.05);}',
-    '.imchat-book:focus-visible{outline:3px solid #fff;outline-offset:2px;}',
+    '.imchat-actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0;}',
+    '.imchat-actions button,.imchat-actions a{font:600 14px/1.3 Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:9px 12px;text-decoration:none;text-align:left;border-radius:12px;color:#ffc05c;background:var(--bg2);border:1px solid #d68a22;}',
+    '.imchat-actions :is(button,a):hover{background:#fbb034;color:#0f172a;}.imchat-actions :focus-visible{outline:2px solid #fff;outline-offset:2px;}',
+    '.imchat-msgs>*{flex-shrink:0;}.imchat-note a{text-decoration:underline;text-underline-offset:2px;}',
     '.imchat-hidden{display:none!important;}',
   ].join('');
 
@@ -193,17 +194,17 @@
     panel.innerHTML =
       '<div class="imchat-head">' +
         '<span class="imchat-dot" aria-hidden="true"></span>' +
-        '<div><h3>Island Mountain</h3><p>Automated emergency management chat</p></div>' +
+        '<div><h3>Island Mountain</h3><p>Broadwing EOC · AI assistant</p></div>' +
         '<button class="imchat-x" type="button" aria-label="Close chat">&times;</button>' +
       '</div>' +
       '<div class="imchat-msgs" role="log" aria-live="polite" aria-atomic="false"></div>' +
       '<div class="imchat-foot">' +
         voiceButtonHtml() +
         '<div class="imchat-inrow">' +
-          '<textarea class="imchat-in" rows="1" placeholder="Ask about the work…" aria-label="Type your message"></textarea>' +
+          '<textarea class="imchat-in" rows="1" placeholder="Ask about Broadwing…" aria-label="Type your message"></textarea>' +
           '<button class="imchat-send" type="button" aria-label="Send message">' + SEND_ICON + '</button>' +
         '</div>' +
-        '<p class="imchat-note">Answers from Island Mountain’s AI. <a href="tel:+18016091130">Call 801-609-1130</a> or <a href="sms:+18016091130">text us</a>.</p>' +
+        '<p class="imchat-note"><a href="tel:+18016091130">Call Basho</a> · <a href="sms:+18016091130">Text Basho</a> · 801-609-1130</p>' +
       '</div>';
     root.appendChild(panel);
     msgsEl = panel.querySelector('.imchat-msgs');
@@ -227,6 +228,7 @@
       addMsg(GREETING, 'bot');
       logMsg('bot', GREETING);
     }
+    showActions(restoredAction());
     // Reconcile with the server's stored conversation; this recovers a reply
     // that finished server-side after the visitor changed pages mid-response.
     syncHistory();
@@ -244,6 +246,7 @@
       chatLog.push({ who: who, text: m.content });
     });
     saveLog();
+    showActions(restoredAction());
     scrollDown();
   }
   function syncHistory() {
@@ -285,7 +288,7 @@
   }
   function voiceButtonHtml() {
     if (!VOICE || (!VOICE.phone && !(VOICE.vapiPublicKey && VOICE.vapiAssistantId))) return '';
-    return '<button class="imchat-voice" type="button" aria-label="Talk to an AI specialist by voice">🎙️ Talk to an AI specialist</button>';
+    return '<button class="imchat-voice" type="button" aria-label="Use the Broadwing AI voice assistant">Use AI voice</button>';
   }
   var vapi = null;
   function wireVoiceButton(p) {
@@ -297,19 +300,20 @@
     });
   }
   function startWebCall(btn) {
-    if (vapi) { try { vapi.stop(); } catch (e) {} vapi = null; btn.textContent = '🎙️ Talk to an AI specialist'; btn.removeAttribute('data-state'); return; }
+    if (vapi) { try { vapi.stop(); } catch (e) {} vapi = null; btn.textContent = 'Use AI voice'; btn.removeAttribute('data-state'); return; }
     btn.textContent = 'Connecting…';
-    addBot('Connecting you to our AI voice specialist. This call is handled by an AI assistant. Please don’t share anything you wouldn’t put in writing.');
+    addBot('Connecting to the Broadwing EOC AI assistant. To reach Basho directly, use Call Basho or Text Basho below.');
     track('voice_session', { mode: 'web' });
     import('https://esm.sh/@vapi-ai/web@2').then(function (mod) {
       var Vapi = mod.default || mod;
       vapi = new Vapi(VOICE.vapiPublicKey);
       vapi.on('call-start', function () { btn.textContent = '● In call, tap to end'; btn.setAttribute('data-state', 'incall'); });
-      vapi.on('call-end', function () { btn.textContent = '🎙️ Talk to an AI specialist'; btn.removeAttribute('data-state'); vapi = null; });
-      vapi.on('error', function () { btn.textContent = '🎙️ Talk to an AI specialist'; btn.removeAttribute('data-state'); addBot(fallbackText()); vapi = null; });
-      vapi.start(VOICE.vapiAssistantId);
+      vapi.on('call-end', function () { btn.textContent = 'Use AI voice'; btn.removeAttribute('data-state'); vapi = null; });
+      vapi.on('error', function () { btn.textContent = 'Use AI voice'; btn.removeAttribute('data-state'); addBot(fallbackText()); vapi = null; });
+      return vapi.start(VOICE.vapiAssistantId);
     }).catch(function () {
-      btn.textContent = '🎙️ Talk to an AI specialist';
+      vapi = null;
+      btn.textContent = 'Use AI voice';
       addBot('I couldn’t start the voice call. Please call 801-609-1130 instead.');
     });
   }
@@ -332,7 +336,10 @@
     }
     setOpenFlag(true);
     panel.classList.add('imchat-open');
-    setTimeout(function () { try { inputEl.focus(); } catch (e) {} }, REDUCED ? 0 : 220);
+    // Let phone visitors see the handoff choices before the keyboard comes up.
+    if (!window.matchMedia('(pointer: coarse)').matches) {
+      setTimeout(function () { if (isOpen) inputEl.focus({ preventScroll: true }); }, REDUCED ? 0 : 220);
+    }
     if (auto !== true) track('chat_open', { page: location.pathname });
   }
 
@@ -364,18 +371,74 @@
   function addBot(t) { return addMsg(t, 'bot'); }
   function scrollDown() { msgsEl.scrollTop = msgsEl.scrollHeight; }
 
-  var bookingShown = false;
-  function addBooking(url) {
-    if (bookingShown || !url) return;
-    bookingShown = true;
-    var a = document.createElement('a');
-    a.className = 'imchat-book';
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = '📅 Book a scoping call';
-    a.addEventListener('click', function () { track('booking_offer_click', { page: location.pathname }); });
-    msgsEl.appendChild(a);
+  function restoredAction() {
+    var last = chatLog[chatLog.length - 1];
+    if (last && last.who === 'bot') {
+      if (/^You can call or text Basho/.test(last.text)) return 'direct';
+      if (/^Basho can walk you through/.test(last.text)) return 'demo';
+      if (/^We don’t accept automated pitches/.test(last.text)) return 'none';
+    }
+    return 'both';
+  }
+  // Only render local, known actions. The assistant never supplies a destination.
+  function showActions(mode) {
+    var old = msgsEl.querySelector('.imchat-actions');
+    if (old) old.remove();
+    if (mode === 'none') return;
+    var group = document.createElement('div');
+    group.className = 'imchat-actions';
+    function choose(label, path) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.addEventListener('click', function () {
+        if (busy) return;
+        inputEl.value = path;
+        send();
+      });
+      group.appendChild(button);
+    }
+    function link(label, href, prefill) {
+      var a = document.createElement('a');
+      a.href = href;
+      a.textContent = label;
+      a.addEventListener('click', function (event) {
+        if (href.indexOf('/contact.html') === 0) {
+          if (prefill) {
+            try {
+              sessionStorage.setItem('bw_contact_once', JSON.stringify({ value: prefill, intent: mode === 'demo' ? 'demo' : 'callback', ts: Date.now() }));
+            } catch (e) {}
+            // Reload even when the visitor is already on the matching form.
+            if (location.pathname === '/contact.html') {
+              event.preventDefault();
+              history.replaceState(null, '', url);
+              location.reload();
+            }
+          }
+          closePanel();
+        }
+      });
+      group.appendChild(a);
+    }
+    function formLink(isDemo) {
+      var url = isDemo ? '/contact.html#demo' : '/contact.html#callback';
+      link(isDemo ? 'Request a demo' : 'Request a callback', url);
+      var pattern = isDemo ? /[^\s<>@,]+@[^\s<>@,]+\.[a-z]{2,}/i : /\+?\d[\d ().-]{6,}\d/;
+      var earlier = chatLog.slice().reverse().find(function (m) { return m.who === 'user' && pattern.test(m.text); });
+      if (earlier) link(isDemo ? 'Use my email on the form' : 'Use my number on the form', url, earlier.text.match(pattern)[0]);
+    }
+    if (mode === 'direct') {
+      link('Call Basho', 'tel:+18016091130');
+      link('Text Basho', 'sms:+18016091130');
+      formLink(false);
+    } else if (mode === 'demo') {
+      formLink(true);
+      choose('Talk to Basho', 'Talk to Basho');
+    } else {
+      choose('Talk to Basho', 'Talk to Basho');
+      choose('Request a Broadwing EOC demo', 'Request a Broadwing EOC demo');
+    }
+    msgsEl.appendChild(group);
     scrollDown();
   }
 
@@ -395,6 +458,7 @@
     if (!text) return;
     inputEl.value = '';
     autoGrow();
+    showActions('none');
     addMsg(text, 'user');
     logMsg('user', text);
     if (!firstMessageSent) { firstMessageSent = true; track('chat_first_message', { page: location.pathname }); }
@@ -431,7 +495,7 @@
             if (d.sessionId) setSessionId(d.sessionId);
             ensureBubble().textContent = d.reply || fallbackText();
             scrollDown();
-            if (d.booking && d.booking.url) addBooking(d.booking.url);
+            ensureBubble().dataset.action = d.action || 'both';
           });
         }
         return readSSE(res, ensureBubble);
@@ -444,7 +508,8 @@
         if (typing && typing.parentNode) typing.remove();
         if (bubble && bubble.textContent) logMsg('bot', bubble.textContent);
         busy = false; sendBtn.disabled = false;
-        try { inputEl.focus(); } catch (e) {}
+        showActions(bubble && bubble.dataset.action);
+        if (isOpen && !window.matchMedia('(pointer: coarse)').matches) inputEl.focus({ preventScroll: true });
       });
   }
 
@@ -465,7 +530,7 @@
           try { evt = JSON.parse(line.slice(5).trim()); } catch (e) { return; }
           if (evt.type === 'meta' && evt.sessionId) setSessionId(evt.sessionId);
           else if (evt.type === 'text') { ensureBubble().textContent += evt.text; scrollDown(); }
-          else if (evt.type === 'done' && evt.booking && evt.booking.url) addBooking(evt.booking.url);
+          else if (evt.type === 'done') ensureBubble().dataset.action = evt.action || 'both';
         });
         return pump();
       });
@@ -477,7 +542,7 @@
     return "I'm having a little trouble connecting right now. You can reach Basho directly at 801-609-1130 or basho@islandmountain.io.";
   }
 
-  // Public API: let on-page CTAs open the chat (e.g. contact.html bot-lead button).
+  // Public API: let on-page CTAs open the chat.
   window.imChatOpen = function () { if (!root) init(); openPanel(); };
 
   // --- Deferred init: never block first paint --------------------------------
@@ -509,7 +574,7 @@
 })();
 
 // First-touch campaign attribution: persist utm_* from the entry URL for 90 days
-// so the worksheet and build-slot forms can attribute a later conversion to the
+// so the worksheet and contact forms can attribute a later conversion to the
 // post that brought the reader in (utm_content=pNN). First touch wins.
 (function () {
   try {

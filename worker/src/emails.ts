@@ -74,14 +74,8 @@ export function docsEmail(fields: LeadFields): { subject: string; html: string }
   const html = `
     <div style="font-family:system-ui,Arial,sans-serif;max-width:600px;color:#0f172a">
       <p>Hi ${esc(fields.name || 'there')},</p>
-      <p>Thanks for your interest in Island Mountain's forward-deployed AI work. As requested,
-      here are the resources to explore at your own pace — no pressure, no spam:</p>
-      <ul style="line-height:1.8">
-        <li><a href="https://islandmountain.io/forward-deployed-ai-engineering.html">How a deployment runs</a></li>
-        <li><a href="https://islandmountain.io/sovereign-cost-worksheet.html">Cost worksheet — your 5-year cloud number</a></li>
-        <li><a href="https://islandmountain.io/resources.html">Compliance &amp; regulatory briefs</a></li>
-        <li><a href="https://islandmountain.io/faq.html">Frequently asked questions</a></li>
-      </ul>
+      <p>Explore <a href="https://islandmountain.io/broadwing-eoc/download.html#watch-broadwing">Broadwing EOC</a> or
+      <a href="https://islandmountain.io/contact.html#demo">request a team demo with Basho</a>.</p>
       <p>When you're ready to talk specifics, just reply to this email or call
       <strong>${SUPPORT_PHONE}</strong> and Basho will help directly.</p>
       <p style="color:#64748b;font-size:13px">— Island Mountain</p>
@@ -90,7 +84,7 @@ export function docsEmail(fields: LeadFields): { subject: string; html: string }
 }
 
 // ---------------------------------------------------------------------------
-// Cost worksheet + build-slot emails (the two capture paths).
+// The standalone worksheet has its own receipt.
 // The comparison figures below are PRIVATE: they travel only in email,
 // never in site HTML — the public posture is quote-based with no price list,
 // no named SKUs, no product lines. Every build is scoped after Discovery.
@@ -216,35 +210,36 @@ export function worksheetEmail(
       <p>For your sector: <a href="${brief.url}">${esc(brief.label)}</a> — the direct-answer
       brief with the statute citations.</p>
       <p>When you want the exact number for your build, it is one conversation:
-      <a href="https://islandmountain.io/contact.html">book a scoping call</a> or call
+      <a href="https://islandmountain.io/contact.html">talk to Basho</a> or call
       <strong>${SUPPORT_PHONE}</strong>. No pressure, no follow-up spam.</p>
       <p style="color:#64748b;font-size:13px">— Basho Parks, Island Mountain · hand-built in California</p>
     </div>`
   return { subject, html }
 }
 
-/** Build-slot claim confirmation to the claimant (the 90-day quote lock). */
-export function slotEmail(name: string, calLink?: string): { subject: string; html: string } {
-  const subject = 'Your build slot is held — here is what happens next'
-  const scheduleLine = calLink
-    ? `<p>Want to skip the phone tag? <a href="${esc(calLink)}">Grab a scoping call time directly</a>.</p>`
-    : ''
-  const html = `
-    <div style="font-family:system-ui,Arial,sans-serif;max-width:600px;color:#0f172a">
-      <p>Hi ${esc(name)},</p>
-      <p>Your claim is in, and your place in the queue is held. I run every deployment
-      myself, one at a time — a slot is how I keep that honest.</p>
-      <p><strong>What it costs you: nothing. What it commits you to: nothing.</strong></p>
-      <p>Here is what happens next:</p>
-      <ul style="line-height:1.8">
-        <li>I will reach out within one business day to scope the work — the workflow that hurts, who owns it, headcount, compliance posture.</li>
-        <li>You get a written quote scoped to it, and that quote is <strong>locked for 90 days</strong> — GPU market be damned.</li>
-        <li>If the timing is not right, say so and I release the slot. No questions, no follow-up spam.</li>
-      </ul>
-      ${scheduleLine}
-      <p>Direct line: <strong>${SUPPORT_PHONE}</strong> — you are talking to the person who
-      runs the deployment.</p>
-      <p style="color:#64748b;font-size:13px">— Basho Parks, Island Mountain · built in California</p>
-    </div>`
+/** The two Broadwing requests go straight to Basho. Never interpolate unescaped visitor text. */
+export function contactAlert(fields: LeadFields, source: string) {
+  const demo = !fields.phone
+  const action = demo ? 'Arrange a Broadwing EOC demo' : 'Call back about Broadwing EOC'
+  const subject = `${action} · ${fields.name}`
+  const details = demo
+    ? `<p>Email <a href="mailto:${esc(fields.email)}">${esc(fields.email)}</a> to arrange a time.</p>
+       ${fields.use_case ? `<p>What they want to see<br>${esc(fields.use_case)}</p>` : ''}`
+    : `<p>Call <a href="tel:${fields.phone!.replace(/[^+\d]/g, '')}">${esc(fields.phone)}</a>.</p>
+       ${fields.timeline ? `<p>Good time to call<br>${esc(fields.timeline)}</p>` : ''}`
+  const html = `<h2>${action}</h2><p>${esc(fields.name)} · ${esc(source)}</p>${details}`
+  return { subject, html }
+}
+
+export function contactReceipt(name: string, intent: 'demo' | 'callback') {
+  const demo = intent === 'demo'
+  const subject = demo ? 'Your Broadwing EOC demo request' : 'Your request for a call from Basho'
+  const body = demo
+    ? 'Thanks for asking to see Broadwing EOC. I’ll email you to work out a time. If there’s a scenario your team wants to walk through, you can reply with it.'
+    : 'I got your message. I’ll call the number you left. If there’s a better time to reach you, reply and let me know.'
+  const html = `<div style="font-family:system-ui,Arial,sans-serif;max-width:560px;line-height:1.55;color:#0f172a">
+    <p>Hi ${esc(name.split(/\s+/)[0])},</p><p>${body}</p>
+    <p>You can also <a href="tel:+18016091130">call</a> or <a href="sms:+18016091130">text</a> me at ${SUPPORT_PHONE}.</p>
+    <p>Basho Parks<br>Island Mountain</p></div>`
   return { subject, html }
 }

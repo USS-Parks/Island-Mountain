@@ -9,7 +9,7 @@
  * immersion is the part of a deployment that can't be swapped out.
  */
 
-/** Mirrors the contact.html form fields. All optional — the model fills what it learns. */
+/** Shared record fields for contact, worksheet and historical leads. */
 export interface LeadFields {
   name?: string
   email?: string
@@ -39,7 +39,7 @@ export interface LeadFields {
 }
 
 export type Score = 'hot' | 'warm' | 'cold'
-export type RecommendedAction = 'scoping_call' | 'send_docs' | 'followup'
+export type RecommendedAction = 'demo' | 'callback' | 'scoping_call' | 'send_docs' | 'followup'
 
 export interface ScoreResult {
   score: Score

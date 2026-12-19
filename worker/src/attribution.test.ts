@@ -3,7 +3,7 @@ import test from 'node:test';
 import worker from './index.ts';
 import type { Env } from './types.ts';
 
-// Fake KV + D1: just enough surface for the worksheet/slot routes. Captures
+// Fake KV + D1: just enough surface for the worksheet/contact routes. Captures
 // the leads INSERT so the tests can assert attribution lands in bound values.
 function fakeEnv() {
   const inserts: { sql: string; args: unknown[] }[] = [];
@@ -80,16 +80,17 @@ test('worksheet requests persist first-touch UTM into the lead row', async () =>
   assert.equal(boundValue(inserts[0], 'landing_page'), '/blog/example.html?utm_content=ptest');
 });
 
-test('slot claims persist first-touch UTM into the lead row', async () => {
+test('Broadwing demo requests persist first-touch UTM into the lead row', async () => {
   const { env, inserts } = fakeEnv();
   const res = await worker.fetch(
-    new Request(`${base}/api/slot`, {
+    new Request(`${base}/api/contact`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
         name: 'Test Reader',
         email: 'claim@example.com',
-        workload: 'document drafting',
+        intent: 'demo',
+        scenario: 'Shift change',
         utm_source: 'linkedin',
         utm_campaign: 'authority-2026',
         utm_content: 'p07',

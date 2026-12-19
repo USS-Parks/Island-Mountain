@@ -1,0 +1,70 @@
+{
+  "firstMessage": "Island Mountain. Sorry an AI picked up. I’m here to keep robocalls, bots and NPCs off Basho’s line. Would you like to speak with Basho or request a Broadwing EOC demo?",
+  "firstMessageInterruptionsEnabled": true,
+  "endCallMessage": "",
+  "voicemailMessage": "",
+  "tools": [
+    {
+      "type": "transferCall",
+      "destinations": [
+        {
+          "type": "number",
+          "number": "+18016091130",
+          "message": "Of course. I’ll put you through now."
+        }
+      ]
+    },
+    {
+      "type": "endCall"
+    },
+    {
+      "type": "function",
+      "async": false,
+      "function": {
+        "name": "request_broadwing_contact",
+        "description": "Submit one explicitly confirmed request from a person. Never submit a pitch, transfer, silence, caller ID or inferred request.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "string",
+              "enum": [
+                "demo",
+                "callback"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "description": "Name given by the caller."
+            },
+            "email": {
+              "type": "string",
+              "description": "Confirmed demo email. For callbacks only if a confirmation email was explicitly requested."
+            },
+            "scenario": {
+              "type": "string",
+              "description": "Demo scenario only if volunteered."
+            },
+            "phone": {
+              "type": "string",
+              "description": "Required for callbacks, in digits, with country code if given."
+            },
+            "good_time": {
+              "type": "string",
+              "description": "Preferred callback time and time zone if volunteered."
+            },
+            "confirmed": {
+              "type": "boolean",
+              "description": "True only after the person affirms the read-back."
+            }
+          },
+          "required": [
+            "intent",
+            "name",
+            "confirmed"
+          ]
+        }
+      }
+    }
+  ]
+}

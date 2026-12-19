@@ -1,6 +1,5 @@
 import type { Env } from '../types';
 import { jsonResponse, corsHeaders } from '../cors';
-import { buildSystemPrompt } from '../persona';
 import {
   loadSession,
   newSession,
@@ -10,8 +9,6 @@ import {
   type SessionMeta,
 } from '../session';
 import { runTurn } from '../agent';
-import type { LeadContext } from '../lead-processor';
-import { buildBookingUrl } from '../booking';
 import { ga4Event, attributionParams } from '../integrations/ga4';
 import { enforceLimits, degradeMessage, verifyTurnstile } from '../ratelimit';
 
@@ -19,21 +16,6 @@ interface ChatRequestBody {
   sessionId?: string;
   message?: string;
   meta?: SessionMeta;
-}
-
-/** Sonnet for routine turns; escalate to Opus for complex/high-stakes ones (D4). */
-function pickModel(env: Env, message: string, historyLen: number): string {
-  const text = message.toLowerCase();
-  const complexSignals = [
-    'pinnacle', 'citadel', 'custom', 'scoping', 'quote', 'compliance', 'hipaa',
-    'itar', 'cmmc', 'dfars', 'fedramp', 'tco', 'compare', 'versus', ' vs ',
-    'architecture', 'procurement', 'budget', 'rfp', 'sovereignty',
-  ];
-  const isComplex =
-    message.length > 600 ||
-    historyLen >= 12 ||
-    complexSignals.some((s) => text.includes(s));
-  return isComplex ? env.CHAT_MODEL_ESCALATION : env.CHAT_MODEL_ROUTINE;
 }
 
 export async function handleChat(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -85,21 +67,12 @@ export async function handleChat(request: Request, env: Env, ctx: ExecutionConte
     await ga4Event(env, 'qualify_started', { source: 'chat', ...attributionParams(session.meta) }, sessionId);
   }
 
-  const model = pickModel(env, clipped, session.messages.length);
-  const system = buildSystemPrompt();
-  const leadCtx: LeadContext = {
-    sessionId,
-    meta: session.meta,
-    source: 'chat',
-    transcript: session.messages,
-  };
-
   // Run the turn + persist as one unit kept alive by waitUntil, so the reply
   // finishes and is saved to KV even if the visitor navigates away mid-response.
   // The next page then loads it via GET /api/history.
   const sess = session;
   const turnPromise = (async () => {
-    const t = await runTurn(env, model, system, contextMessages(sess), leadCtx);
+    const t = await runTurn(env, contextMessages(sess));
     sess.messages.push({ role: 'assistant', content: t.finalText });
     await saveSession(env, sess);
     return t;
@@ -107,26 +80,15 @@ export async function handleChat(request: Request, env: Env, ctx: ExecutionConte
   ctx.waitUntil(turnPromise);
   const turn = await turnPromise;
 
-  // Offer a booking when the qualifier recommends a scoping call.
-  let booking: { url: string } | undefined;
-  if (turn.lead && turn.lead.scored.recommendedAction === 'scoping_call') {
-    const url = buildBookingUrl(env, turn.lead.fields, sessionId, turn.lead.processed.id);
-    if (url) booking = { url };
-  }
-
-  const lead = turn.lead
-    ? { score: turn.lead.scored.score, action: turn.lead.scored.recommendedAction }
-    : undefined;
-
   const wantsStream = (request.headers.get('Accept') || '').includes('text/event-stream');
   if (wantsStream) {
-    return streamReply(origin, env, sessionId, turn, lead, booking);
+    return streamReply(origin, env, sessionId, turn);
   }
 
   return jsonResponse(
     {
       success: true,
-      data: { sessionId, reply: turn.finalText, model, fallback: turn.fallback || undefined, lead, booking },
+      data: { sessionId, reply: turn.finalText, action: turn.action, fallback: turn.fallback || undefined },
     },
     200,
     origin,
@@ -134,19 +96,11 @@ export async function handleChat(request: Request, env: Env, ctx: ExecutionConte
   );
 }
 
-/**
- * Server-streamed SSE. The tool-use agent loop runs to completion first (so
- * qualification works identically to the JSON path), then the final reply is
- * chunked to the widget for a progressive render. (Token-level model streaming
- * is a future enhancement; this keeps a single, correct code path for v1.)
- */
 function streamReply(
   origin: string | null,
   env: Env,
   sessionId: string,
   turn: Awaited<ReturnType<typeof runTurn>>,
-  lead: { score: string; action: string } | undefined,
-  booking: { url: string } | undefined,
 ): Response {
   const encoder = new TextEncoder();
   const sseHeaders = {
@@ -166,7 +120,7 @@ function streamReply(
       for (const w of words) {
         if (w.length) send({ type: 'text', text: w });
       }
-      send({ type: 'done', fallback: turn.fallback || undefined, lead, booking });
+      send({ type: 'done', fallback: turn.fallback || undefined, action: turn.action });
       controller.close();
     },
   });

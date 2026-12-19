@@ -16,7 +16,7 @@ import { handleBookingWebhook } from './routes/booking'
 import { handleStats } from './routes/stats'
 import { handleHistory } from './routes/history'
 import { handleWorksheet } from './routes/worksheet'
-import { handleSlot } from './routes/slot'
+import { handleContact } from './routes/contact'
 import { handleWatchstander } from './routes/watchstander'
 import { runBrief } from './brief-run'
 import { handleBriefPreview, handleBriefRun } from './routes/brief'
@@ -39,7 +39,7 @@ const ROUTES: Route[] = [
   { method: 'GET', path: '/api/history', handler: handleHistory, access: 'browser' },
   { method: 'POST', path: '/api/chat', handler: handleChat, access: 'browser' },
   { method: 'POST', path: '/api/worksheet', handler: handleWorksheet, access: 'browser' },
-  { method: 'POST', path: '/api/slot', handler: handleSlot, access: 'browser' },
+  { method: 'POST', path: '/api/contact', handler: handleContact, access: 'browser' },
   { method: 'POST', path: '/api/voice-webhook', handler: handleVoiceWebhook, access: 'webhook' },
   {
     method: 'POST',
