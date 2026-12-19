@@ -77,9 +77,9 @@
   function setOpenFlag(v) { try { sessionStorage.setItem('im_chat_open', v ? '1' : '0'); } catch (e) {} }
   function isOpenFlag() { try { return sessionStorage.getItem('im_chat_open') === '1'; } catch (e) { return false; } }
 
-  // --- Styles (scoped under .imchat-root) -----------------------------------
+  // --- Styles ---------------------------------------------------------------
   var CSS = [
-    '.imchat-root{--c:var(--copper,#f59e0b);--cd:var(--copper-deep,#d97706);--bg:var(--primary-dark,#0f172a);--bg2:var(--secondary-dark,#1e293b);--bd:rgba(148,163,184,.18);--tx:var(--text-light,#f1f5f9);--mut:var(--text-muted,#94a3b8);font-family:inherit;}',
+    '.imchat-root,.imchat-slot{--c:var(--copper,#f59e0b);--cd:var(--copper-deep,#d97706);--bg:var(--primary-dark,#0f172a);--bg2:var(--secondary-dark,#1e293b);--bd:rgba(148,163,184,.18);--tx:var(--text-light,#f1f5f9);--mut:var(--text-muted,#94a3b8);font-family:inherit;}',
     '.imchat-launch{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:12px 18px;border:none;border-radius:999px;cursor:pointer;color:#0f172a;font-weight:700;font-size:15px;background:linear-gradient(135deg,var(--c),var(--cd));box-shadow:0 6px 20px rgba(245,158,11,.35);transition:transform .2s ease,box-shadow .2s ease;}',
     '.imchat-launch:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,158,11,.45);}',
     '.imchat-launch:focus-visible{outline:3px solid #fff;outline-offset:2px;}',
@@ -124,10 +124,11 @@
   ].join('');
 
   if (responsive) CSS += [
-    '.imchat-launch{min-width:44px;min-height:44px;white-space:nowrap;}',
-    '.imchat-launch.imchat-docked{bottom:auto;top:calc(var(--nav-height,80px)/2 - 22px);left:var(--chat-left);right:auto;box-shadow:none;}',
-    '.imchat-launch.imchat-compact{padding:12px;}',
-    '.imchat-compact span{display:none;}',
+    '.imchat-slot{display:flex;flex:1;align-items:center;justify-content:center;container:imchat / inline-size;}',
+    '.imchat-slot .imchat-launch{position:static;z-index:auto;min-width:44px;min-height:44px;white-space:nowrap;padding:12px;box-shadow:none;transform:none;}',
+    '.imchat-slot .imchat-launch span{display:none;}',
+    '@container imchat (min-width:204px){.imchat-slot .imchat-launch{padding:12px 18px;}.imchat-slot .imchat-launch span{display:inline;}}',
+    '@media(max-width:1320px){.imchat-slot{justify-content:flex-end;padding-right:8px;}body:has(.mobile-sidebar.open) .imchat-slot{visibility:hidden;}}',
     '@media(max-width:520px){.navbar .site-identity{max-width:calc(100% - 104px);white-space:normal;}}',
     '@media(max-width:360px){.navbar .site-identity .site-emblem{width:48px;height:48px;}}',
     '.imchat-panel{bottom:calc(12px + var(--chat-inset,0px));right:max(16px,env(safe-area-inset-right));max-height:calc(var(--chat-height,100dvh) - 24px);}',
@@ -135,124 +136,11 @@
     '@media(max-height:420px){.imchat-head,.imchat-foot{padding:8px 12px;}.imchat-msgs{padding:6px 12px;}}'
   ].join('');
 
-  // Observe the space a full launcher would occupy, even when it is docked.
-  // Use actual text lines within that space so empty columns and artwork stay clear.
-  function positionLauncher() {
-    var brand = document.querySelector('.navbar .site-identity');
-    var menu = document.querySelector('.navbar .hamburger');
-    var links = document.querySelector('.navbar .nav-links');
-    if (!brand || !menu || !links) return;
-    var header = brand.closest('.navbar');
-    var controls = 'a,button,input,textarea,select,label,summary,video[controls],[role="button"],[role="alert"]';
-    var content = controls + ',p,li,dt,dd,h1,h2,h3,h4,h5,h6,td,th,figcaption,blockquote,pre,small,span';
-    var nearby = new Set(), watched = new Set(), observer, corner, frame, held = false;
-    var viewport = window.visualViewport;
-    var range = document.createRange();
-
-    function intersects(rect) {
-      return rect.left < corner.right && rect.top < corner.bottom &&
-        rect.right > corner.left && rect.bottom > corner.top;
-    }
-    function covered(el) {
-      if (!el.isConnected || !intersects(el.getBoundingClientRect()) ||
-          getComputedStyle(el).visibility !== 'visible') return false;
-      if (el.matches(controls)) return true;
-      range.selectNodeContents(el);
-      return Array.from(range.getClientRects()).some(intersects);
-    }
-    function watch(el) {
-      if (root.contains(el)) return;
-      watched.add(el);
-      if (observer) observer.observe(el);
-    }
-    function observe(node) {
-      if (node.matches(content)) watch(node);
-      node.querySelectorAll(content).forEach(watch);
-    }
-    function update() {
-      frame = 0;
-      if (held || isOpen || !launcher.offsetWidth) return;
-      var mobile = !!menu.offsetWidth;
-      var start = brand.getBoundingClientRect().right;
-      var end = (mobile ? menu : links).getBoundingClientRect().left;
-      var compact = end - start < 204;
-      var dock = mobile || !observer || Array.from(nearby).some(covered);
-      launcher.classList.toggle('imchat-compact', dock && compact);
-      launcher.classList.toggle('imchat-docked', dock);
-      if (dock) {
-        var width = launcher.offsetWidth;
-        var left = mobile ? end - width - 8 : (start + end - width) / 2;
-        // Fixed offsets start inside the reserved scrollbar gutter on desktop.
-        launcher.style.setProperty('--chat-left', Math.round(left - header.getBoundingClientRect().left) + 'px');
-      }
-    }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-    function refresh() {
-      if (isOpen) return;
-      if (observer) observer.disconnect();
-      observer = null;
-      nearby.clear();
-      if (!menu.offsetWidth && window.IntersectionObserver) {
-        launcher.classList.remove('imchat-compact');
-        var right = header.getBoundingClientRect().right - 20;
-        var bottom = document.documentElement.clientHeight - 20;
-        corner = {right: right, bottom: bottom, left: right - launcher.offsetWidth, top: bottom - launcher.offsetHeight};
-        observer = new IntersectionObserver(function (entries, source) {
-          if (source !== observer) return;
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) nearby.add(entry.target);
-            else nearby.delete(entry.target);
-          });
-          schedule();
-        }, {rootMargin: -corner.top + 'px -20px -20px ' + (20 + launcher.offsetWidth - document.documentElement.clientWidth) + 'px'});
-        watched.forEach(function (el) {
-          if (el.isConnected) observer.observe(el);
-          else watched.delete(el);
-        });
-      }
-      update();
-    }
-    function panelSize() {
-      root.style.setProperty('--chat-height', viewport.height + 'px');
-      root.style.setProperty('--chat-inset', Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px');
-    }
-    if (viewport) {
-      panelSize();
-      viewport.addEventListener('resize', panelSize);
-      viewport.addEventListener('scroll', panelSize);
-    }
-    launcher.addEventListener('pointerdown', function () { held = true; });
-    function release() { if (held) { held = false; schedule(); } }
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', release);
-    window.addEventListener('scroll', schedule, { passive: true });
-    var resizeFrame;
-    function resized() {
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(refresh);
-    }
-    window.addEventListener('resize', resized);
-    window.addEventListener('load', resized, {once: true});
-    // The home page loads the header rules in stages. Measure the final slot.
-    if (window.ResizeObserver) {
-      var sizes = new ResizeObserver(resized);
-      [brand, brand.parentElement, links, menu].forEach(function (el) { sizes.observe(el); });
-    }
-    header.addEventListener('transitionend', schedule);
-    document.addEventListener('toggle', schedule, true);
-    if (document.fonts) document.fonts.ready.then(refresh);
-    observe(document.body);
-    new MutationObserver(function (changes) {
-      changes.forEach(function (change) {
-        change.addedNodes.forEach(function (node) {
-          if (node.nodeType === 1 && !root.contains(node)) observe(node);
-        });
-      });
-    }).observe(document.body, {childList:true, subtree:true});
-    refresh();
-    return refresh;
+  // Keep the open panel above the on-screen keyboard.
+  var viewport = responsive && window.visualViewport;
+  function fitPanel() {
+    root.style.setProperty('--chat-height', viewport.height + 'px');
+    root.style.setProperty('--chat-inset', Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + 'px');
   }
 
   function injectStyles() {
@@ -280,9 +168,17 @@
     launcher.setAttribute('aria-label', 'Open Island Mountain automated chat');
     launcher.innerHTML = CHAT_ICON + '<span>Automated chat</span>';
     launcher.addEventListener('click', function () { openPanel(); });
-    root.appendChild(launcher);
+    // The button stays in the navbar. Keep the fixed panel outside its blur filter.
+    var brand = responsive && document.querySelector('.navbar .site-identity');
+    if (brand) {
+      var slot = document.createElement('div');
+      slot.className = 'imchat-slot';
+      slot.appendChild(launcher);
+      brand.after(slot);
+    } else {
+      root.appendChild(launcher);
+    }
     document.body.appendChild(root);
-    if (responsive) refreshLauncher = positionLauncher();
     // Stay open across page changes: if it was open on the previous page, reopen.
     if (isOpenFlag()) openPanel(true);
   }
@@ -429,21 +325,28 @@
     fetchVoiceConfig();
     launcher.classList.add('imchat-hidden');
     isOpen = true;
+    if (viewport) {
+      fitPanel();
+      viewport.addEventListener('resize', fitPanel);
+      viewport.addEventListener('scroll', fitPanel);
+    }
     setOpenFlag(true);
     panel.classList.add('imchat-open');
     setTimeout(function () { try { inputEl.focus(); } catch (e) {} }, REDUCED ? 0 : 220);
     if (auto !== true) track('chat_open', { page: location.pathname });
   }
 
-  var refreshLauncher;
   function closePanel() {
     isOpen = false;
+    if (viewport) {
+      viewport.removeEventListener('resize', fitPanel);
+      viewport.removeEventListener('scroll', fitPanel);
+    }
     setOpenFlag(false);
     panel.classList.remove('imchat-open');
     var done = function () {
       if (isOpen) return;
       launcher.classList.remove('imchat-hidden');
-      if (refreshLauncher) refreshLauncher();
       try { launcher.focus(); } catch (e) {}
     };
     if (REDUCED) done(); else setTimeout(done, 220);
