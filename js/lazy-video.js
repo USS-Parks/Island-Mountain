@@ -10,6 +10,10 @@
 
   // Start the featured film once after its poster has had a chance to paint.
   if (featured && !reduced && !saveData) {
+    // A smooth jump to a later section briefly passes the film on page load.
+    // Wait for it to leave view and return before fetching the full video.
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    var skipFirstView = target && (featured.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
     var startFilm = function () {
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
@@ -21,13 +25,17 @@
     };
     if ('IntersectionObserver' in window) {
       var featureObserver = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) {
-          featureObserver.disconnect();
-          startFilm();
+        var latest = entries[entries.length - 1];
+        if (!latest.isIntersecting || latest.intersectionRatio < 0.15) {
+          skipFirstView = false;
+          return;
         }
+        if (skipFirstView) return;
+        featureObserver.disconnect();
+        startFilm();
       }, { threshold: 0.15 });
       featureObserver.observe(featured);
-    } else {
+    } else if (!skipFirstView) {
       startFilm();
     }
   }

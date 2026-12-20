@@ -158,9 +158,12 @@
     display: block; width: min(100%, 1920px); height: auto; aspect-ratio: 16 / 9;
     margin-inline: auto; background: var(--au-ink); object-fit: contain;
   }
+  /* Keep the native control layer anchored while the player fades its controls. */
+  .eoc-feature video::-webkit-media-controls-enclosure {
+    position: absolute; inset: 0; height: 100%;
+  }
   @media (max-width: 1024px) {
-    html:has(.page-broadwing) { scrollbar-gutter: auto; }
-    .eoc-feature video { width: 100vw; margin-inline: calc((100% - 100vw) / 2); }
+    html:has(.page-broadwing), .page-broadwing { scrollbar-gutter: auto; }
   }
   @media (max-height: 560px) and (orientation: landscape) {
     .eoc-feature video { max-height: 100svh; }
@@ -350,9 +353,8 @@
       </div>
       <div class="eoc-feature" id="watch-broadwing">
         <video aria-label="Broadwing EOC overview film" controls muted playsinline preload="none" data-play-on-view poster="/images/site-responsive/intro-760.webp" width="1920" height="1080">
-          <source media="(max-width: 680px)" src="/video/broadwing-eoc-540.mp4" type="video/mp4">
-            <source src="/video/broadwing-eoc.mp4?v=2" type="video/mp4">
-          <track kind="captions" src="/video/broadwing-eoc.en.vtt" srclang="en" label="English" default>
+          <source src="/video/broadwing-eoc.mp4?v=2" type="video/mp4">
+          <track kind="captions" src="/video/broadwing-eoc.en.vtt?v=2" srclang="en" label="English" default>
           <a href="/video/broadwing-eoc.mp4?v=2">Download the Broadwing film</a>
         </video>
       </div>
@@ -832,7 +834,7 @@
     </div>
   </footer>
 
-  <script defer src="../js/lazy-video.js?v=2"></script>
+  <script defer src="../js/lazy-video.js?v=3"></script>
   <script defer src="../js/main.min.js?v=5"></script>
 </body>
 </html>
