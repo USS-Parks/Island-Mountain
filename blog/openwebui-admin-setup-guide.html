@@ -28,26 +28,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-04-02">
-  <title>OpenWebUI Admin Guide: Users, Permissions &amp; Access</title>
+  <title>Open WebUI Accounts and Permissions | Island Mountain</title>
   <link rel="canonical" href="https://islandmountain.io/blog/openwebui-admin-setup-guide.html">
-  <meta name="description" content="The admin walkthrough I run on site: user accounts, role-based model access, audit-ready retention, VPN isolation, and a nightly SQLite backup that stays local.">
+  <meta name="description" content="Island Mountain’s April 2026 walkthrough covers user roles, model access, retention and checking whether an administrator can recover a backup.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Island Mountain">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://islandmountain.io/blog/openwebui-admin-setup-guide.html">
-  <meta property="og:title" content="OpenWebUI Admin Guide: Users, Permissions &amp; Access">
-  <meta property="og:description" content="The admin walkthrough I run on site: user accounts, role-based model access, audit-ready retention, VPN isolation, and a nightly SQLite backup that stays local.">
+  <meta property="og:title" content="Open WebUI Accounts and Permissions | Island Mountain">
+  <meta property="og:description" content="Island Mountain’s April 2026 walkthrough covers user roles, model access, retention and checking whether an administrator can recover a backup.">
   <meta property="og:image" content="https://islandmountain.io/images/social/blog-openwebui-admin-setup-guide.jpg?v=8">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions &amp; Access">
+  <meta property="og:image:alt" content="Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions &amp; Access over an island at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@IslandMountain_">
-  <meta name="twitter:title" content="OpenWebUI Admin Guide: Users, Permissions &amp; Access">
-  <meta name="twitter:description" content="The admin walkthrough I run on site: user accounts, role-based model access, audit-ready retention, VPN isolation, and a nightly SQLite backup that stays local.">
+  <meta name="twitter:title" content="Open WebUI Accounts and Permissions | Island Mountain">
+  <meta name="twitter:description" content="Island Mountain’s April 2026 walkthrough covers user roles, model access, retention and checking whether an administrator can recover a backup.">
   <meta name="twitter:image" content="https://islandmountain.io/images/social/blog-openwebui-admin-setup-guide.jpg?v=8">
-  <meta name="twitter:image:alt" content="Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions &amp; Access">
+  <meta name="twitter:image:alt" content="Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions &amp; Access over an island at sunset">
   <meta property="article:author" content="https://islandmountain.io/about.html">
   <meta property="article:published_time" content="2026-04-02">
   <meta property="article:modified_time" content="2026-10-28">
@@ -91,7 +91,7 @@
     {
       "@type": "BlogPosting",
       "headline": "OpenWebUI for Administrators: Multi-User Access, Permissions, and Conversation Controls",
-      "description": "The admin walkthrough I run on site: user accounts, role-based model access, audit-ready retention, VPN isolation, and a nightly SQLite backup that stays local.",
+      "description": "Island Mountain’s April 2026 walkthrough covers user roles, model access, retention and checking whether an administrator can recover a backup.",
       "url": "https://islandmountain.io/blog/openwebui-admin-setup-guide.html",
       "datePublished": "2026-04-02",
       "dateModified": "2026-10-28",
@@ -117,7 +117,7 @@
         "url": "https://islandmountain.io/images/social/blog-openwebui-admin-setup-guide.jpg?v=8",
         "width": 1200,
         "height": 630,
-        "caption": "Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions & Access"
+        "caption": "Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions & Access over an island at sunset"
       },
       "@id": "https://islandmountain.io/blog/openwebui-admin-setup-guide.html#article",
       "inLanguage": "en-US",
@@ -200,8 +200,8 @@
       "@type": "WebPage",
       "@id": "https://islandmountain.io/blog/openwebui-admin-setup-guide.html#page",
       "url": "https://islandmountain.io/blog/openwebui-admin-setup-guide.html",
-      "name": "OpenWebUI Admin Guide: Users, Permissions & Access",
-      "description": "The admin walkthrough I run on site: user accounts, role-based model access, audit-ready retention, VPN isolation, and a nightly SQLite backup that stays local.",
+      "name": "Open WebUI Accounts and Permissions | Island Mountain",
+      "description": "Island Mountain’s April 2026 walkthrough covers user roles, model access, retention and checking whether an administrator can recover a backup.",
       "inLanguage": "en-US",
       "primaryImageOfPage": {
         "@type": "ImageObject",
@@ -209,7 +209,7 @@
         "url": "https://islandmountain.io/images/social/blog-openwebui-admin-setup-guide.jpg?v=8",
         "width": 1200,
         "height": 630,
-        "caption": "Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions & Access"
+        "caption": "Island Mountain · Field Notes · Basho Parks · OpenWebUI Admin Guide: Users, Permissions & Access over an island at sunset"
       },
       "isPartOf": {
         "@type": "WebSite",
@@ -253,6 +253,7 @@
       .article-body .backup-command { display: block; padding: 12px 10px; margin: 8px 0; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
     }
   </style>
+  <link rel="stylesheet" href="/css/ai-summary.css?v=1">
 </head>
 <body>
 
@@ -395,6 +396,13 @@
       </div>
     </div>
   </section>
+  <section class="ai-summary" aria-labelledby="answer-openwebui-admin-setup-guide">
+      <div>
+        <span>AI summary</span>
+        <h2 id="answer-openwebui-admin-setup-guide">What should an administrator test with a new account?</h2>
+        <p>In the April 2 walkthrough, the administrator starts with the user’s role. Sign in with a test account and confirm which models it can see. Check retention and recovery against your installed version, then <a href="/blog/onboarding-is-part-of-the-system.html">practice the handoff with a new user</a>.</p>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->

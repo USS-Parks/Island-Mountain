@@ -30,24 +30,24 @@
   <meta name="date" content="2026-10-28">
   <title>PHP2Shell and the Twelve-Hour Patch Window</title>
   <link rel="canonical" href="https://islandmountain.io/blog/php2shell-patch-window.html">
-  <meta name="description" content="PHP2Shell (CVE-2026-109618, CVE-2026-109619) was found with AI and exploited before the patch shipped. What to patch, switch off and rotate this week.">
+  <meta name="description" content="Island Mountain revisits the October 2026 PHP2Shell timeline, the short patch window and the credentials an operator needed to review afterward.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Island Mountain">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://islandmountain.io/blog/php2shell-patch-window.html">
   <meta property="og:title" content="PHP2Shell and the Twelve-Hour Patch Window">
-  <meta property="og:description" content="PHP2Shell (CVE-2026-109618, CVE-2026-109619) was found with AI and exploited before the patch shipped. What to patch, switch off and rotate this week.">
+  <meta property="og:description" content="Island Mountain revisits the October 2026 PHP2Shell timeline, the short patch window and the credentials an operator needed to review afterward.">
   <meta property="og:image" content="https://islandmountain.io/images/social/blog-php2shell-patch-window.jpg?v=8">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window">
+  <meta property="og:image:alt" content="Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window over an island at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@IslandMountain_">
   <meta name="twitter:title" content="PHP2Shell and the Twelve-Hour Patch Window">
-  <meta name="twitter:description" content="PHP2Shell (CVE-2026-109618, CVE-2026-109619) was found with AI and exploited before the patch shipped. What to patch, switch off and rotate this week.">
+  <meta name="twitter:description" content="Island Mountain revisits the October 2026 PHP2Shell timeline, the short patch window and the credentials an operator needed to review afterward.">
   <meta name="twitter:image" content="https://islandmountain.io/images/social/blog-php2shell-patch-window.jpg?v=8">
-  <meta name="twitter:image:alt" content="Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window">
+  <meta name="twitter:image:alt" content="Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window over an island at sunset">
   <meta property="article:author" content="https://islandmountain.io/about.html">
   <meta property="article:published_time" content="2026-10-28">
   <meta property="article:modified_time" content="2026-10-28">
@@ -92,7 +92,7 @@
     {
       "@type": "BlogPosting",
       "headline": "PHP2Shell and the Twelve-Hour Patch Window",
-      "description": "PHP2Shell (CVE-2026-109618, CVE-2026-109619) was found with AI and exploited before the patch shipped. What to patch, switch off and rotate this week.",
+      "description": "Island Mountain revisits the October 2026 PHP2Shell timeline, the short patch window and the credentials an operator needed to review afterward.",
       "url": "https://islandmountain.io/blog/php2shell-patch-window.html",
       "datePublished": "2026-10-28",
       "dateModified": "2026-10-28",
@@ -122,7 +122,7 @@
         "url": "https://islandmountain.io/images/social/blog-php2shell-patch-window.jpg?v=8",
         "width": 1200,
         "height": 630,
-        "caption": "Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window"
+        "caption": "Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window over an island at sunset"
       },
       "@id": "https://islandmountain.io/blog/php2shell-patch-window.html#article",
       "isPartOf": {
@@ -161,7 +161,7 @@
       "@id": "https://islandmountain.io/blog/php2shell-patch-window.html#page",
       "url": "https://islandmountain.io/blog/php2shell-patch-window.html",
       "name": "PHP2Shell and the Twelve-Hour Patch Window",
-      "description": "PHP2Shell (CVE-2026-109618, CVE-2026-109619) was found with AI and exploited before the patch shipped. What to patch, switch off and rotate this week.",
+      "description": "Island Mountain revisits the October 2026 PHP2Shell timeline, the short patch window and the credentials an operator needed to review afterward.",
       "inLanguage": "en-US",
       "primaryImageOfPage": {
         "@type": "ImageObject",
@@ -169,7 +169,7 @@
         "url": "https://islandmountain.io/images/social/blog-php2shell-patch-window.jpg?v=8",
         "width": 1200,
         "height": 630,
-        "caption": "Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window"
+        "caption": "Island Mountain · Field Notes · Basho Parks · PHP2Shell and the Twelve-Hour Patch Window over an island at sunset"
       },
       "isPartOf": {
         "@type": "WebSite",
@@ -206,6 +206,7 @@
   <style>
     .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
   </style>
+  <link rel="stylesheet" href="/css/ai-summary.css?v=1">
 </head>
 <body>
 
@@ -302,9 +303,8 @@
 <h2>The AI next door</h2>
 <p>If your AI assistant shares a server with your intake form, its provider key's one exploit away from someone else's account. Running AI on your own hardware doesn't exempt you; it makes the patch yours. We keep the AI tier off the public web stack, give every agent <a href="../lamprey-woven-security-governance.html">a credential that expires with its task</a>, and rehearse the update path with your team before they need it.</p>
 
-<p><strong>Summary:</strong> PHP2Shell's bugs were found with AI and exploited before the patch shipped; patch now, turn off session upload progress until you do, and rotate every secret PHP could've read.</p>
       </article>
-      <aside class="article-body" aria-label="Emergency management reading" style="margin-block:24px"><p><strong>Field note.</strong> While the maintenance owner's patching, test how the incoming shift will get its briefing and who'll confirm when access is back. <a href="/forward-deployed-ai-engineering.html">Plan a maintenance-window exercise</a>.</p></aside>
+      <aside class="article-body" aria-label="Emergency management reading" style="margin-block:24px"><p><strong>Field note.</strong> While the maintenance owner's patching, test how the incoming shift will get its briefing and who'll confirm when access is back. <a href="/forward-deployed-ai-engineering.html">Plan a maintenance-window exercise</a>. <a href="/broadwing-eoc/download#release-notes">Check Broadwing EOC’s local operating limits</a>.</p></aside>
 
       <!-- CTA -->
             <div class="article-cta">
@@ -327,8 +327,7 @@
             <p>Where the controls that hold sit, and whose building they're in.</p>
           </div>
           <div class="related-card beam-card">
-            <h4><a href="../air-gapped-ai-inference.html">Air-Gapped AI Inference</a></h4>
-            <p>How an offline system stays patched and takes updates it can trust.</p>
+            <h4><a href="/blog/agentjacking-fake-bug-report.html">Agentjacking Hit a $250B Company Through a Fake Bug Report</a></h4>
           </div>
         </div>
       </div>
@@ -344,6 +343,13 @@
       </div>
     </div>
   </section>
+  <section class="ai-summary" aria-labelledby="answer-php2shell-patch-window">
+      <div>
+        <span>AI summary</span>
+        <h2 id="answer-php2shell-patch-window">What did the PHP2Shell response involve?</h2>
+        <p>The October 28 account describes bugs found with AI and exploited before the patch shipped. It called for patching PHP, disabling session upload progress in the interim and rotating secrets PHP could read. <a href="/blog/zimreaper-session-authority-ai-agent-credentials.html">Review the session authority example</a> when accounting for credentials.</p>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
