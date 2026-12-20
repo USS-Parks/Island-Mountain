@@ -94,8 +94,8 @@ def test_hashtags_are_separate_and_copy_is_html_escaped(manifest, template_path:
 
 
 GOLDEN_SHA256 = {
-    "p03": "12b58dfa20fcf2d3f0f6b437690dbba34bc901451b64cfe11a4ec3c8f43342cf",
-    "p06": "c93aefdd29975c1e87b74cc7339680c49d3c771d69ab93e93c8bdfeef5aa59be",
-    "p07": "6d98e9bcda84362dfdffd766704fed7e16eecbdcf167ac81408af8863a8644c2",
-    "p08": "dd661f59911573712f2c6cfc8a26d8f5ab29930b10b82bbdce06228190d9bf1a",
+    "p03": "4adc4d9039594c57d04af9ff0ba6c12ae09008b835334c5957fdaf9485c8edca",
+    "p06": "32f2432a7ea71564a15b647f04635cd03dd2a80983808d4a221790394135466f",
+    "p07": "2b2530c3a47dbd991830e4abf9561244bcf9300a8ac97fe07725b52cc87c72e1",
+    "p08": "73dbe109618c497be8a962d506871ce004c7e0bf74fb40ed99a10b2b83ecd9e6",
 }

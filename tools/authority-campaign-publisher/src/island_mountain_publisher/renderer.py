@@ -78,6 +78,8 @@ def _relative_funnel(item: ManifestItem) -> str:
     parsed = urlparse(item.funnel_url)
     if parsed.scheme != "https" or parsed.netloc != "islandmountain.io":
         raise RenderError("funnel URL is not an Island Mountain HTTPS URL")
+    if parsed.path == "/the-island-mountain-doctrine.html":
+        return "/blog/the-island-mountain-doctrine.html"
     value = f"..{parsed.path}"
     if parsed.query:
         value = f"{value}?{parsed.query}"
@@ -113,7 +115,7 @@ def _cta_html(item: ManifestItem) -> str:
 def _related_html() -> str:
     cards = (
         (
-            "../the-island-mountain-doctrine.html",
+            "/blog/the-island-mountain-doctrine.html",
             "The Island Mountain Doctrine",
             "The operating principles behind locally owned, forward-deployed AI systems.",
         ),
@@ -123,9 +125,9 @@ def _related_html() -> str:
             "How discovery, deployment, training, and handoff become one owned system.",
         ),
         (
-            "../air-gapped-ai-inference.html",
-            "Air-Gapped AI Inference",
-            "What full local custody requires beyond disconnecting a server from the internet.",
+            "/blog/on-prem-vs-colo-vs-cloud.html",
+            "Where to Run Inference",
+            "Compare the tradeoffs of on-site servers, colocation and cloud hosting.",
         ),
     )
     card_html = "\n".join(
