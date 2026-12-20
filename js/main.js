@@ -7,19 +7,6 @@
 (function () {
   'use strict';
 
-  // --- Navbar scroll effect ---
-  var navbar = document.querySelector('.navbar');
-  function handleNavScroll() {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  }
-  window.addEventListener('scroll', handleNavScroll, { passive: true });
-  // After the frame paints, so reading scrollY never forces a layout during load.
-  requestAnimationFrame(function () { setTimeout(handleNavScroll, 0); });
-
   // --- Mobile menu toggle ---
   var hamburger = document.querySelector('.hamburger');
   var sidebar = document.querySelector('.mobile-sidebar');

@@ -4,7 +4,7 @@ html:root { scrollbar-gutter: stable; }
 /* Center the badge in the full header height, independent of page-specific bottom borders. */
 .navbar > .container {
   align-self: flex-start;
-  height: var(--nav-height);
+  height: 100%;
 }
 
 /* Apply the compact badge before the chat control loads and on pages without it. */
@@ -138,31 +138,16 @@ html:root { scrollbar-gutter: stable; }
   body .navbar .hamburger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 }
 
-/* The shared scroll handler adds .scrolled after 50 px. */
+/* The pill is the initial header. Only opening the mobile drawer changes its shape. */
 :root {
   --float-gutter: max(22px, (100% - 1280px) / 2);
   --float-top: 16px;
   --float-height: 72px;
-  --float-ease: 300ms cubic-bezier(.2,.75,.22,1);
 }
-body .navbar {
+body .navbar,
+body.careers-page .navbar {
   width: auto;
-  inset-inline: 0;
-  transition: inset-inline var(--float-ease), height var(--float-ease), top var(--float-ease),
-              border-radius var(--float-ease), background-color var(--float-ease), box-shadow var(--float-ease);
-}
-body .navbar > .container {
-  height: 100%;
-  transition: padding-inline var(--float-ease);
-}
-body .navbar .site-emblem {
-  transition: width var(--float-ease), height var(--float-ease);
-}
-body .navbar .nav-cta {
-  transition: border-radius var(--float-ease), box-shadow .2s ease, transform .2s ease;
-}
-body .navbar.scrolled,
-.careers-page .navbar.scrolled {
+  transition: none;
   border: 0;
   top: calc(var(--float-top) + env(safe-area-inset-top, 0px));
   inset-inline: var(--float-gutter);
@@ -175,21 +160,21 @@ body .navbar.scrolled,
               inset 0 1px 0 rgb(255 255 255 / 10%),
               0 3px 9px rgb(0 8 20 / 16%), 0 15px 36px rgb(0 9 23 / 34%);
 }
-body .navbar.scrolled > .container { padding-inline: 11px 15px; }
-body .navbar.scrolled .site-identity .site-emblem { width: 50px; height: 50px; }
-body .navbar.scrolled .nav-cta { border-radius: 24px; }
+body .navbar > .container { padding-inline: 11px 15px; }
+body .navbar .site-identity .site-emblem { width: 50px; height: 50px; }
+body .navbar .nav-cta { border-radius: 24px; }
 main [id] {
   scroll-margin-top: max(var(--nav-height), calc(var(--float-height) + var(--float-top) + env(safe-area-inset-top, 0px) + 10px));
 }
 
-/* Careers has a light header at the top. The raised bar and open drawer are navy. */
-.careers-page .navbar.scrolled .site-identity,
-.careers-page .navbar.scrolled .nav-links > li > a:not(.nav-cta),
-.careers-page .navbar.scrolled .audience-nav summary { color: #f8fafc; }
-.careers-page .navbar.scrolled .nav-links > li > a:not(.nav-cta):is(:hover, .active, [aria-current]),
-.careers-page .navbar.scrolled .audience-nav[open] summary,
-.careers-page .navbar.scrolled .audience-nav summary:hover { color: var(--copper-light); }
-.careers-page .navbar.scrolled .hamburger span { background: #f8fafc; }
+/* Keep the navy header legible on light Careers pages. */
+body.careers-page .navbar .site-identity,
+body.careers-page .navbar .nav-links > li > a:not(.nav-cta),
+body.careers-page .navbar .audience-nav summary { color: #f8fafc; }
+body.careers-page .navbar .nav-links > li > a:not(.nav-cta):is(:hover, .active, [aria-current]),
+body.careers-page .navbar .audience-nav[open] summary,
+body.careers-page .navbar .audience-nav summary:hover { color: var(--copper-light); }
+body.careers-page .navbar .hamburger span { background: #f8fafc; }
 
 /* Match the homepage picture's crop. Articles already use body::before.
    The mask keeps passing text out of the gap without blocking links. */
@@ -203,15 +188,11 @@ main [id] {
     height: 100svh;
     z-index: 990;
     background: 78% 50% / cover no-repeat;
+    background-image: var(--coast-strip);
     -webkit-mask-image: linear-gradient(black 0 35px, transparent calc(var(--float-height) + var(--float-top) + 8px));
     mask-image: linear-gradient(black 0 35px, transparent calc(var(--float-height) + var(--float-top) + 8px));
     pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--float-ease);
   }
-  /* Other pages need the coastal image only when the bar floats. */
-  body:has(> .hero-backdrop, > .navbar.scrolled)::after { background-image: var(--coast-strip); }
-  body:has(> .navbar.scrolled)::after { opacity: 1; }
   @media (max-width: 999px), (max-aspect-ratio: 6/5) {
     body:has(> .navbar)::after { background-position: 79% 50%; }
   }
@@ -222,27 +203,21 @@ main [id] {
     }
   }
 }
-@media (max-width:1320px) {
+@media (max-width: 1320px) {
   :root { --float-gutter: clamp(12px,3vw,28px); --float-top: 13px; --float-height: 68px; }
-  body .navbar.scrolled > .container { padding-inline: 10px 14px; }
-  body .navbar.scrolled .site-identity .site-emblem { width: 48px; height: 48px; }
-  .careers-page:has(.mobile-sidebar.open) .navbar .site-identity { color: #f8fafc; }
-  .careers-page:has(.mobile-sidebar.open) .navbar .hamburger span { background: #f8fafc; }
+  body .navbar > .container { padding-inline: 10px 14px; }
+  body .navbar .site-identity .site-emblem { width: 48px; height: 48px; }
   body:has(.mobile-sidebar.open)::after { opacity: 0; }
 }
-@media (max-width:520px) {
+@media (max-width: 520px) {
   :root { --float-gutter: 12px; --float-top: 12px; --float-height: 62px; }
-  body .navbar.scrolled > .container { padding-inline: 9px 10px; }
-  body .navbar.scrolled .site-identity { gap: 8px; }
-  body .navbar.scrolled .site-identity .site-emblem { width: 44px; height: 44px; }
+  body .navbar > .container { padding-inline: 9px 10px; }
+  body .navbar .site-identity { gap: 8px; }
+  body .navbar .site-identity .site-emblem { width: 44px; height: 44px; }
 }
-@media (max-width:360px) {
+@media (max-width: 360px) {
   :root { --float-gutter: 8px; }
-  body .navbar.scrolled > .container { padding-inline: 8px; }
-  body .navbar.scrolled .site-identity { font-size:.875rem; gap: 5px; }
-  body .navbar.scrolled .imchat-slot { padding-right: 3px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  body .navbar, body .navbar > .container, body .navbar .site-emblem, body .navbar .nav-cta,
-  body:has(> .navbar)::after { transition: none !important; }
+  body .navbar > .container { padding-inline: 8px; }
+  body .navbar .site-identity { font-size:.875rem; gap: 5px; }
+  body .navbar .imchat-slot { padding-right: 3px; }
 }

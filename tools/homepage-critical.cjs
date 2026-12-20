@@ -15,7 +15,10 @@ async function extract() {
     await page.route('**/*', route => route.abort());
     const html = fs.readFileSync('index.html', 'utf8');
     const files = Array.from(html.matchAll(/<link rel="stylesheet" href="\/?(css\/[\w.-]+\.css)/g), m => m[1]);
-    const sources = [...new Set(files)].map(file => fs.readFileSync(file, 'utf8'));
+    // The navbar stylesheet already blocks first paint. Its photo URLs are relative to the CSS file.
+    const sources = [...new Set(files)]
+      .filter(file => file !== 'css/site-audiences.css')
+      .map(file => fs.readFileSync(file, 'utf8'));
     await page.setContent(html.slice(0, html.indexOf('</section>')) + '</section></main></body></html>');
     const css = await page.evaluate(sheets => {
       document.documentElement.classList.add('js');
