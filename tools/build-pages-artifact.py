@@ -43,6 +43,19 @@ REQUIRED_ASSETS = (
     "images/gate-live.webp",
     "images/gate-retrieved.webp",
     "images/gate-standing.webp",
+    # Cached pages can still request the original Broadwing preview URLs.
+    *(f"images/site-responsive/{name}-{width}.avif"
+      for name, widths in (
+          ("board", (704, 1120)),
+          ("detail", (656, 960)),
+          ("job-aid", (704, 1120)),
+          ("north-coast", (704, 1120)),
+          ("s22-inset", (480, 656)),
+      )
+      for width in widths),
+    *(f"images/site-responsive/{name}-{width}.avif"
+      for name in ("s05", "s16", "s17", "s22", "s30", "s33")
+      for width in (480, 672, 960)),
 )
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 BROADWING_DOWNLOAD = "broadwing-eoc/download.html"
