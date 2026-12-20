@@ -28,26 +28,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Basho Parks">
   <meta name="date" content="2026-08-09">
-  <title>Self-Hosted Inference and the Idle-GPU Problem</title>
+  <title>Self-Hosted Inference and the Idle GPU Problem</title>
   <link rel="canonical" href="https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html">
-  <meta name="description" content="Superlinked open-sourced SIE, an Apache-2.0 server running 85+ models on one GPU via LRU eviction. It cuts self-hosted inference cost by ending idle-GPU waste.">
+  <meta name="description" content="Island Mountain examines how Superlinked SIE shares GPU memory among models and what to measure when an infrequently used model has to reload.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Island Mountain">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html">
-  <meta property="og:title" content="Self-Hosted Inference and the Idle-GPU Problem">
-  <meta property="og:description" content="Superlinked open-sourced SIE, an Apache-2.0 server running 85+ models on one GPU via LRU eviction. It cuts self-hosted inference cost by ending idle-GPU waste.">
+  <meta property="og:title" content="Self-Hosted Inference and the Idle GPU Problem">
+  <meta property="og:description" content="Island Mountain examines how Superlinked SIE shares GPU memory among models and what to measure when an infrequently used model has to reload.">
   <meta property="og:image" content="https://islandmountain.io/images/social/blog-superlinked-sie-self-hosted-inference.jpg?v=8">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem">
+  <meta property="og:image:alt" content="Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem over an island at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@IslandMountain_">
-  <meta name="twitter:title" content="Self-Hosted Inference and the Idle-GPU Problem">
-  <meta name="twitter:description" content="Superlinked open-sourced SIE, an Apache-2.0 server running 85+ models on one GPU via LRU eviction. It cuts self-hosted inference cost by ending idle-GPU waste.">
+  <meta name="twitter:title" content="Self-Hosted Inference and the Idle GPU Problem">
+  <meta name="twitter:description" content="Island Mountain examines how Superlinked SIE shares GPU memory among models and what to measure when an infrequently used model has to reload.">
   <meta name="twitter:image" content="https://islandmountain.io/images/social/blog-superlinked-sie-self-hosted-inference.jpg?v=8">
-  <meta name="twitter:image:alt" content="Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem">
+  <meta name="twitter:image:alt" content="Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem over an island at sunset">
   <meta property="article:author" content="https://islandmountain.io/about.html">
   <meta property="article:published_time" content="2026-08-09">
   <meta property="article:modified_time" content="2026-10-28">
@@ -92,7 +92,7 @@
     {
       "@type": "BlogPosting",
       "headline": "Self-Hosted Inference and the Idle-GPU Problem: What Superlinked's SIE Changes",
-      "description": "Superlinked open-sourced SIE, an Apache-2.0 server running 85+ models on one GPU via LRU eviction. It cuts self-hosted inference cost by ending idle-GPU waste.",
+      "description": "Island Mountain examines how Superlinked SIE shares GPU memory among models and what to measure when an infrequently used model has to reload.",
       "url": "https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html",
       "datePublished": "2026-08-09",
       "dateModified": "2026-10-28",
@@ -122,7 +122,7 @@
         "url": "https://islandmountain.io/images/social/blog-superlinked-sie-self-hosted-inference.jpg?v=8",
         "width": 1200,
         "height": 630,
-        "caption": "Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem"
+        "caption": "Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem over an island at sunset"
       },
       "@id": "https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html#article",
       "isPartOf": {
@@ -160,8 +160,8 @@
       "@type": "WebPage",
       "@id": "https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html#page",
       "url": "https://islandmountain.io/blog/superlinked-sie-self-hosted-inference.html",
-      "name": "Self-Hosted Inference and the Idle-GPU Problem",
-      "description": "Superlinked open-sourced SIE, an Apache-2.0 server running 85+ models on one GPU via LRU eviction. It cuts self-hosted inference cost by ending idle-GPU waste.",
+      "name": "Self-Hosted Inference and the Idle GPU Problem",
+      "description": "Island Mountain examines how Superlinked SIE shares GPU memory among models and what to measure when an infrequently used model has to reload.",
       "inLanguage": "en-US",
       "primaryImageOfPage": {
         "@type": "ImageObject",
@@ -169,7 +169,7 @@
         "url": "https://islandmountain.io/images/social/blog-superlinked-sie-self-hosted-inference.jpg?v=8",
         "width": 1200,
         "height": 630,
-        "caption": "Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem"
+        "caption": "Island Mountain · Field Notes · Basho Parks · Self-Hosted Inference and the Idle-GPU Problem over an island at sunset"
       },
       "isPartOf": {
         "@type": "WebSite",
@@ -206,6 +206,7 @@
   <style>
     .site-jump{position:fixed;left:1rem;top:.75rem;transform:translateY(-170%);z-index:99999;padding:.7rem 1rem;background:#fff;color:#0f172a;font:600 1rem/1.4 system-ui;border-radius:6px}.site-jump:focus{transform:none;outline:3px solid #ffbd44}
   </style>
+  <link rel="stylesheet" href="/css/ai-summary.css?v=1">
 </head>
 <body>
 
@@ -308,7 +309,7 @@
 <p>Size SIE to the traffic you've got before you buy another card.</p>
 
       </article>
-      <aside class="article-body" aria-label="Emergency management reading" style="margin-block:24px"><p><strong>Field note.</strong> If the training environment's idle most weeks, estimate what you'll pay to keep it ready anyway. Include the cost of bringing it back up before the next exercise. <a href="/sovereign-cost-worksheet.html">Review the readiness budget worksheet</a>.</p></aside>
+      <aside class="article-body" aria-label="Emergency management reading" style="margin-block:24px"><p><strong>Field note.</strong> If the training environment's idle most weeks, estimate what you'll pay to keep it ready anyway. Include the cost of bringing it back up before the next exercise. <a href="/blog/cloud-ai-vs-local-hardware-tco.html">Compare the cost assumptions</a>.</p></aside>
 
       <!-- CTA -->
       <div class="article-cta">
@@ -348,6 +349,13 @@
       </div>
     </div>
   </section>
+  <section class="ai-summary" aria-labelledby="answer-superlinked-sie-self-hosted-inference">
+      <div>
+        <span>AI summary</span>
+        <h2 id="answer-superlinked-sie-self-hosted-inference">When can several models share one GPU?</h2>
+        <p>If requests arrive at different times, the server can unload a less recently used model to make room. Measure the delay when it has to load again. <a href="/blog/concurrency-is-a-workflow-question.html">Check the busiest period</a> before treating reclaimed memory as a saving.</p>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
