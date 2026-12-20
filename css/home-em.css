@@ -21,8 +21,8 @@ main { padding-top: var(--nav-height); color: var(--paper); }
 main [id] { scroll-margin-top: var(--nav-height); }
 .hero-backdrop {
   position: fixed;
-  inset: var(--nav-height) 0 0;
-  height: var(--view);
+  inset: 0;
+  height: 100svh;
   z-index: -1;
   background: var(--coast);
   pointer-events: none;

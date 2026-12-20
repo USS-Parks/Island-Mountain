@@ -124,6 +124,10 @@ html:root { scrollbar-gutter: stable; }
   body:has(.mobile-sidebar.open) .imchat-root { visibility: hidden; }
   body:has(.mobile-sidebar.open) .navbar {
     z-index: 1060;
+    inset: 0 0 auto;
+    height: var(--nav-height);
+    border-radius: 0;
+    box-shadow: none;
     background: var(--primary-dark, #0f172a);
   }
   body .mobile-sidebar {
@@ -132,4 +136,113 @@ html:root { scrollbar-gutter: stable; }
     padding-bottom: max(32px, env(safe-area-inset-bottom));
   }
   body .navbar .hamburger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+}
+
+/* The shared scroll handler adds .scrolled after 50 px. */
+:root {
+  --float-gutter: max(22px, (100% - 1280px) / 2);
+  --float-top: 16px;
+  --float-height: 72px;
+  --float-ease: 300ms cubic-bezier(.2,.75,.22,1);
+}
+body .navbar {
+  width: auto;
+  inset-inline: 0;
+  transition: inset-inline var(--float-ease), height var(--float-ease), top var(--float-ease),
+              border-radius var(--float-ease), background-color var(--float-ease), box-shadow var(--float-ease);
+}
+body .navbar > .container {
+  height: 100%;
+  transition: padding-inline var(--float-ease);
+}
+body .navbar .site-emblem {
+  transition: width var(--float-ease), height var(--float-ease);
+}
+body .navbar .nav-cta {
+  transition: border-radius var(--float-ease), box-shadow .2s ease, transform .2s ease;
+}
+body .navbar.scrolled,
+.careers-page .navbar.scrolled {
+  border: 0;
+  top: calc(var(--float-top) + env(safe-area-inset-top, 0px));
+  inset-inline: var(--float-gutter);
+  height: var(--float-height);
+  border-radius: calc(var(--float-height) / 2);
+  background-color: rgb(10 24 43 / 92%);
+  -webkit-backdrop-filter: blur(18px) saturate(134%);
+  backdrop-filter: blur(18px) saturate(134%);
+  box-shadow: inset 0 0 0 1px rgb(204 224 246 / 24%),
+              inset 0 1px 0 rgb(255 255 255 / 10%),
+              0 3px 9px rgb(0 8 20 / 16%), 0 15px 36px rgb(0 9 23 / 34%);
+}
+body .navbar.scrolled > .container { padding-inline: 11px 15px; }
+body .navbar.scrolled .site-identity .site-emblem { width: 50px; height: 50px; }
+body .navbar.scrolled .nav-cta { border-radius: 24px; }
+main [id] {
+  scroll-margin-top: max(var(--nav-height), calc(var(--float-height) + var(--float-top) + env(safe-area-inset-top, 0px) + 10px));
+}
+
+/* Careers has a light header at the top. The raised bar and open drawer are navy. */
+.careers-page .navbar.scrolled .site-identity,
+.careers-page .navbar.scrolled .nav-links > li > a:not(.nav-cta),
+.careers-page .navbar.scrolled .audience-nav summary { color: #f8fafc; }
+.careers-page .navbar.scrolled .nav-links > li > a:not(.nav-cta):is(:hover, .active, [aria-current]),
+.careers-page .navbar.scrolled .audience-nav[open] summary,
+.careers-page .navbar.scrolled .audience-nav summary:hover { color: var(--copper-light); }
+.careers-page .navbar.scrolled .hamburger span { background: #f8fafc; }
+
+/* Match the homepage picture's crop. Articles already use body::before.
+   The mask keeps passing text out of the gap without blocking links. */
+@supports (mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent)) {
+  body:has(> .navbar)::after {
+    --coast-strip: linear-gradient(90deg, rgb(4 19 33 / 32%), transparent 65%),
+                   url("../images/night-watch/responsive/coast-1839.avif");
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100svh;
+    z-index: 990;
+    background: 78% 50% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(black 0 35px, transparent calc(var(--float-height) + var(--float-top) + 8px));
+    mask-image: linear-gradient(black 0 35px, transparent calc(var(--float-height) + var(--float-top) + 8px));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--float-ease);
+  }
+  /* Other pages need the coastal image only when the bar floats. */
+  body:has(> .hero-backdrop, > .navbar.scrolled)::after { background-image: var(--coast-strip); }
+  body:has(> .navbar.scrolled)::after { opacity: 1; }
+  @media (max-width: 999px), (max-aspect-ratio: 6/5) {
+    body:has(> .navbar)::after { background-position: 79% 50%; }
+  }
+  @media (max-aspect-ratio: 2/3) and (min-height: 520px) {
+    body:has(> .navbar)::after {
+      --coast-strip: linear-gradient(90deg, rgb(4 19 33 / 22%), transparent 67%),
+                     url("../images/night-watch/responsive/coast-684.avif");
+    }
+  }
+}
+@media (max-width:1320px) {
+  :root { --float-gutter: clamp(12px,3vw,28px); --float-top: 13px; --float-height: 68px; }
+  body .navbar.scrolled > .container { padding-inline: 10px 14px; }
+  body .navbar.scrolled .site-identity .site-emblem { width: 48px; height: 48px; }
+  .careers-page:has(.mobile-sidebar.open) .navbar .site-identity { color: #f8fafc; }
+  .careers-page:has(.mobile-sidebar.open) .navbar .hamburger span { background: #f8fafc; }
+  body:has(.mobile-sidebar.open)::after { opacity: 0; }
+}
+@media (max-width:520px) {
+  :root { --float-gutter: 12px; --float-top: 12px; --float-height: 62px; }
+  body .navbar.scrolled > .container { padding-inline: 9px 10px; }
+  body .navbar.scrolled .site-identity { gap: 8px; }
+  body .navbar.scrolled .site-identity .site-emblem { width: 44px; height: 44px; }
+}
+@media (max-width:360px) {
+  :root { --float-gutter: 8px; }
+  body .navbar.scrolled > .container { padding-inline: 8px; }
+  body .navbar.scrolled .site-identity { font-size:.875rem; gap: 5px; }
+  body .navbar.scrolled .imchat-slot { padding-right: 3px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body .navbar, body .navbar > .container, body .navbar .site-emblem, body .navbar .nav-cta,
+  body:has(> .navbar)::after { transition: none !important; }
 }
