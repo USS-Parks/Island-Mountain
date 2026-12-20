@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">ANOMALY REVIEW</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">Simulation</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="43" y="105" width="303" height="252" rx="10" fill="#091d30" stroke="#42627a" stroke-width="1.6"/>
+<path d="M72 294h244M72 132v162" stroke="#acc5d5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M75 267l40-14 25 7 36-38 36 10 36-92 20 88 35 39" stroke="#64e4d2" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="248" cy="140" r="17" fill="#091d30" stroke="#ffbc52" stroke-width="3"/>
+<circle cx="248" cy="140" r="6" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<path d="M248 165v129" stroke="#ffbc52" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<text x="195" y="334" font-size="23" fill="#f3f5ef" font-weight="600" text-anchor="middle">Signal</text>
+<path d="M383 117H591V347H383V117M450 117v76h73v-76M384 271h72v75M516 345v-74h74" stroke="#acc5d5" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="424" cy="231" r="11" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<circle cx="546" cy="231" r="11" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<circle cx="424" cy="311" r="11" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<circle cx="546" cy="311" r="11" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<text x="486" y="252" font-size="32" fill="#ffbc52" font-weight="600" text-anchor="middle">?</text>
+<text x="485" y="381" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Floor</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">What did staff observe on the floor?</text>
+</svg>

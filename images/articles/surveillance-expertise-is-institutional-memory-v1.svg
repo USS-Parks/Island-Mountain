@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">SHIFT OBSERVATION</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">Illustration</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="44" y="107" width="365" height="232" rx="9" fill="#091d30" stroke="#acc5d5" stroke-width="3"/>
+<g transform="translate(59 122) scale(1)">
+<rect x="0" y="0" width="161" height="92" rx="3" fill="#102d43" stroke="#42627a" stroke-width="2"/>
+<path d="M5 82L72 26H121L157 74M57 90L87 40H110L128 90" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="18" cy="16" r="4" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<g transform="translate(85 56) scale(0.47)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#acc5d5" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#acc5d5" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</g>
+<g transform="translate(235 122) scale(1)">
+<rect x="0" y="0" width="161" height="92" rx="3" fill="#102d43" stroke="#42627a" stroke-width="2"/>
+<path d="M5 82L72 26H121L157 74M57 90L87 40H110L128 90" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="18" cy="16" r="4" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<g transform="translate(98 56) scale(0.47)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#acc5d5" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#acc5d5" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</g>
+<g transform="translate(59 232) scale(1)">
+<rect x="0" y="0" width="161" height="92" rx="3" fill="#102d43" stroke="#ffbc52" stroke-width="2"/>
+<path d="M5 82L72 26H121L157 74M57 90L87 40H110L128 90" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="18" cy="16" r="4" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<g transform="translate(111 56) scale(0.47)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#ffbc52" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</g>
+<g transform="translate(235 232) scale(1)">
+<rect x="0" y="0" width="161" height="92" rx="3" fill="#102d43" stroke="#42627a" stroke-width="2"/>
+<path d="M5 82L72 26H121L157 74M57 90L87 40H110L128 90" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="18" cy="16" r="4" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<g transform="translate(124 56) scale(0.47)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#acc5d5" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#acc5d5" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</g>
+<path d="M436 223Q515 131 595 223Q515 315 436 223Z" stroke="#64e4d2" stroke-width="4" fill="#091d30" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="515" cy="223" r="32" fill="#102d43" stroke="#64e4d2" stroke-width="3"/>
+<circle cx="515" cy="223" r="12" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<path d="M168 281H413l46-39" stroke="#ffbc52" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="516" y="326" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Observer</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Separate what was seen from what was inferred.</text>
+</svg>

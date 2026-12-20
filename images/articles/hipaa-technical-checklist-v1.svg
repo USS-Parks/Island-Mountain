@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">TECHNICAL SAFEGUARDS</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">Review</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="54" y="137" width="164" height="208" rx="12" fill="#091d30" stroke="#64e4d2" stroke-width="3"/>
+<rect x="109" y="114" width="54" height="36" rx="8" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="78" y="172" width="20" height="20" rx="2" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<g transform="translate(88 181) scale(0.64)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="115" y="177" width="77" height="8" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="78" y="211" width="20" height="20" rx="2" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<g transform="translate(88 220) scale(0.64)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="115" y="216" width="77" height="8" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="78" y="250" width="20" height="20" rx="2" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<g transform="translate(88 259) scale(0.64)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="115" y="255" width="77" height="8" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="78" y="289" width="20" height="20" rx="2" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<g transform="translate(88 298) scale(0.64)">
+<path d="M-13 0l9 10 18-22" stroke="#ffbc52" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="115" y="294" width="77" height="8" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<path d="M233 242h75m-10 -9l10 9 -10 9" stroke="#ffbc52" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M354 142h206" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M354 203h206" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M354 264h206" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(382 142) scale(0.82)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#ffbc52" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(361 205) scale(0.54)">
+<circle cx="0" cy="0" r="26" fill="#091d30" stroke="#64e4d2" stroke-width="7"/>
+<circle cx="-6" cy="0" r="6" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<path d="M28 0h78v18m-21-18v12" stroke="#64e4d2" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(348 296) scale(.59) scale(1)">
+<rect x="0" y="0" width="100" height="78" rx="6" fill="#102d43" stroke="#acc5d5" stroke-width="2"/>
+<rect x="10" y="-10" width="100" height="78" rx="6" fill="#102d43" stroke="#acc5d5" stroke-width="2"/>
+<rect x="20" y="-20" width="100" height="78" rx="6" fill="#102d43" stroke="#acc5d5" stroke-width="2"/>
+<path d="M20-20V-31H61L75-20" stroke="#acc5d5" stroke-width="2" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="34" y="5" width="70" height="7" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="23" width="42" height="6" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+</g>
+<text x="452" y="151" font-size="23" fill="#f3f5ef" font-weight="600" text-anchor="start">Identity</text>
+<text x="452" y="215" font-size="23" fill="#f3f5ef" font-weight="600" text-anchor="start">Access</text>
+<text x="452" y="320" font-size="23" fill="#f3f5ef" font-weight="600" text-anchor="start">Audit</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Test access and audit records with a sample file.</text>
+</svg>

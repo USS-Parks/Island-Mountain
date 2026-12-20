@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">UNAPPROVED TOOLS</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="46" y="147" width="187" height="122" rx="8" fill="#102d43" stroke="#64e4d2" stroke-width="2"/>
+<rect x="64" y="170" width="143" height="9" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="64" y="195" width="143" height="9" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="64" y="220" width="88" height="9" rx="3" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<path d="M241 207h155m-10 -9l10 9 -10 9" stroke="#64e4d2" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="405" y="183" width="192" height="48" rx="8" fill="#091d30" stroke="#64e4d2" stroke-width="2"/>
+<text x="501" y="215" font-size="22" fill="#64e4d2" font-weight="600" text-anchor="middle">Approved</text>
+<path d="M292 217V323H399" stroke="#ff875c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="292" cy="207" r="7" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<g transform="translate(448 323) scale(1)">
+<circle cx="0" cy="0" r="34" fill="#091d30" stroke="#ff875c" stroke-width="3"/>
+<text x="0" y="10" font-size="30" fill="#ff875c" font-weight="600" text-anchor="middle">?</text>
+</g>
+<text x="502" y="331" font-size="21" fill="#acc5d5" font-weight="600" text-anchor="start">Tool</text>
+<text x="141" y="309" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="middle">Work item</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Ask where the work goes when the usual tool fails.</text>
+</svg>

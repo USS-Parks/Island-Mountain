@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">TRAINING AT THE DESK</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="63" y="111" width="514" height="183" rx="9" fill="#102d43" stroke="#64e4d2" stroke-width="3"/>
+<path d="M46 299H594M276 298l-29 71m117-71 29 71" stroke="#acc5d5" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="101" y="145" width="104" height="84" rx="6" fill="#091d30" stroke="#acc5d5" stroke-width="2"/>
+<text x="153" y="195" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Show</text>
+<rect x="248" y="145" width="104" height="84" rx="6" fill="#091d30" stroke="#ffbc52" stroke-width="2"/>
+<text x="300" y="195" font-size="21" fill="#ffbc52" font-weight="600" text-anchor="middle">Try</text>
+<rect x="395" y="145" width="104" height="84" rx="6" fill="#091d30" stroke="#acc5d5" stroke-width="2"/>
+<text x="447" y="195" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Explain</text>
+<path d="M211 186h31m-10 -9l10 9 -10 9" stroke="#64e4d2" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M358 186h31m-10 -9l10 9 -10 9" stroke="#64e4d2" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M165 237v24H447v-24M438 247l9-10 9 10" stroke="#64e4d2" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(107 333) scale(1)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#ffbc52" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(528 333) scale(1)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#64e4d2" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#64e4d2" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Let the learner demonstrate the work.</text>
+</svg>

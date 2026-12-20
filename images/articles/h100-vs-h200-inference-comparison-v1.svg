@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="36" y="65" font-size="24" fill="#64e4d2" font-weight="600" text-anchor="start">MEMORY BANDWIDTH</text>
+<text x="604" y="65" font-size="23" fill="#acc5d5" font-weight="600" text-anchor="end">GB/s</text>
+<path d="M40 98v284" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 7"/>
+<path d="M179 98v284" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 7"/>
+<path d="M318 98v284" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 7"/>
+<path d="M457 98v284" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 7"/>
+<path d="M596 98v284" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 7"/>
+<text x="40" y="145" font-size="28" fill="#f3f5ef" font-weight="600" text-anchor="start">H100 PCIe</text>
+<text x="596" y="145" font-size="32" fill="#ffbc52" font-weight="700" text-anchor="end">2,000</text>
+<rect x="40" y="164" width="556" height="49" rx="4" fill="#ffbc52" stroke="none" stroke-width="1.6"/>
+<path d="M572 171l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M563 171l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M554 171l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M545 171l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M536 171l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M527 171l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M518 171l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="40" y="286" font-size="28" fill="#f3f5ef" font-weight="600" text-anchor="start">RTX PRO 6000</text>
+<text x="596" y="286" font-size="32" fill="#64e4d2" font-weight="700" text-anchor="end">1,597</text>
+<rect x="40" y="305" width="443.966" height="49" rx="4" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<path d="M459.966 312l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M450.966 312l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M441.966 312l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M432.966 312l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M423.966 312l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M414.966 312l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M405.966 312l-13 34" stroke="#091d30" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M40 386H596" stroke="#acc5d5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="40" y="430" font-size="21" fill="#acc5d5" font-weight="600" text-anchor="start">April 2026 comparison</text>
+<text x="596" y="430" font-size="18" fill="#acc5d5" font-weight="500" text-anchor="end">PCIe  /  Server Edition</text>
+</svg>

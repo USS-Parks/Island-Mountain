@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">REVIEWING RISK</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="70" y="111" width="494" height="235" rx="6" fill="#091d30" stroke="#42627a" stroke-width="2"/>
+<path d="M90 151H542" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="106" cy="133" r="6" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<rect x="129" y="128" width="117" height="10" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="310" y="128" width="90" height="10" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+<g transform="translate(516 132) scale(0.65)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M90 189H542" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="106" cy="171" r="6" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<rect x="129" y="166" width="110" height="10" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="310" y="166" width="82" height="10" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+<g transform="translate(516 170) scale(0.65)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M90 227H542" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="106" cy="209" r="6" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<rect x="129" y="204" width="103" height="10" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="310" y="204" width="74" height="10" rx="2" fill="#ffbc52" stroke="none" stroke-width="1.6"/>
+<g transform="translate(516 208) scale(0.65)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M90 265H542" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="106" cy="247" r="6" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<rect x="129" y="242" width="96" height="10" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="310" y="242" width="66" height="10" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+<g transform="translate(516 246) scale(0.65)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M90 303H542" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="106" cy="285" r="6" fill="#64e4d2" stroke="none" stroke-width="2"/>
+<rect x="129" y="280" width="89" height="10" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="310" y="280" width="58" height="10" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+<g transform="translate(516 284) scale(0.65)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M267 111v233M451 111v233" stroke="#42627a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="340" cy="208" r="66" fill="#091d30" stroke="#ffbc52" stroke-width="6"/>
+<path d="M388 256l86 92" stroke="#ffbc52" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="340" y="215" font-size="22" fill="#ffbc52" font-weight="600" text-anchor="middle">Owner?</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Ask who owns the gap in the record.</text>
+</svg>

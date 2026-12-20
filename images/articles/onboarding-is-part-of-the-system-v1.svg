@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">FIRST SHIFTS</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M37 351H197V285H352V219H506V153H601" stroke="#acc5d5" stroke-width="5" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(108 303) scale(1.18)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#acc5d5" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#acc5d5" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="274" y="330" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Try</text>
+<g transform="translate(263 237) scale(1.18)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#ffbc52" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="427" y="265" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Repeat</text>
+<g transform="translate(418 171) scale(1.18)">
+<circle cx="0" cy="-15" r="13" fill="#091d30" stroke="#64e4d2" stroke-width="4"/>
+<path d="M-25 26v-4q0-21 25-21t25 21v4Z" stroke="#64e4d2" stroke-width="4" fill="#102d43" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="580" y="200" font-size="21" fill="#ffbc52" font-weight="600" text-anchor="middle">Lead</text>
+<path d="M76 234l122-56 69-6 75-60m-21-1 22 1-7 19" stroke="#64e4d2" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Ask the new operator to lead a repeat task.</text>
+</svg>

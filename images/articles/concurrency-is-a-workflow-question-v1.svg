@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">SIMULTANEOUS REQUESTS</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">Illustrative</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M162 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M213 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M264 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M315 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M366 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M417 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M468 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M519 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M570 117v241" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="315" y="105" width="80" height="264" rx="4" fill="#384344" stroke="none" stroke-width="1.6"/>
+<text x="48" y="157" font-size="20" fill="#f3f5ef" font-weight="600" text-anchor="start">Desk 1</text>
+<rect x="168" y="132" width="227" height="34" rx="5" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<text x="48" y="216" font-size="20" fill="#f3f5ef" font-weight="600" text-anchor="start">Desk 2</text>
+<rect x="243" y="191" width="225" height="34" rx="5" fill="#ffbc52" stroke="none" stroke-width="1.6"/>
+<text x="48" y="275" font-size="20" fill="#f3f5ef" font-weight="600" text-anchor="start">Desk 3</text>
+<rect x="315" y="250" width="218" height="34" rx="5" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<text x="48" y="334" font-size="20" fill="#f3f5ef" font-weight="600" text-anchor="start">Desk 4</text>
+<rect x="430" y="309" width="121" height="34" rx="5" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<path d="M315 105V368M395 105V368" stroke="#ffbc52" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<text x="356" y="386" font-size="19" fill="#ffbc52" font-weight="600" text-anchor="middle">Overlap</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Count requests that overlap in the busiest period.</text>
+</svg>

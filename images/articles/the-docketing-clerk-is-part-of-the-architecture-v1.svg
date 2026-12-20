@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">DOCKET REVIEW</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">Example</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="54" y="129" width="326" height="231" rx="11" fill="#091d30" stroke="#64e4d2" stroke-width="3"/>
+<rect x="54" y="129" width="326" height="50" rx="8" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="118" y="108" width="13" height="42" rx="5" fill="#ffbc52" stroke="none" stroke-width="1.6"/>
+<rect x="302" y="108" width="13" height="42" rx="5" fill="#ffbc52" stroke="none" stroke-width="1.6"/>
+<rect x="73" y="197" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="115" y="197" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="157" y="197" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="199" y="197" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="241" y="197" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="283" y="197" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="325" y="197" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="73" y="248" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="115" y="248" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="157" y="248" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="199" y="248" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="241" y="248" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="283" y="248" width="34" height="37" rx="4" fill="#ffbc52" stroke="#42627a" stroke-width="1.6"/>
+<rect x="325" y="248" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="73" y="299" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="115" y="299" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="157" y="299" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="199" y="299" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="241" y="299" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="283" y="299" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<rect x="325" y="299" width="34" height="37" rx="4" fill="#102d43" stroke="#42627a" stroke-width="1.6"/>
+<g transform="translate(300 267) scale(0.7)">
+<path d="M-13 0l9 10 18-22" stroke="#091d30" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="436" y="124" width="130" height="185" rx="5" fill="#091d30" stroke="#acc5d5" stroke-width="3"/>
+<rect x="450" y="140" width="57.2" height="8" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="450" y="163" width="102" height="5" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="450" y="197.25" width="102" height="5" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="450" y="231.5" width="102" height="5" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<rect x="450" y="265.75" width="62.22" height="5" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<path d="M305 267h103l28-31" stroke="#ffbc52" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="520" cy="314" r="44" fill="#091d30" stroke="#ffbc52" stroke-width="3"/>
+<path d="M520 285v29l19 8" stroke="#ffbc52" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Who moves a deadline after a closure?</text>
+</svg>

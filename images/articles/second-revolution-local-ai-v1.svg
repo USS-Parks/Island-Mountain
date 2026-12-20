@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">IN-FLIGHT DEMONSTRATION</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="52" y="108" width="184" height="255" rx="88" fill="#102d43" stroke="#acc5d5" stroke-width="4"/>
+<rect x="70" y="125" width="148" height="220" rx="76" fill="#091d30" stroke="#42627a" stroke-width="2"/>
+<path d="M71 248Q143 238 218 247M86 278l123-90-43 72-33 14-9 23Z" stroke="#acc5d5" stroke-width="3" fill="#64e4d2" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(427 252) scale(1.04)">
+<rect x="-116" y="-78" width="232" height="148" rx="8" fill="#091d30" stroke="#64e4d2" stroke-width="4"/>
+<rect x="-102" y="-64" width="204" height="121" rx="4" fill="#102d43" stroke="none" stroke-width="1.6"/>
+<path d="M-141 71H141L126 87H-126Z" stroke="#64e4d2" stroke-width="3" fill="#64e4d2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-23" y="72" width="46" height="7" rx="2" fill="#091d30" stroke="none" stroke-width="1.6"/>
+</g>
+<text x="426" y="251" font-size="47" fill="#ffbc52" font-weight="600" text-anchor="middle">27B</text>
+<text x="426" y="287" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Local model</text>
+<path d="M390 128q35-32 70 0m-56 12q21-19 42 0m-28 14q8-8 14 0" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M392 103l64 57" stroke="#ff875c" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">An answer generated on a disconnected laptop.</text>
+</svg>

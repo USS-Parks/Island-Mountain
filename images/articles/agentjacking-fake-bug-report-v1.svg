@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">REPORT OR INSTRUCTION?</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="53" y="115" width="337" height="251" rx="9" fill="#091d30" stroke="#acc5d5" stroke-width="3"/>
+<path d="M53 173H390" stroke="#acc5d5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="86" cy="144" r="12" fill="#ff875c" stroke="none" stroke-width="2"/>
+<text x="112" y="152" font-size="23" fill="#f3f5ef" font-weight="600" text-anchor="start">Bug report</text>
+<rect x="77" y="201" width="219" height="8" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+<rect x="77" y="226" width="192" height="8" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+<rect x="77" y="251" width="165" height="8" rx="2" fill="#42627a" stroke="none" stroke-width="1.6"/>
+<rect x="78" y="281" width="281" height="51" rx="5" fill="#102d43" stroke="#ffbc52" stroke-width="2"/>
+<text x="95" y="314" font-size="22" fill="#ffbc52" font-weight="600" text-anchor="start">Embedded request</text>
+<path d="M361 306H483V245" stroke="#ff875c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<path d="M487 127l95 154H392Z" stroke="#ffbc52" stroke-width="5" fill="#091d30" stroke-linejoin="round" stroke-linecap="round" />
+<text x="487" y="251" font-size="74" fill="#ffbc52" font-weight="600" text-anchor="middle">!</text>
+<text x="413" y="337" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Verify sender</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Confirm the source before acting on a request.</text>
+</svg>

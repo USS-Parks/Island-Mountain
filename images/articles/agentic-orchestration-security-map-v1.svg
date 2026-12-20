@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">ACTION PATH</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">July 2</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M102 242L240 138L387 177L545 128M102 242L249 339L392 286L545 327M240 138L249 339M387 177L392 286M240 138L392 286" stroke="#42627a" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M102 242L240 138L392 286L545 327" stroke="#ffbc52" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="102" cy="242" r="21" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<circle cx="102" cy="242" r="7" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<circle cx="240" cy="138" r="21" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<circle cx="240" cy="138" r="7" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<circle cx="387" cy="177" r="21" fill="#091d30" stroke="#64e4d2" stroke-width="4"/>
+<circle cx="387" cy="177" r="7" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<circle cx="545" cy="128" r="21" fill="#091d30" stroke="#64e4d2" stroke-width="4"/>
+<circle cx="545" cy="128" r="7" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<circle cx="249" cy="339" r="21" fill="#091d30" stroke="#64e4d2" stroke-width="4"/>
+<circle cx="249" cy="339" r="7" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<circle cx="392" cy="286" r="21" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<circle cx="392" cy="286" r="7" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<circle cx="545" cy="327" r="21" fill="#091d30" stroke="#ffbc52" stroke-width="4"/>
+<circle cx="545" cy="327" r="7" fill="#acc5d5" stroke="none" stroke-width="2"/>
+<text x="102" y="297" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Request</text>
+<text x="540" y="379" font-size="21" fill="#f3f5ef" font-weight="600" text-anchor="middle">Service</text>
+<g transform="translate(326 224) scale(0.87)">
+<circle cx="0" cy="0" r="34" fill="#091d30" stroke="#ffbc52" stroke-width="3"/>
+<text x="0" y="10" font-size="30" fill="#ffbc52" font-weight="600" text-anchor="middle">ID</text>
+</g>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Which identity reaches the destination service?</text>
+</svg>

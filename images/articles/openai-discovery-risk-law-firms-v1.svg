@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">CHAT HISTORY</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="48" y="112" width="259" height="241" rx="16" fill="#091d30" stroke="#acc5d5" stroke-width="2"/>
+<g transform="translate(68 135) scale(1)">
+<rect x="0" y="0" width="183" height="49" rx="12" fill="#102d43" stroke="#64e4d2" stroke-width="1.6"/>
+<path d="M15 16h146M15 31h90" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(104 199) scale(1)">
+<rect x="0" y="0" width="183" height="49" rx="12" fill="#102d43" stroke="#ffbc52" stroke-width="1.6"/>
+<path d="M15 16h146M15 31h90" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g transform="translate(68 263) scale(1)">
+<rect x="0" y="0" width="183" height="49" rx="12" fill="#102d43" stroke="#64e4d2" stroke-width="1.6"/>
+<path d="M15 16h146M15 31h90" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M319 233h61m-10 -9l10 9 -10 9" stroke="#ffbc52" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="397" y="123" width="191" height="226" rx="8" fill="#102d43" stroke="#acc5d5" stroke-width="3"/>
+<rect x="410" y="136" width="165" height="61" rx="4" fill="#091d30" stroke="#42627a" stroke-width="1.6"/>
+<rect x="466" y="151" width="54" height="18" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<path d="M479 182h28" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="410" y="204" width="165" height="61" rx="4" fill="#091d30" stroke="#42627a" stroke-width="1.6"/>
+<rect x="466" y="219" width="54" height="18" rx="2" fill="#ffbc52" stroke="none" stroke-width="1.6"/>
+<path d="M479 250h28" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="410" y="272" width="165" height="61" rx="4" fill="#091d30" stroke="#42627a" stroke-width="1.6"/>
+<rect x="466" y="287" width="54" height="18" rx="2" fill="#acc5d5" stroke="none" stroke-width="1.6"/>
+<path d="M479 318h28" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Ask what survives outside the matter file.</text>
+</svg>

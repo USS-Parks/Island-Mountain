@@ -63,7 +63,7 @@ def _render_markdown_subset(body: str) -> tuple[str, tuple[str, ...]]:
 
 
 def _json_string(value: str) -> str:
-    return json.dumps(value, ensure_ascii=False)[1:-1]
+    return json.dumps(value, ensure_ascii=False)[1:-1].replace("<", "\\u003c")
 
 
 def _description(body: str) -> str:
@@ -74,31 +74,52 @@ def _description(body: str) -> str:
     return " ".join(first.splitlines())
 
 
-def _relative_funnel(item: ManifestItem) -> str:
-    parsed = urlparse(item.funnel_url)
-    if parsed.scheme != "https" or parsed.netloc != "islandmountain.io":
-        raise RenderError("funnel URL is not an Island Mountain HTTPS URL")
-    if parsed.path == "/the-island-mountain-doctrine.html":
-        return "/blog/the-island-mountain-doctrine.html"
-    value = f"..{parsed.path}"
-    if parsed.query:
-        value = f"{value}?{parsed.query}"
-    return value
+def _search_copy(item: ManifestItem, template_path: Path) -> dict[str, str]:
+    """Keep reviewed copy separate from the signed campaign body and social post."""
+    catalog = template_path.with_name("article-search.json")
+    entries = json.loads(catalog.read_text(encoding="utf-8"))
+    copy: dict[str, str] = entries.get(str(item.blog_path), {})
+    if not copy:
+        raise RenderError(f"missing reviewed search copy for {item.blog_path}")
+    for key in ("next", "ctaHref"):
+        target = copy[key]
+        parsed = urlparse(target)
+        if not target.startswith("/") or target.startswith("//") or "\\" in target:
+            raise RenderError(f"invalid site link for {item.blog_path}")
+        if parsed.scheme or parsed.netloc or ".." in parsed.path.split("/"):
+            raise RenderError(f"invalid site link for {item.blog_path}")
+    image = urlparse(copy["image"])
+    stem = Path(item.blog_path).stem
+    if (
+        image.scheme != "https"
+        or image.netloc != "islandmountain.io"
+        or not re.fullmatch(rf"/images/social/blog-{re.escape(stem)}-v\d+\.jpg", image.path)
+        or not (template_path.resolve().parents[3] / image.path[1:]).is_file()
+        or not copy["alt"].strip()
+    ):
+        raise RenderError(f"missing article preview for {item.blog_path}")
+    artwork = f"/images/articles/{stem}-v1.svg"
+    if not (template_path.resolve().parents[3] / artwork[1:]).is_file():
+        raise RenderError(f"missing article drawing for {item.blog_path}")
+    copy["artwork"] = artwork
+    return copy
 
 
-def _cta_html(item: ManifestItem) -> str:
-    source_url = item.funnel_url
-    if not item.campaign.first_comment.endswith(source_url):
+def _cta_html(item: ManifestItem, copy: dict[str, str]) -> str:
+    if not item.campaign.first_comment.endswith(item.funnel_url):
         raise RenderError("source first comment does not end with its funnel URL")
-    introduction = item.campaign.first_comment.removesuffix(source_url).strip()
+    target = html.escape(copy["ctaHref"], quote=True)
+    heading = html.escape(copy["ctaTitle"])
+    introduction = html.escape(copy["ctaText"])
+    label = html.escape(copy["ctaLabel"])
     return "\n".join(
         (
             '      <div class="article-cta">',
-            "        <h3>Continue the work</h3>",
-            f"        <p>{html.escape(introduction)}</p>",
+            f'        <h3 aria-level="2">{heading}</h3>',
+            f"        <p>{introduction}</p>",
             (
-                f'        <a href="{html.escape(_relative_funnel(item), quote=True)}" '
-                'class="btn btn-primary">Open the referenced resource</a>'
+                f'        <a href="{target}" '
+                f'class="btn btn-primary">{label}</a>'
             ),
             (
                 '        <p class="bio-note-sm"><i class="ri-phone-line '
@@ -179,7 +200,8 @@ def render_article(item: ManifestItem, template_path: Path) -> RenderedArticle:
     prose, _ = _without_hashtags(item.campaign.long_form_article)
     word_count = len(WORD_RE.findall(prose))
     read_time = max(1, math.ceil(word_count / 200))
-    description = _description(item.campaign.long_form_article)
+    copy = _search_copy(item, template_path)
+    description = copy["description"]
     section = "Forward Deployed AI"
     human_date = (
         f"{item.campaign.publish_date.strftime('%B')} "
@@ -198,7 +220,21 @@ def render_article(item: ManifestItem, template_path: Path) -> RenderedArticle:
         )
     )
     replacements = {
-        "{{ARTICLE_CTA_HTML}}": _cta_html(item),
+        "{{ARTICLE_CTA_HTML}}": _cta_html(item, copy),
+        "{{SEARCH_TITLE_HTML}}": html.escape(copy["title"]),
+        "{{SEARCH_TITLE_JSON}}": _json_string(copy["title"]),
+        "{{IMAGE_HTML}}": html.escape(copy["image"]),
+        "{{ARTWORK_HTML}}": (
+            f'<img class="article-plate" src="{html.escape(copy["artwork"])}" '
+            f'width="640" height="480" alt="{html.escape(copy["alt"])}" fetchpriority="high">'
+        ),
+        "{{IMAGE_JSON}}": _json_string(copy["image"]),
+        "{{IMAGE_ALT_HTML}}": html.escape(copy["alt"]),
+        "{{QUESTION_HTML}}": html.escape(copy["question"]),
+        "{{BEFORE_HTML}}": html.escape(copy["before"]),
+        "{{NEXT_HTML}}": html.escape(copy["next"]),
+        "{{LABEL_HTML}}": html.escape(copy["label"]),
+        "{{AFTER_HTML}}": html.escape(copy["after"]),
         "{{ARTICLE_SECTION_HTML}}": html.escape(section, quote=True),
         "{{ARTICLE_SECTION_JSON}}": _json_string(section),
         "{{ARTICLE_TAGS_HTML}}": tags_html,

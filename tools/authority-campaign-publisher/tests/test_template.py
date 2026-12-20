@@ -27,7 +27,7 @@ def test_extracted_template_preserves_canonical_shell(repository_root: Path) -> 
     assert '<footer class="footer au-footer">' in template
     assert '../../../css/style.min.css?v=17' in template
     assert template.count('href="tel:+18016091130"') == 2
-    assert '../../../css/blog.css?v=4' in template
+    assert '../../../css/blog.css?v=5' in template
     assert '../../../js/chat-widget.min.js?v=4' in template
     assert '"@type": "BlogPosting"' in template
     assert '"@type": "BreadcrumbList"' in template
@@ -43,7 +43,18 @@ def test_template_has_only_declared_tokens(repository_root: Path) -> None:
     tokens = set(re.findall(r"\{\{([A-Z0-9_]+)\}\}", template))
 
     assert tokens == {
+        "AFTER_HTML",
+        "BEFORE_HTML",
+        "IMAGE_ALT_HTML",
+        "IMAGE_HTML",
+        "IMAGE_JSON",
+        "LABEL_HTML",
+        "NEXT_HTML",
+        "QUESTION_HTML",
+        "SEARCH_TITLE_HTML",
+        "SEARCH_TITLE_JSON",
         "ARTICLE_CTA_HTML",
+        "ARTWORK_HTML",
         "ARTICLE_SECTION_HTML",
         "ARTICLE_SECTION_JSON",
         "ARTICLE_TAGS_HTML",

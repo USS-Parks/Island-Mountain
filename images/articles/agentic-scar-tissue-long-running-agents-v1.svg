@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">REPEATED WORKAROUNDS</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">Over time</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 130H584" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 182H584" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 234H584" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 286H584" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54 338H584" stroke="#42627a" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 294H583" stroke="#acc5d5" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<path d="M57 294h68l25-8 36 8h60l49-59 91 8 44-54 79 9 58-76" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="295" cy="235" r="17" fill="#091d30" stroke="#ffbc52" stroke-width="3"/>
+<circle cx="295" cy="235" r="6" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<circle cx="567" cy="122" r="17" fill="#091d30" stroke="#ff875c" stroke-width="3"/>
+<circle cx="567" cy="122" r="6" fill="#ff875c" stroke="none" stroke-width="2"/>
+<text x="202" y="189" font-size="21" fill="#ffbc52" font-weight="600" text-anchor="middle">Exception</text>
+<path d="M202 200l67 27" stroke="#ffbc52" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="366" y="335" font-size="20" fill="#acc5d5" font-weight="600" text-anchor="start">Original procedure</text>
+<path d="M80 361H555m-12-9 12 9-12 9" stroke="#acc5d5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Compare later actions with the original decision.</text>
+</svg>

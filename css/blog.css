@@ -1,40 +1,62 @@
-/* ------------------------------------------------------------------
-   Post background. Every article that loads this sheet gets the blog
-   hero fixed behind it, so a new post inherits it by existing rather
-   than by remembering to paste a markup block. Mirrors .hero-photo in
-   style.css: same fixed cover, same veil, folded into one layer.
-   ------------------------------------------------------------------ */
+/* Article artwork is delivered with the heading so its subject remains visible on phones. */
 body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(15, 23, 42, 0.25) 0%,
-      rgba(15, 23, 42, 0.05) 30%,
-      rgba(15, 23, 42, 0.05) 50%,
-      rgba(15, 23, 42, 0.4) 75%,
-      rgba(15, 23, 42, 0.9) 100%
-    ),
-    url('../images/hero-blog.webp?v=3') center 30% / cover no-repeat;
+  z-index: 0;
+  background: radial-gradient(ellipse at 72% 12%, var(--secondary-dark), var(--primary-dark) 72%);
 }
-
-@media (max-width: 600px) {
-  body::before {
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.25) 0%,
-        rgba(15, 23, 42, 0.05) 30%,
-        rgba(15, 23, 42, 0.05) 50%,
-        rgba(15, 23, 42, 0.4) 75%,
-        rgba(15, 23, 42, 0.9) 100%
-      ),
-      url('../images/hero-blog-mobile.webp?v=3');
+.article-header:has(.article-plate) {
+  width: min(1110px, 92vw);
+  max-width: none;
+  margin-inline: calc((100% - min(1110px, 92vw)) / 2);
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+.article-header .article-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--tertiary-dark);
+  border-radius: 12px;
+}
+.article-header .article-heading h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.85rem, 3.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--text-light);
+}
+.article-heading .article-meta {
+  gap: .65rem;
+}
+.article-heading .article-author {
+  margin: 1.1rem 0 0;
+}
+@media (max-width: 800px) {
+  .article-header:has(.article-plate) {
+    width: 100%;
+    margin-inline: 0;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
   }
+  .article-header .article-plate {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 600px) {
+  .article-heading .article-meta { margin-bottom: .9rem; }
+  .article-heading .article-tag {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .article-header:has(.article-plate) { margin-bottom: 1.7rem; }
 }
 
 .breadcrumb {
@@ -507,18 +529,6 @@ body::before {
   }
 }
 
-body::before {
-  background-image:
-    linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 45%, var(--hero-shade-edge)),
-    url('../images/hero-blog.webp?v=3');
-}
-@media (max-width: 600px) {
-  body::before {
-    background-image:
-      linear-gradient(180deg, var(--hero-shade-edge), var(--hero-shade) 45%, var(--hero-shade-edge)),
-      url('../images/hero-blog-mobile.webp?v=3');
-  }
-}
 .article-body :is(p, li) { font-size: 1.125rem; line-height: 1.75; }
 .article-body .disclaimer { font-size: 1rem; }
 .article-meta :is(.article-date, .article-read-time), .article-author, .article-back {

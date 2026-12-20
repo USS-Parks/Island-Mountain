@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">WALK THE SITE</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">Sample plan</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="42" y="108" width="355" height="254" rx="0" fill="#091d30" stroke="#acc5d5" stroke-width="4"/>
+<path d="M173 108v94M173 263v100M173 271h116M288 108v106M291 271h106M43 261h85" stroke="#acc5d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="39" y="268" width="10" height="61" rx="1" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<path d="M44 330h60q0-60-60-60" stroke="#acc5d5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M42 297H122V231H238V169H341V226" stroke="#ffbc52" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<circle cx="341" cy="226" r="17" fill="#091d30" stroke="#ffbc52" stroke-width="3"/>
+<circle cx="341" cy="226" r="6" fill="#ffbc52" stroke="none" stroke-width="2"/>
+<g transform="translate(438 155) scale(0.83)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="469" y="162" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Access</text>
+<g transform="translate(438 227) scale(0.83)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="469" y="234" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Power</text>
+<g transform="translate(438 299) scale(0.83)">
+<path d="M-13 0l9 10 18-22" stroke="#64e4d2" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="469" y="306" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Cooling</text>
+<text x="103" y="192" font-size="21" fill="#acc5d5" font-weight="600" text-anchor="middle">Entry</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">Trace the route from the loading door to the rack.</text>
+</svg>

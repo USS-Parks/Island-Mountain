@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from island_mountain_publisher.manifest import compile_manifest
-from island_mountain_publisher.renderer import _render_markdown_subset, render_article
+from island_mountain_publisher.renderer import RenderError, _render_markdown_subset, render_article
 
 
 class StructuralParser(HTMLParser):
@@ -69,10 +69,11 @@ def test_render_has_complete_safe_metadata_and_source_fingerprint(
     assert {"html", "head", "body", "nav", "article", "footer", "ul", "li"} <= set(
         parser.tags
     )
-    assert len(json_ld) == 2
+    assert len(json_ld) == 3
     assert {json.loads(value)["@type"] for value in json_ld} == {
         "BlogPosting",
         "BreadcrumbList",
+        "WebPage",
     }
     assert "../../../" not in text
     assert not re.search(r"\$[0-9][0-9,]*", text)
@@ -93,9 +94,32 @@ def test_hashtags_are_separate_and_copy_is_html_escaped(manifest, template_path:
     assert hashtags == ("#SafeTag", "#SecondTag")
 
 
+def test_generated_article_is_ready_for_search(manifest, template_path: Path) -> None:
+    item = manifest.items[2]
+    source = render_article(item, template_path).html.decode()
+    assert source.count('class="ai-summary"') == 1
+    assert source.index('class="article-nav"') < source.index('class="ai-summary"')
+    assert source.index('class="ai-summary"') < source.index("</main>") < source.index("<footer")
+    assert "hero-mountain" not in source and "hero-blog" not in source
+    assert f'/images/articles/{Path(item.blog_path).stem}-v1.svg' in source
+    assert f"{item.blog_url}#article" in source
+    assert f"{item.blog_url}#page" in source
+
+
+@pytest.mark.parametrize("suffix, description", [(".jpg", "preview"), (".svg", "drawing")])
+def test_missing_article_art_is_rejected(
+    manifest, template_path: Path, monkeypatch, suffix: str, description: str
+) -> None:
+    item = manifest.items[2]
+    is_file = Path.is_file
+    monkeypatch.setattr(Path, "is_file", lambda p: p.suffix != suffix and is_file(p))
+    with pytest.raises(RenderError, match=f"missing article {description}"):
+        render_article(item, template_path)
+
+
 GOLDEN_SHA256 = {
-    "p03": "4adc4d9039594c57d04af9ff0ba6c12ae09008b835334c5957fdaf9485c8edca",
-    "p06": "32f2432a7ea71564a15b647f04635cd03dd2a80983808d4a221790394135466f",
-    "p07": "2b2530c3a47dbd991830e4abf9561244bcf9300a8ac97fe07725b52cc87c72e1",
-    "p08": "73dbe109618c497be8a962d506871ce004c7e0bf74fb40ed99a10b2b83ecd9e6",
+    "p03": "78b8c17ecb9aaca48521e204201b2fbd3b97a2304ad1440986b85cbbe60af886",
+    "p06": "90e44ab39676286aeda7f479e7ad4ee5e3ef51d991674f6fa6eadc1680f9f80d",
+    "p07": "ad968b71ff94b572d33b8174d62f32f46072360428307358b90bc05f4d2aa1bc",
+    "p08": "098c11b2cc7b3875b3b2653966d8f99b965902b057242509c0423b251cd8db12",
 }

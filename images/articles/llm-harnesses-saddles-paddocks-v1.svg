@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, sans-serif">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+<path d="M26 0H0V26" fill="none" stroke="#26475c" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="#091d30" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="640" height="480" rx="0" fill="url(#grid)" stroke="none" stroke-width="1.6"/>
+<text x="34" y="57" font-size="24" fill="#64e4d2" font-weight="700" text-anchor="start">PERMISSION BOUNDARIES</text>
+<text x="605" y="57" font-size="19" fill="#acc5d5" font-weight="600" text-anchor="end">
+</text>
+<path d="M35 80H605 M35 397H605" stroke="#42627a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="52" y="114" width="385" height="242" rx="24" fill="#091d30" stroke="#64e4d2" stroke-width="4"/>
+<rect x="71" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="71" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="111" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="111" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="151" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="151" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="191" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="191" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="231" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="231" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="271" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="271" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="311" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="311" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="351" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="351" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="391" y="106" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="391" y="346" width="12" height="19" rx="2" fill="#64e4d2" stroke="none" stroke-width="1.6"/>
+<rect x="96.5" y="209" width="167" height="48" rx="8" fill="#091d30" stroke="#ffbc52" stroke-width="2"/>
+<text x="180" y="241" font-size="27" fill="#ffbc52" font-weight="600" text-anchor="middle">Agent</text>
+<path d="M272 233h91m-10 -9l10 9 -10 9" stroke="#64e4d2" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(384 233) scale(0.86)">
+<circle cx="0" cy="0" r="34" fill="#091d30" stroke="#64e4d2" stroke-width="3"/>
+<text x="0" y="10" font-size="30" fill="#64e4d2" font-weight="600" text-anchor="middle">✓</text>
+</g>
+<path d="M254 207L447 153H511" stroke="#ff875c" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 7"/>
+<path d="M431 133l33 40m0-40-33 40" stroke="#ff875c" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(548 151) scale(1)">
+<circle cx="0" cy="0" r="34" fill="#091d30" stroke="#acc5d5" stroke-width="3"/>
+<text x="0" y="10" font-size="30" fill="#acc5d5" font-weight="600" text-anchor="middle">?</text>
+</g>
+<text x="256" y="318" font-size="22" fill="#64e4d2" font-weight="600" text-anchor="middle">Allowed tools</text>
+<text x="533" y="226" font-size="21" fill="#acc5d5" font-weight="600" text-anchor="middle">Outside</text>
+<text x="35" y="444" font-size="22" fill="#f3f5ef" font-weight="600" text-anchor="start">A tool needs an explicit scope for the task.</text>
+</svg>
