@@ -1,3 +1,17 @@
+/* Reserve one scrollbar gutter even when a page is short or a menu locks scrolling. */
+html:root { scrollbar-gutter: stable; }
+
+/* Center the badge in the full header height, independent of page-specific bottom borders. */
+.navbar > .container {
+  align-self: flex-start;
+  height: var(--nav-height);
+}
+
+/* Apply the compact badge before the chat control loads and on pages without it. */
+@media (max-width: 360px) {
+  .navbar .site-identity .site-emblem { width: 48px; height: 48px; }
+}
+
 /* Audience links use the shared site header on desktop and in the mobile sidebar. */
 .audience-nav { position: relative; }
 .audience-nav summary {

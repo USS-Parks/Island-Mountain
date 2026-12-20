@@ -6,7 +6,6 @@ html{scrollbar-gutter:auto;scroll-behavior:auto}
 body{background:var(--primary-dark);overflow-x:clip}
 body.locked,body:has(dialog[open]){overflow:hidden}
 body .navbar{background:var(--primary-dark);border-bottom:1px solid rgb(172 198 224 / .12)}
-body .navbar .container{max-width:1680px;width:89%;padding-inline:0}
 body .mobile-sidebar{overflow:auto;overscroll-behavior:contain}
 .places{
  --paper:#f8f7f3;--white:#fff;--ink:#102640;--body:#324966;--fog:#49627c;--gold:#ffba38;--gold2:#ffce66;--night:#0c1b30;--line:rgb(17 55 85 / .18);--accent:#134983;--faint:#e7eef4;--mint:#006856;--dark:#0f223a;--shell:#fcf9f2;--rust:#973a1a;--forest:#113d33;--amber:#ffb915;--cast:rgb(6 21 32 / .15);
@@ -267,7 +266,7 @@ body .footer .au-legal{font-size:13px;line-height:1.55}
 }
 @media(max-width:760px){
  .places{--side:6.05vw}
- .places .bound,body .navbar .container,body .footer .container{width:87.9%}
+ .places .bound,body .footer .container{width:87.9%}
  .places .cover .photo{width:100%}
  .places .product{margin:0 0 20px;gap:10px;font-size:12px}
  .places .product img{width:39px;height:auto}
