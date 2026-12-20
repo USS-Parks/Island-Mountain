@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import date
 import html
 from html.parser import HTMLParser
 from json import JSONDecodeError, loads as load_json
@@ -163,12 +163,28 @@ def is_noindex_page(path: Path) -> bool:
     return bool(ROBOTS_NOINDEX_RE.search(text))
 
 
-def sitemap_lastmod(path: Path) -> str:
-    """ISO date from mtime, or today when the checkout has epoch/placeholder stamps."""
-    mtime = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).date()
-    if mtime.year < 2020:
-        return datetime.now(timezone.utc).date().isoformat()
-    return mtime.isoformat()
+def sitemap_lastmod(path: Path) -> str | None:
+    """Use the editorial page date only. Rebuilding must never change it."""
+    source = path.read_text(encoding="utf-8")
+    for block in re.finditer(
+        r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        source, re.I | re.S,
+    ):
+        document = load_json(block.group(1))
+        entries = document if isinstance(document, list) else [document]
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            for node in entry.get("@graph", [entry]):
+                if not isinstance(node, dict) or not str(node.get("@id")).endswith("#page"):
+                    continue
+                value = node.get("dateModified")
+                if isinstance(value, str):
+                    try:
+                        return date.fromisoformat(value[:10]).isoformat()
+                    except ValueError:
+                        return None
+    return None
 
 
 def sitemap_priority(relative: PurePosixPath) -> str:
@@ -255,7 +271,7 @@ def validate_pages_upload() -> None:
 
 def write_sitemaps(output: Path, copied: set[PurePosixPath]) -> tuple[int, int]:
     """Write a comment-free XML sitemap and a text sitemap of living public URLs."""
-    entries: list[tuple[str, str, str, str]] = []
+    entries: list[tuple[str, str | None, str, str]] = []
     for relative in sorted(copied, key=lambda item: item.as_posix()):
         if relative.suffix.lower() != ".html":
             continue
@@ -285,7 +301,7 @@ def write_sitemaps(output: Path, copied: set[PurePosixPath]) -> tuple[int, int]:
             (
                 "  <url>",
                 f"    <loc>{html.escape(loc, quote=True)}</loc>",
-                f"    <lastmod>{lastmod}</lastmod>",
+                *((f"    <lastmod>{lastmod}</lastmod>",) if lastmod else ()),
                 f"    <changefreq>{changefreq}</changefreq>",
                 f"    <priority>{priority}</priority>",
                 "  </url>",
