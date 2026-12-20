@@ -190,6 +190,13 @@
       margin-bottom: clamp(24px, 4vw, 40px);
       text-align: center;
     }
+    /* Keep the publisher's grid marker and show articles from the first paint. */
+    .blog-grid.fade-in {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
     .blog-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
