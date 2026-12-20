@@ -1,0 +1,49 @@
+/* A static reading stop after the page’s links and breadcrumb. */
+main > .ai-summary {
+  display: block;
+  position: relative;
+  background: var(--primary-dark);
+  color: var(--text-light);
+  border-top: 1px solid var(--tertiary-dark);
+  padding: clamp(2rem, 5vw, 4.5rem) max(1.25rem, 5vw);
+  grid-column: 1 / -1;
+  text-align: left;
+}
+main > .ai-summary > div {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding-inline-start: clamp(1rem, 3vw, 2rem);
+  border-inline-start: 3px solid var(--copper);
+}
+main > .ai-summary span {
+  font: 700 .78rem/1.5 Inter, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--copper-light);
+}
+main > .ai-summary h2 {
+  margin: .55rem 0 .7rem;
+  font: 700 clamp(1.35rem, 2.4vw, 1.9rem)/1.2 "Space Grotesk", sans-serif;
+  color: var(--text-light);
+  text-wrap: balance;
+}
+main > .ai-summary p {
+  margin: 0;
+  color: var(--slate-300);
+  font: 400 1.05rem/1.68 Inter, sans-serif;
+  text-indent: 0;
+  text-wrap: pretty;
+}
+main > .ai-summary a {
+  color: var(--copper-light);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  scroll-margin-block: 9rem;
+}
+main > .ai-summary a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  main > .ai-summary { padding-bottom: 6rem; }
+}
