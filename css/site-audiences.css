@@ -12,6 +12,18 @@ html:root { scrollbar-gutter: stable; }
   .navbar .site-identity .site-emblem { width: 48px; height: 48px; }
 }
 
+/* Use the same text metrics for the wordmark, chat button, menu and links. */
+.navbar :is(.site-identity, .imchat-launch, .nav-links) {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+/* Leave room for chat and the menu on the narrowest phones. */
+@media (max-width: 340px) {
+  .navbar .site-identity { gap: 6px; font-size: .875rem; }
+}
+
 /* Audience links use the shared site header on desktop and in the mobile sidebar. */
 .audience-nav { position: relative; }
 .audience-nav summary {
