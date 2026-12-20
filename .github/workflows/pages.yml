@@ -35,6 +35,8 @@ jobs:
           cache-dependency-path: worker/package-lock.json
       - name: Build and validate site artifact
         run: python tools/build-pages-artifact.py --output "${{ runner.temp }}/island-mountain-validation"
+      - name: Validate search summaries, previews and generated article
+        run: python tools/search-page-gate.py "${{ runner.temp }}/island-mountain-validation"
       - name: Confirm hidden publish files are in the built artifact
         run: |
           test -f "${{ runner.temp }}/island-mountain-validation/.nojekyll"
