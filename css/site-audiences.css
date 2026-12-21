@@ -165,7 +165,7 @@ body .navbar > .container { padding-inline: 11px 15px; }
 body .navbar .site-identity .site-emblem { width: 50px; height: 50px; }
 body .navbar .nav-cta { border-radius: 24px; }
 main [id] {
-  scroll-margin-top: max(var(--nav-height), calc(var(--float-height) + var(--float-top) + env(safe-area-inset-top, 0px) + 10px));
+  scroll-margin-top: max(var(--nav-height), calc(var(--pill-bottom) + 10px));
 }
 
 /* Keep the navy header legible on light Careers pages. */
@@ -182,17 +182,84 @@ body.careers-page .navbar .hamburger span { background: #f8fafc; }
   .storm > .night-wrap { padding-top: env(safe-area-inset-top, 0px); }
 }
 
-/* Let the homepage copy pass behind the bar without painting over the coast. */
-@supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
-  .storm-copy {
-    --pill-center: calc(var(--float-top) + var(--float-height) / 2 + env(safe-area-inset-top, 0px));
-    animation: pass-behind-nav linear both;
-    animation-timeline: view(block var(--pill-center) 0px);
-    animation-range: exit-crossing 0% exit-crossing 100%;
+/* Match the physical lower edge of the pill, including the device inset. */
+@media screen {
+  :root {
+    --pill-bottom: calc(var(--float-top) + var(--float-height) + env(safe-area-inset-top, 0px));
   }
-  @keyframes pass-behind-nav {
-    from { clip-path: inset(0 -12px -12px); }
-    to { clip-path: inset(100% -12px -12px); }
+  @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
+    .storm-copy, .services .words, .services .banner .utility, .library-hero .field,
+    :is(main, .career-hero) :is(
+      h1, h2, h3, h4, h5, h6, .night-label, .flag, .eyebrow, .career-eyebrow,
+      .article-meta, .hero-badge, .product, .bw-label, .au-eyebrow, .au-eyebrow-c
+    ):not(.storm-copy *, .services .words *, .turn-card *, .sr-only, .visually-hidden):not(.au-reveal, .au-stagger > *) {
+      animation: pass-behind-nav linear forwards;
+      animation-timeline: view(block var(--pill-bottom) 0px);
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    @keyframes pass-behind-nav {
+      from { clip-path: inset(0 -12px -12px); }
+      to { clip-path: inset(100% -12px 0); }
+    }
+  }
+  /* Leave entrance animations intact on headings that use the measured cut. */
+  .clip-at-pill { clip-path: var(--pill-clip, none); }
+  .clip-at-pill:not(.au-reveal, .au-stagger > *) { animation: none !important; }
+}
+
+@media screen {
+  /* Add the same inset to short introductions as the fixed navigation gets.
+     Keep the section backdrop flush with the viewport. */
+  main :is(.blog-index, .bw-contact, .eoc-hero, .au-hero, .em-service-hero[id]:not(.about-team-hero)) > .container,
+  main .section-first > .container > .rc-wrap,
+  .places.campus .cover, .places.directory .opening {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Let the full image extend to the viewport edge. Reserve space only for the foreground. */
+  .library .library-bg { inset: 0; }
+  .library { padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px)); }
+  .services { padding-top: 0; }
+  .services .map-notes { position: absolute; inset: 0; pointer-events: none; }
+  .services .banner {
+    --clearance: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+    overflow: clip;
+    padding-top: var(--clearance);
+    min-height: calc(clamp(526px, 40vw, 775px) + var(--clearance));
+  }
+}
+@media screen and (width > 760px) {
+  .services .carto {
+    width: auto;
+    height: max(100%, 41.4vw);
+    right: auto;
+  }
+}
+@media screen and (width > 1240px) {
+  .services .carto { left: 28%; }
+}
+@media screen and (width > 760px) and (max-width:945px) {
+  .services .banner { min-height: calc(486px + var(--clearance)); }
+}
+@media screen and (max-width:999px) {
+  .library .hero-compact { background: transparent; }
+  .library .library-bg::after {
+    background: linear-gradient(90deg, rgb(6 16 34 / .61), rgb(8 19 36 / .18)),
+                linear-gradient(180deg, rgb(8 20 39 / .45), rgb(3 18 32 / .51) 30%, rgb(3 15 28 / .06) 54%, rgb(7 19 33 / .38) 80%);
+  }
+}
+@media screen and (max-width:760px) {
+  .services .banner { min-height: 0; }
+  .services .utility { top: calc(var(--pill-bottom) + 16px); }
+  .services .carto {
+    /* The hospital sits at 47.8% across and 31.9% down the 1917 by 1071 map. */
+    width: max(115%, calc((var(--pill-bottom) + 62px) * 5.62));
+    left: max(212px, 57%);
+    transform: translateX(-47.8%);
+  }
+  .services .carto::before {
+    background: linear-gradient(180deg, rgb(8 19 35 / .14) calc(var(--pill-bottom) + 50px), rgb(8 19 35 / .81) calc(var(--pill-bottom) + 145px), var(--deep) calc(var(--pill-bottom) + 260px)),
+                linear-gradient(90deg, rgb(8 19 35 / .45), transparent);
   }
 }
 
