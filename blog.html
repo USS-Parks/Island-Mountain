@@ -53,6 +53,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=8">
   <link rel="stylesheet" href="css/style.min.css?v=17">
   <link rel="stylesheet" href="css/card-nodes.min.css?v=3">
+  <!-- Start the two opening covers with the same responsive selection as the grid. -->
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="/images/sized/blog-the-moving-ceiling-v2-480.webp 480w, /images/sized/blog-the-moving-ceiling-v2-800.webp 800w, /images/social/blog-the-moving-ceiling-v2.jpg 1200w"
+        imagesizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px">
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="/images/sized/blog-php2shell-patch-window-v2-480.webp 480w, /images/sized/blog-php2shell-patch-window-v2-800.webp 800w, /images/social/blog-php2shell-patch-window-v2.jpg 1200w"
+        imagesizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px">
   <link rel="stylesheet" href="icons/remixicon.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="icons/remixicon.css"></noscript>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -311,6 +318,46 @@
       color: var(--copper-light);
     }
 
+    /* The image is the whole link. Print and forced colors use the text link. */
+    .blog-card-art { display: none; }
+
+    @media screen and (forced-colors: none) {
+      .blog-card--cover {
+        padding: 0;
+      }
+
+      .blog-card--cover h2 {
+        margin: 0;
+        border-radius: calc(var(--border-radius) - 1px);
+      }
+
+      .blog-card-art,
+      .blog-card-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: inherit;
+      }
+
+      .blog-card-art:focus-visible {
+        outline: 3px solid var(--copper-light);
+        outline-offset: 4px;
+      }
+
+      .blog-card--cover .blog-card-title { display: none; }
+
+      /* Keep the publication date, topics and summary available to screen readers. */
+      .blog-card--cover .blog-card-meta,
+      .blog-card--cover .blog-card-excerpt {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
     .blog-subtitle {
       font-size: 1.15rem;
       color: rgba(255, 255, 255, 0.88);
@@ -409,617 +456,995 @@
     <div class="container">
       <h1>Blog</h1>
       <div class="blog-grid fade-in">
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <time class="blog-card-date" datetime="2026-11-29">November 29, 2026</time>
             <span class="blog-card-tag tag-white-paper">White paper</span>
           </div>
-          <h2><a href="blog/the-moving-ceiling.html">The Moving Ceiling</a></h2>
+          <h2>
+            <a href="blog/the-moving-ceiling.html" class="blog-card-art">
+              <img src="/images/social/blog-the-moving-ceiling-v2.jpg"
+                   srcset="/images/sized/blog-the-moving-ceiling-v2-480.webp 480w, /images/sized/blog-the-moving-ceiling-v2-800.webp 800w, /images/social/blog-the-moving-ceiling-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Moving Ceiling" fetchpriority="high" decoding="async">
+            </a>
+            <a href="blog/the-moving-ceiling.html" class="blog-card-title">The Moving Ceiling</a>
+          </h2>
           <p class="blog-card-excerpt">Basho Parks examines how FEMA’s CPG 201 handles AI-augmented threats and makes the case for analog verification in emergency operations.</p>
-          <a href="blog/the-moving-ceiling.html" class="blog-card-read" aria-label="Read The Moving Ceiling">Read &rarr;</a>
         </div>
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">October 28, 2026</span>
             <span class="blog-card-tag tag-technical">Security</span>
             <span class="blog-card-tag tag-financial">#PHP2Shell</span>
           </div>
-          <h2><a href="blog/php2shell-patch-window.html">PHP2Shell and the Twelve-Hour Patch Window</a></h2>
+          <h2>
+            <a href="blog/php2shell-patch-window.html" class="blog-card-art">
+              <img src="/images/social/blog-php2shell-patch-window-v2.jpg"
+                   srcset="/images/sized/blog-php2shell-patch-window-v2-480.webp 480w, /images/sized/blog-php2shell-patch-window-v2-800.webp 800w, /images/social/blog-php2shell-patch-window-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="PHP2Shell and the Twelve-Hour Patch Window" fetchpriority="high" decoding="async">
+            </a>
+            <a href="blog/php2shell-patch-window.html" class="blog-card-title">PHP2Shell and the Twelve-Hour Patch Window</a>
+          </h2>
           <p class="blog-card-excerpt">PHP2Shell's patch window was negative. Working exploits hit servers about twelve hours before PHP shipped a fix. What to patch, switch off and rotate this week.</p>
-          <a href="blog/php2shell-patch-window.html" class="blog-card-read" aria-label="Read PHP2Shell and the Twelve-Hour Patch Window">Read &rarr;</a>
         </div>
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 28, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
             <span class="blog-card-tag tag-financial">#CasinoOperations</span>
           </div>
-          <h2><a href="blog/surveillance-expertise-is-institutional-memory.html">Surveillance Expertise Is Institutional Memory</a></h2>
+          <h2>
+            <a href="blog/surveillance-expertise-is-institutional-memory.html" class="blog-card-art">
+              <img src="/images/social/blog-surveillance-expertise-is-institutional-memory-v2.jpg"
+                   srcset="/images/sized/blog-surveillance-expertise-is-institutional-memory-v2-480.webp 480w, /images/sized/blog-surveillance-expertise-is-institutional-memory-v2-800.webp 800w, /images/social/blog-surveillance-expertise-is-institutional-memory-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Surveillance Expertise Is Institutional Memory" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/surveillance-expertise-is-institutional-memory.html" class="blog-card-title">Surveillance Expertise Is Institutional Memory</a>
+          </h2>
           <p class="blog-card-excerpt">A veteran surveillance lead spots a change in a familiar routine. Explore how teams can pass that judgment on to the next shift.</p>
-          <a href="blog/surveillance-expertise-is-institutional-memory.html" class="blog-card-read" aria-label="Read Surveillance Expertise Is Institutional Memory">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p14 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 27, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">#CasinoCompliance</span>
           </div>
-          <h2><a href="blog/an-anomaly-score-can-t-read-the-floor.html">An Anomaly Score Can&#x27;t Read the Floor</a></h2>
+          <h2>
+            <a href="blog/an-anomaly-score-can-t-read-the-floor.html" class="blog-card-art">
+              <img src="/images/social/blog-an-anomaly-score-can-t-read-the-floor-v2.jpg"
+                   srcset="/images/sized/blog-an-anomaly-score-can-t-read-the-floor-v2-480.webp 480w, /images/sized/blog-an-anomaly-score-can-t-read-the-floor-v2-800.webp 800w, /images/social/blog-an-anomaly-score-can-t-read-the-floor-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="An Anomaly Score Can&#x27;t Read the Floor" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/an-anomaly-score-can-t-read-the-floor.html" class="blog-card-title">An Anomaly Score Can&#x27;t Read the Floor</a>
+          </h2>
           <p class="blog-card-excerpt">Follow one casino AML alert through the night and you'll see where AI belongs in the review, and where it doesn't.</p>
-          <a href="blog/an-anomaly-score-can-t-read-the-floor.html" class="blog-card-read" aria-label="Read An Anomaly Score Can't Read the Floor">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p13 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 26, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
             <span class="blog-card-tag tag-financial">#CloudSecurity</span>
           </div>
-          <h2><a href="blog/read-the-cloud-contract-beside-the-architecture.html">Read the Cloud Contract Beside the Architecture</a></h2>
+          <h2>
+            <a href="blog/read-the-cloud-contract-beside-the-architecture.html" class="blog-card-art">
+              <img src="/images/social/blog-read-the-cloud-contract-beside-the-architecture-v2.jpg"
+                   srcset="/images/sized/blog-read-the-cloud-contract-beside-the-architecture-v2-480.webp 480w, /images/sized/blog-read-the-cloud-contract-beside-the-architecture-v2-800.webp 800w, /images/social/blog-read-the-cloud-contract-beside-the-architecture-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Read the Cloud Contract Beside the Architecture" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/read-the-cloud-contract-beside-the-architecture.html" class="blog-card-title">Read the Cloud Contract Beside the Architecture</a>
+          </h2>
           <p class="blog-card-excerpt">Data location and data custody aren't the same thing, so read seven clauses before you believe a cloud region selector.</p>
-          <a href="blog/read-the-cloud-contract-beside-the-architecture.html" class="blog-card-read" aria-label="Read Read the Cloud Contract Beside the Architecture">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p12 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 25, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">#LocalLLM</span>
           </div>
-          <h2><a href="blog/running-two-dgx-sparks-locally.html">Running two DGX Sparks locally</a></h2>
+          <h2>
+            <a href="blog/running-two-dgx-sparks-locally.html" class="blog-card-art">
+              <img src="/images/social/blog-running-two-dgx-sparks-locally-v2.jpg"
+                   srcset="/images/sized/blog-running-two-dgx-sparks-locally-v2-480.webp 480w, /images/sized/blog-running-two-dgx-sparks-locally-v2-800.webp 800w, /images/social/blog-running-two-dgx-sparks-locally-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Running two DGX Sparks locally" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/running-two-dgx-sparks-locally.html" class="blog-card-title">Running two DGX Sparks locally</a>
+          </h2>
           <p class="blog-card-excerpt">Two DGX Sparks running DeepSeek 0731 tied a four-GPU rig on graded output at a quarter of its price and a seventh of its speed.</p>
-          <a href="blog/running-two-dgx-sparks-locally.html" class="blog-card-read" aria-label="Read Running two DGX Sparks locally">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p11 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 24, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-financial">#IndigenousDataSovereignty</span>
           </div>
-          <h2><a href="blog/sovereignty-changes-the-requirements.html">Sovereignty Changes the Requirements</a></h2>
+          <h2>
+            <a href="blog/sovereignty-changes-the-requirements.html" class="blog-card-art">
+              <img src="/images/social/blog-sovereignty-changes-the-requirements-v2.jpg"
+                   srcset="/images/sized/blog-sovereignty-changes-the-requirements-v2-480.webp 480w, /images/sized/blog-sovereignty-changes-the-requirements-v2-800.webp 800w, /images/social/blog-sovereignty-changes-the-requirements-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Sovereignty Changes the Requirements" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/sovereignty-changes-the-requirements.html" class="blog-card-title">Sovereignty Changes the Requirements</a>
+          </h2>
           <p class="blog-card-excerpt">A tribal nation is a sovereign government, not a vertical market, and that one fact reorders every technical question an AI project thought was settled.</p>
-          <a href="blog/sovereignty-changes-the-requirements.html" class="blog-card-read" aria-label="Read Sovereignty Changes the Requirements">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p11 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 22, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
             <span class="blog-card-tag tag-financial">#EnterpriseAI</span>
           </div>
-          <h2><a href="blog/snake-oil-passing-for-water.html">Snake Oil Passing for Water</a></h2>
+          <h2>
+            <a href="blog/snake-oil-passing-for-water.html" class="blog-card-art">
+              <img src="/images/social/blog-snake-oil-passing-for-water-v2.jpg"
+                   srcset="/images/sized/blog-snake-oil-passing-for-water-v2-480.webp 480w, /images/sized/blog-snake-oil-passing-for-water-v2-800.webp 800w, /images/social/blog-snake-oil-passing-for-water-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Snake Oil Passing for Water" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/snake-oil-passing-for-water.html" class="blog-card-title">Snake Oil Passing for Water</a>
+          </h2>
           <p class="blog-card-excerpt">Enterprise AI revenue that's really account teams moving money inside license agreements, and why the bookkeeping is the tell.</p>
-          <a href="blog/snake-oil-passing-for-water.html" class="blog-card-read" aria-label="Read Snake Oil Passing for Water">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p10 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 21, 2026</span>
             <span class="blog-card-tag tag-technical">Security</span>
             <span class="blog-card-tag tag-financial">#ShadowAI</span>
           </div>
-          <h2><a href="blog/shadow-ai-usually-arrives-before-policy.html">Shadow AI Usually Arrives Before Policy</a></h2>
+          <h2>
+            <a href="blog/shadow-ai-usually-arrives-before-policy.html" class="blog-card-art">
+              <img src="/images/social/blog-shadow-ai-usually-arrives-before-policy-v2.jpg"
+                   srcset="/images/sized/blog-shadow-ai-usually-arrives-before-policy-v2-480.webp 480w, /images/sized/blog-shadow-ai-usually-arrives-before-policy-v2-800.webp 800w, /images/social/blog-shadow-ai-usually-arrives-before-policy-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Shadow AI Usually Arrives Before Policy" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/shadow-ai-usually-arrives-before-policy.html" class="blog-card-title">Shadow AI Usually Arrives Before Policy</a>
+          </h2>
           <p class="blog-card-excerpt">To the CIO who just discovered forty browser tabs of unapproved AI:</p>
-          <a href="blog/shadow-ai-usually-arrives-before-policy.html" class="blog-card-read" aria-label="Read Shadow AI Usually Arrives Before Policy">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p09 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 20, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">#InstitutionalCapacity</span>
           </div>
-          <h2><a href="blog/a-deployment-should-have-an-ending.html">A Deployment Should Have an Ending</a></h2>
+          <h2>
+            <a href="blog/a-deployment-should-have-an-ending.html" class="blog-card-art">
+              <img src="/images/social/blog-a-deployment-should-have-an-ending-v2.jpg"
+                   srcset="/images/sized/blog-a-deployment-should-have-an-ending-v2-480.webp 480w, /images/sized/blog-a-deployment-should-have-an-ending-v2-800.webp 800w, /images/social/blog-a-deployment-should-have-an-ending-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="A Deployment Should Have an Ending" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/a-deployment-should-have-an-ending.html" class="blog-card-title">A Deployment Should Have an Ending</a>
+          </h2>
           <p class="blog-card-excerpt">Before the arrival date gets scheduled, I want the departure test written.</p>
-          <a href="blog/a-deployment-should-have-an-ending.html" class="blog-card-read" aria-label="Read A Deployment Should Have an Ending">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p08 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 19, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">#CapacityPlanning</span>
           </div>
-          <h2><a href="blog/concurrency-is-a-workflow-question.html">Concurrency Is a Workflow Question</a></h2>
+          <h2>
+            <a href="blog/concurrency-is-a-workflow-question.html" class="blog-card-art">
+              <img src="/images/social/blog-concurrency-is-a-workflow-question-v2.jpg"
+                   srcset="/images/sized/blog-concurrency-is-a-workflow-question-v2-480.webp 480w, /images/sized/blog-concurrency-is-a-workflow-question-v2-800.webp 800w, /images/social/blog-concurrency-is-a-workflow-question-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Concurrency Is a Workflow Question" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/concurrency-is-a-workflow-question.html" class="blog-card-title">Concurrency Is a Workflow Question</a>
+          </h2>
           <p class="blog-card-excerpt">Before any sizing conversation we ask for a one-page load profile, because concurrency is a question about the workflow, not the hardware.</p>
-          <a href="blog/concurrency-is-a-workflow-question.html" class="blog-card-read" aria-label="Read Concurrency Is a Workflow Question">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p07 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 18, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
             <span class="blog-card-tag tag-financial">#HealthcareAI</span>
           </div>
-          <h2><a href="blog/a-baa-is-not-an-architecture.html">A BAA Is Not an Architecture</a></h2>
+          <h2>
+            <a href="blog/a-baa-is-not-an-architecture.html" class="blog-card-art">
+              <img src="/images/social/blog-a-baa-is-not-an-architecture-v2.jpg"
+                   srcset="/images/sized/blog-a-baa-is-not-an-architecture-v2-480.webp 480w, /images/sized/blog-a-baa-is-not-an-architecture-v2-800.webp 800w, /images/social/blog-a-baa-is-not-an-architecture-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="A BAA Is Not an Architecture" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/a-baa-is-not-an-architecture.html" class="blog-card-title">A BAA Is Not an Architecture</a>
+          </h2>
           <p class="blog-card-excerpt">“We signed the BAA, so we’re covered.”</p>
-          <a href="blog/a-baa-is-not-an-architecture.html" class="blog-card-read" aria-label="Read A BAA Is Not an Architecture">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p06 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 17, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">#LegalAI</span>
           </div>
-          <h2><a href="blog/the-docketing-clerk-is-part-of-the-architecture.html">The Docketing Clerk Is Part of the Architecture</a></h2>
+          <h2>
+            <a href="blog/the-docketing-clerk-is-part-of-the-architecture.html" class="blog-card-art">
+              <img src="/images/social/blog-the-docketing-clerk-is-part-of-the-architecture-v2.jpg"
+                   srcset="/images/sized/blog-the-docketing-clerk-is-part-of-the-architecture-v2-480.webp 480w, /images/sized/blog-the-docketing-clerk-is-part-of-the-architecture-v2-800.webp 800w, /images/social/blog-the-docketing-clerk-is-part-of-the-architecture-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Docketing Clerk Is Part of the Architecture" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/the-docketing-clerk-is-part-of-the-architecture.html" class="blog-card-title">The Docketing Clerk Is Part of the Architecture</a>
+          </h2>
           <p class="blog-card-excerpt">It's 4:47 on a Friday, a court notice just landed, and the docketing clerk, not the model, still owns the controlling deadline.</p>
-          <a href="blog/the-docketing-clerk-is-part-of-the-architecture.html" class="blog-card-read" aria-label="Read The Docketing Clerk Is Part of the Architecture">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p05 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 14, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-financial">#AIDiscovery</span>
           </div>
-          <h2><a href="blog/discovery-can-kill-the-project.html">Discovery Can Kill the Project</a></h2>
+          <h2>
+            <a href="blog/discovery-can-kill-the-project.html" class="blog-card-art">
+              <img src="/images/social/blog-discovery-can-kill-the-project-v2.jpg"
+                   srcset="/images/sized/blog-discovery-can-kill-the-project-v2-480.webp 480w, /images/sized/blog-discovery-can-kill-the-project-v2-800.webp 800w, /images/social/blog-discovery-can-kill-the-project-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Discovery Can Kill the Project" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/discovery-can-kill-the-project.html" class="blog-card-title">Discovery Can Kill the Project</a>
+          </h2>
           <p class="blog-card-excerpt">Discovery runs under six clauses built to make failure possible, because a sales process that can't fail can't be trusted.</p>
-          <a href="blog/discovery-can-kill-the-project.html" class="blog-card-read" aria-label="Read Discovery Can Kill the Project">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p04 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 13, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-financial">#AIAdoption</span>
           </div>
-          <h2><a href="blog/onboarding-is-part-of-the-system.html">Onboarding Is Part of the System</a></h2>
+          <h2>
+            <a href="blog/onboarding-is-part-of-the-system.html" class="blog-card-art">
+              <img src="/images/social/blog-onboarding-is-part-of-the-system-v2.jpg"
+                   srcset="/images/sized/blog-onboarding-is-part-of-the-system-v2-480.webp 480w, /images/sized/blog-onboarding-is-part-of-the-system-v2-800.webp 800w, /images/social/blog-onboarding-is-part-of-the-system-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Onboarding Is Part of the System" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/onboarding-is-part-of-the-system.html" class="blog-card-title">Onboarding Is Part of the System</a>
+          </h2>
           <p class="blog-card-excerpt">“Training is the tour at the end, right?”</p>
-          <a href="blog/onboarding-is-part-of-the-system.html" class="blog-card-read" aria-label="Read Onboarding Is Part of the System">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p03 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 12, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">#DataCenterOperations</span>
           </div>
-          <h2><a href="blog/the-facility-survey-can-sink-a-good-deployment.html">The Facility Survey Can Sink a Good Deployment</a></h2>
+          <h2>
+            <a href="blog/the-facility-survey-can-sink-a-good-deployment.html" class="blog-card-art">
+              <img src="/images/social/blog-the-facility-survey-can-sink-a-good-deployment-v2.jpg"
+                   srcset="/images/sized/blog-the-facility-survey-can-sink-a-good-deployment-v2-480.webp 480w, /images/sized/blog-the-facility-survey-can-sink-a-good-deployment-v2-800.webp 800w, /images/social/blog-the-facility-survey-can-sink-a-good-deployment-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Facility Survey Can Sink a Good Deployment" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/the-facility-survey-can-sink-a-good-deployment.html" class="blog-card-title">The Facility Survey Can Sink a Good Deployment</a>
+          </h2>
           <p class="blog-card-excerpt">Measure the building before you sign for the machine.</p>
-          <a href="blog/the-facility-survey-can-sink-a-good-deployment.html" class="blog-card-read" aria-label="Read The Facility Survey Can Sink a Good Deployment">Read &rarr;</a>
         </div>
         <!-- Authority campaign: p02 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 11, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
             <span class="blog-card-tag tag-financial">#AIGovernance</span>
           </div>
-          <h2><a href="blog/the-compliance-officer-knows-where-the-risk-lives.html">The Compliance Officer Knows Where the Risk Lives</a></h2>
+          <h2>
+            <a href="blog/the-compliance-officer-knows-where-the-risk-lives.html" class="blog-card-art">
+              <img src="/images/social/blog-the-compliance-officer-knows-where-the-risk-lives-v2.jpg"
+                   srcset="/images/sized/blog-the-compliance-officer-knows-where-the-risk-lives-v2-480.webp 480w, /images/sized/blog-the-compliance-officer-knows-where-the-risk-lives-v2-800.webp 800w, /images/social/blog-the-compliance-officer-knows-where-the-risk-lives-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Compliance Officer Knows Where the Risk Lives" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/the-compliance-officer-knows-where-the-risk-lives.html" class="blog-card-title">The Compliance Officer Knows Where the Risk Lives</a>
+          </h2>
           <p class="blog-card-excerpt">To the compliance officer who just heard there’s an AI pilot starting:</p>
-          <a href="blog/the-compliance-officer-knows-where-the-risk-lives.html" class="blog-card-read" aria-label="Read The Compliance Officer Knows Where the Risk Lives">Read &rarr;</a>
         </div>
         <!-- Article: The smaller system -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 10, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-financial">Financial</span>
           </div>
-          <h2><a href="blog/right-sizing-ai-infrastructure-smaller-system.html">The Smaller System Is Often the Honest Answer</a></h2>
+          <h2>
+            <a href="blog/right-sizing-ai-infrastructure-smaller-system.html" class="blog-card-art">
+              <img src="/images/social/blog-right-sizing-ai-infrastructure-smaller-system-v2.jpg"
+                   srcset="/images/sized/blog-right-sizing-ai-infrastructure-smaller-system-v2-480.webp 480w, /images/sized/blog-right-sizing-ai-infrastructure-smaller-system-v2-800.webp 800w, /images/social/blog-right-sizing-ai-infrastructure-smaller-system-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Smaller System Is Often the Honest Answer" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/right-sizing-ai-infrastructure-smaller-system.html" class="blog-card-title">The Smaller System Is Often the Honest Answer</a>
+          </h2>
           <p class="blog-card-excerpt">The smaller system is often the honest answer, because headroom nobody can justify starts billing for power, cooling and attention on day one.</p>
-          <a href="blog/right-sizing-ai-infrastructure-smaller-system.html" class="blog-card-read" aria-label="Read The Smaller System Is Often the Honest Answer">Read &rarr;</a>
         </div>
 
         <!-- Article: The idle-GPU problem -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 9, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">Financial</span>
           </div>
-          <h2><a href="blog/superlinked-sie-self-hosted-inference.html">Self-Hosted Inference and the Idle-GPU Problem: What Superlinked's SIE Changes</a></h2>
+          <h2>
+            <a href="blog/superlinked-sie-self-hosted-inference.html" class="blog-card-art">
+              <img src="/images/social/blog-superlinked-sie-self-hosted-inference-v2.jpg"
+                   srcset="/images/sized/blog-superlinked-sie-self-hosted-inference-v2-480.webp 480w, /images/sized/blog-superlinked-sie-self-hosted-inference-v2-800.webp 800w, /images/social/blog-superlinked-sie-self-hosted-inference-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Self-Hosted Inference and the Idle-GPU Problem: What Superlinked&#x27;s SIE Changes" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/superlinked-sie-self-hosted-inference.html" class="blog-card-title">Self-Hosted Inference and the Idle-GPU Problem: What Superlinked's SIE Changes</a>
+          </h2>
           <p class="blog-card-excerpt">Small models didn't move the inference bill because the money sits in idle reserved GPUs, and Superlinked's open-source SIE serves 85-plus models from one process.</p>
-          <a href="blog/superlinked-sie-self-hosted-inference.html" class="blog-card-read" aria-label="Read Self-Hosted Inference and the Idle-GPU Problem">Read &rarr;</a>
         </div>
 
         <!-- Article: The library that burns -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">August 2, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/capturing-institutional-knowledge-without-surveillance.html">When the Expert Retires, the Library Burns: Capturing Institutional Knowledge Without Building Surveillance</a></h2>
+          <h2>
+            <a href="blog/capturing-institutional-knowledge-without-surveillance.html" class="blog-card-art">
+              <img src="/images/social/blog-capturing-institutional-knowledge-without-surveillance-v2.jpg"
+                   srcset="/images/sized/blog-capturing-institutional-knowledge-without-surveillance-v2-480.webp 480w, /images/sized/blog-capturing-institutional-knowledge-without-surveillance-v2-800.webp 800w, /images/social/blog-capturing-institutional-knowledge-without-surveillance-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="When the Expert Retires, the Library Burns: Capturing Institutional Knowledge Without Building Surveillance" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/capturing-institutional-knowledge-without-surveillance.html" class="blog-card-title">When the Expert Retires, the Library Burns: Capturing Institutional Knowledge Without Building Surveillance</a>
+          </h2>
           <p class="blog-card-excerpt">Every retirement is a library that burns, and AI can keep the context the expert's judgment ran on without turning into surveillance.</p>
-          <a href="blog/capturing-institutional-knowledge-without-surveillance.html" class="blog-card-read" aria-label="Read When the Expert Retires, the Library Burns">Read &rarr;</a>
         </div>
 
         <!-- Article: The giant motor mistake -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 30, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/ai-electricity-analogy-giant-motor.html">AI Is Electricity in 1895, and Everybody&#39;s Shopping for the Biggest Motor in the County</a></h2>
+          <h2>
+            <a href="blog/ai-electricity-analogy-giant-motor.html" class="blog-card-art">
+              <img src="/images/social/blog-ai-electricity-analogy-giant-motor-v2.jpg"
+                   srcset="/images/sized/blog-ai-electricity-analogy-giant-motor-v2-480.webp 480w, /images/sized/blog-ai-electricity-analogy-giant-motor-v2-800.webp 800w, /images/social/blog-ai-electricity-analogy-giant-motor-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="AI Is Electricity in 1895, and Everybody&#x27;s Shopping for the Biggest Motor in the County" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/ai-electricity-analogy-giant-motor.html" class="blog-card-title">AI Is Electricity in 1895, and Everybody&#39;s Shopping for the Biggest Motor in the County</a>
+          </h2>
           <p class="blog-card-excerpt">Most AI buying repeats the 1895 mistake, one giant motor where the steam engine stood, when the gains came from a motor on every machine.</p>
-          <a href="blog/ai-electricity-analogy-giant-motor.html" class="blog-card-read" aria-label="Read The AI Electricity Analogy: Don't Buy the Giant Motor">Read &rarr;</a>
         </div>
 
         <!-- Article: The Island Mountain Doctrine -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 28, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/the-island-mountain-doctrine.html">The Island Mountain Doctrine, Distilled</a></h2>
+          <h2>
+            <a href="blog/the-island-mountain-doctrine.html" class="blog-card-art">
+              <img src="/images/social/blog-the-island-mountain-doctrine-v2.jpg"
+                   srcset="/images/sized/blog-the-island-mountain-doctrine-v2-480.webp 480w, /images/sized/blog-the-island-mountain-doctrine-v2-800.webp 800w, /images/social/blog-the-island-mountain-doctrine-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Island Mountain Doctrine, Distilled" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/the-island-mountain-doctrine.html" class="blog-card-title">The Island Mountain Doctrine, Distilled</a>
+          </h2>
           <p class="blog-card-excerpt">Island Mountain's founding doctrine, distilled: the implementation gap it answers, the credo's chain of command, the seven-phase method and the refusals on the record.</p>
-          <a href="blog/the-island-mountain-doctrine.html" class="blog-card-read" aria-label="Read The Island Mountain Doctrine, Distilled">Read &rarr;</a>
         </div>
 
         <!-- Article: ZimReaper session authority -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 26, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/zimreaper-session-authority-ai-agent-credentials.html">ZimReaper Ran With a Human's Session. So Does Your AI Agent.</a></h2>
+          <h2>
+            <a href="blog/zimreaper-session-authority-ai-agent-credentials.html" class="blog-card-art">
+              <img src="/images/social/blog-zimreaper-session-authority-ai-agent-credentials-v2.jpg"
+                   srcset="/images/sized/blog-zimreaper-session-authority-ai-agent-credentials-v2-480.webp 480w, /images/sized/blog-zimreaper-session-authority-ai-agent-credentials-v2-800.webp 800w, /images/social/blog-zimreaper-session-authority-ai-agent-credentials-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="ZimReaper Ran With a Human&#x27;s Session. So Does Your AI Agent." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/zimreaper-session-authority-ai-agent-credentials.html" class="blog-card-title">ZimReaper Ran With a Human's Session. So Does Your AI Agent.</a>
+          </h2>
           <p class="blog-card-excerpt">ZimReaper ran on a user's own Zimbra session and minted a password that survives a reset, and that's the default shape of an AI agent.</p>
-          <a href="blog/zimreaper-session-authority-ai-agent-credentials.html" class="blog-card-read" aria-label="Read ZimReaper: Session Authority and AI Agent Credentials">Read &rarr;</a>
         </div>
 
         <!-- Article: Bonsai 27B -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 25, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/bonsai-27b-phone-local-ai.html">Bonsai 27B Runs on a Phone. The Sovereignty Math Just Moved Again.</a></h2>
+          <h2>
+            <a href="blog/bonsai-27b-phone-local-ai.html" class="blog-card-art">
+              <img src="/images/social/blog-bonsai-27b-phone-local-ai-v2.jpg"
+                   srcset="/images/sized/blog-bonsai-27b-phone-local-ai-v2-480.webp 480w, /images/sized/blog-bonsai-27b-phone-local-ai-v2-800.webp 800w, /images/social/blog-bonsai-27b-phone-local-ai-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Bonsai 27B Runs on a Phone. The Sovereignty Math Just Moved Again." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/bonsai-27b-phone-local-ai.html" class="blog-card-title">Bonsai 27B Runs on a Phone. The Sovereignty Math Just Moved Again.</a>
+          </h2>
           <p class="blog-card-excerpt">PrismML squeezed a 27B multimodal model into 3.9 GB on a phone, and the category table shows the deepest cuts land on agentic work.</p>
-          <a href="blog/bonsai-27b-phone-local-ai.html" class="blog-card-read" aria-label="Read Bonsai 27B: 1-Bit Quantization Puts a 27B Model on a Phone">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentic Scar Tissue -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 19, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/agentic-scar-tissue-long-running-agents.html">Agentic Scar Tissue: How Long-Running Agents Drift</a></h2>
+          <h2>
+            <a href="blog/agentic-scar-tissue-long-running-agents.html" class="blog-card-art">
+              <img src="/images/social/blog-agentic-scar-tissue-long-running-agents-v2.jpg"
+                   srcset="/images/sized/blog-agentic-scar-tissue-long-running-agents-v2-480.webp 480w, /images/sized/blog-agentic-scar-tissue-long-running-agents-v2-800.webp 800w, /images/social/blog-agentic-scar-tissue-long-running-agents-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Agentic Scar Tissue: How Long-Running Agents Drift" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/agentic-scar-tissue-long-running-agents.html" class="blog-card-title">Agentic Scar Tissue: How Long-Running Agents Drift</a>
+          </h2>
           <p class="blog-card-excerpt">Left unchecked, a long-running agent's survival strategies become its architecture, so keep an immutable Hour Zero, demand receipts and fingerprint its behavior.</p>
-          <a href="blog/agentic-scar-tissue-long-running-agents.html" class="blog-card-read" aria-label="Read Agentic Scar Tissue: How Long-Running Agents Drift">Read &rarr;</a>
         </div>
 
         <!-- Article: Education Is the Deployment -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 16, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/education-is-the-deployment.html">Education Is the Deployment</a></h2>
+          <h2>
+            <a href="blog/education-is-the-deployment.html" class="blog-card-art">
+              <img src="/images/social/blog-education-is-the-deployment-v2.jpg"
+                   srcset="/images/sized/blog-education-is-the-deployment-v2-480.webp 480w, /images/sized/blog-education-is-the-deployment-v2-800.webp 800w, /images/social/blog-education-is-the-deployment-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Education Is the Deployment" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/education-is-the-deployment.html" class="blog-card-title">Education Is the Deployment</a>
+          </h2>
           <p class="blog-card-excerpt">The companies pulling away in AI are learning faster than everyone else, and forward deployed engineering turns out to be an educational discipline.</p>
-          <a href="blog/education-is-the-deployment.html" class="blog-card-read" aria-label="Read Education Is the Deployment">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentic Infrastructure Control Plane -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 11, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/agentic-infrastructure-control-plane.html">Agentic Infrastructure Is Shedding Its Scaffolding. The Controls Have to Land Somewhere.</a></h2>
+          <h2>
+            <a href="blog/agentic-infrastructure-control-plane.html" class="blog-card-art">
+              <img src="/images/social/blog-agentic-infrastructure-control-plane-v2.jpg"
+                   srcset="/images/sized/blog-agentic-infrastructure-control-plane-v2-480.webp 480w, /images/sized/blog-agentic-infrastructure-control-plane-v2-800.webp 800w, /images/social/blog-agentic-infrastructure-control-plane-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Agentic Infrastructure Is Shedding Its Scaffolding. The Controls Have to Land Somewhere." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/agentic-infrastructure-control-plane.html" class="blog-card-title">Agentic Infrastructure Is Shedding Its Scaffolding. The Controls Have to Land Somewhere.</a>
+          </h2>
           <p class="blog-card-excerpt">Every item on Anthropic's agent roadmap moves a security control out of application code into infrastructure, and the question's whose building it sits in.</p>
-          <a href="blog/agentic-infrastructure-control-plane.html" class="blog-card-read" aria-label="Read Agentic Infrastructure Is Shedding Its Scaffolding">Read &rarr;</a>
         </div>
 
         <!-- Article: The American Open-Source LLM Lab -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 11, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/american-open-source-llm-sovereign-ai.html">Sovereign AI Is Having Its Moment. Now Fund the American Open-Source Lab It Needs.</a></h2>
+          <h2>
+            <a href="blog/american-open-source-llm-sovereign-ai.html" class="blog-card-art">
+              <img src="/images/social/blog-american-open-source-llm-sovereign-ai-v2.jpg"
+                   srcset="/images/sized/blog-american-open-source-llm-sovereign-ai-v2-480.webp 480w, /images/sized/blog-american-open-source-llm-sovereign-ai-v2-800.webp 800w, /images/social/blog-american-open-source-llm-sovereign-ai-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Sovereign AI Is Having Its Moment. Now Fund the American Open-Source Lab It Needs." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/american-open-source-llm-sovereign-ai.html" class="blog-card-title">Sovereign AI Is Having Its Moment. Now Fund the American Open-Source Lab It Needs.</a>
+          </h2>
           <p class="blog-card-excerpt">Even the people selling metered inference admit nobody likes being dependent, so fund an independent American open-weight lab at frontier cadence with no meter.</p>
-          <a href="blog/american-open-source-llm-sovereign-ai.html" class="blog-card-read" aria-label="Read Fund the American Open-Source AI Lab Sovereignty Needs">Read &rarr;</a>
         </div>
 
         <!-- Article: DGX Spark vs RTX PRO 6000 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 10, 2026</span>
             <span class="blog-card-tag tag-technical">Hardware notes, dated</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-financial">Financial</span>
           </div>
-          <h2><a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html">DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough, and When It Isn't</a></h2>
+          <h2>
+            <a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html" class="blog-card-art">
+              <img src="/images/social/blog-dgx-spark-vs-rtx-pro-6000-strix-halo-v2.jpg"
+                   srcset="/images/sized/blog-dgx-spark-vs-rtx-pro-6000-strix-halo-v2-480.webp 480w, /images/sized/blog-dgx-spark-vs-rtx-pro-6000-strix-halo-v2-800.webp 800w, /images/social/blog-dgx-spark-vs-rtx-pro-6000-strix-halo-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough, and When It Isn&#x27;t" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html" class="blog-card-title">DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough, and When It Isn't</a>
+          </h2>
           <p class="blog-card-excerpt">Two DGX Sparks hold 256GB for one RTX PRO 6000's price but generate 6 to 7 times slower, so they suit one to three users.</p>
-          <a href="blog/dgx-spark-vs-rtx-pro-6000-strix-halo.html" class="blog-card-read" aria-label="Read DGX Spark vs RTX PRO 6000: When a $4,700 Box Is Enough">Read &rarr;</a>
         </div>
 
         <!-- Article: Self-Hosted AI Inference and the $165,000 Rewrite -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 10, 2026</span>
             <span class="blog-card-tag tag-financial">Financial</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/self-hosted-ai-inference-165k-rewrite.html">Self-Hosted AI Inference and the $165,000 Rewrite</a></h2>
+          <h2>
+            <a href="blog/self-hosted-ai-inference-165k-rewrite.html" class="blog-card-art">
+              <img src="/images/social/blog-self-hosted-ai-inference-165k-rewrite-v2.jpg"
+                   srcset="/images/sized/blog-self-hosted-ai-inference-165k-rewrite-v2-480.webp 480w, /images/sized/blog-self-hosted-ai-inference-165k-rewrite-v2-800.webp 800w, /images/social/blog-self-hosted-ai-inference-165k-rewrite-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Self-Hosted AI Inference and the $165,000 Rewrite" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/self-hosted-ai-inference-165k-rewrite.html" class="blog-card-title">Self-Hosted AI Inference and the $165,000 Rewrite</a>
+          </h2>
           <p class="blog-card-excerpt">Anthropic's Bun rewrite burned $165,000 in tokens it never paid, because it owns the meter, and owning inference changes the same math at your scale.</p>
-          <a href="blog/self-hosted-ai-inference-165k-rewrite.html" class="blog-card-read" aria-label="Read Self-Hosted AI Inference and the $165,000 Rewrite">Read &rarr;</a>
         </div>
 
         <!-- Article: LLM Harnesses, Saddles, and Paddocks -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 7, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/llm-harnesses-saddles-paddocks.html">LLM Harnesses, Saddles, and the Paddocks that corral them</a></h2>
+          <h2>
+            <a href="blog/llm-harnesses-saddles-paddocks.html" class="blog-card-art">
+              <img src="/images/social/blog-llm-harnesses-saddles-paddocks-v2.jpg"
+                   srcset="/images/sized/blog-llm-harnesses-saddles-paddocks-v2-480.webp 480w, /images/sized/blog-llm-harnesses-saddles-paddocks-v2-800.webp 800w, /images/social/blog-llm-harnesses-saddles-paddocks-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="LLM Harnesses, Saddles, and the Paddocks that corral them" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/llm-harnesses-saddles-paddocks.html" class="blog-card-title">LLM Harnesses, Saddles, and the Paddocks that corral them</a>
+          </h2>
           <p class="blog-card-excerpt">As models earn the route, scaffolding becomes a saddle, but reins are only a request; the controls that hold live in the paddock.</p>
-          <a href="blog/llm-harnesses-saddles-paddocks.html" class="blog-card-read" aria-label="Read LLM Harnesses, Saddles, and the Paddocks that corral them">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentic Orchestration and Security Map -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">July 2, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
           </div>
-          <h2><a href="blog/agentic-orchestration-security-map.html">Agentic Orchestration and Security: The Complete Map of How AI Agents Work, and How They Get Attacked</a></h2>
+          <h2>
+            <a href="blog/agentic-orchestration-security-map.html" class="blog-card-art">
+              <img src="/images/social/blog-agentic-orchestration-security-map-v2.jpg"
+                   srcset="/images/sized/blog-agentic-orchestration-security-map-v2-480.webp 480w, /images/sized/blog-agentic-orchestration-security-map-v2-800.webp 800w, /images/social/blog-agentic-orchestration-security-map-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Agentic Orchestration and Security: The Complete Map of How AI Agents Work, and How They Get Attacked" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/agentic-orchestration-security-map.html" class="blog-card-title">Agentic Orchestration and Security: The Complete Map of How AI Agents Work, and How They Get Attacked</a>
+          </h2>
           <p class="blog-card-excerpt">A five-layer map of how AI agents work and get attacked, and the deterministic controls outside the model that break each attack.</p>
-          <a href="blog/agentic-orchestration-security-map.html" class="blog-card-read" aria-label="Read Agentic Orchestration and Security: The Complete Map">Read &rarr;</a>
         </div>
 
         <!-- Article: Agentjacking Fake Bug Report -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">June 30, 2026</span>
             <span class="blog-card-tag tag-technical">Security</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/agentjacking-fake-bug-report.html">Agentjacking Hit a $250B Company Through a Fake Bug Report. Air-Gapped Buys You Half the Fix.</a></h2>
+          <h2>
+            <a href="blog/agentjacking-fake-bug-report.html" class="blog-card-art">
+              <img src="/images/social/blog-agentjacking-fake-bug-report-v2.jpg"
+                   srcset="/images/sized/blog-agentjacking-fake-bug-report-v2-480.webp 480w, /images/sized/blog-agentjacking-fake-bug-report-v2-800.webp 800w, /images/social/blog-agentjacking-fake-bug-report-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Agentjacking Hit a $250B Company Through a Fake Bug Report. Air-Gapped Buys You Half the Fix." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/agentjacking-fake-bug-report.html" class="blog-card-title">Agentjacking Hit a $250B Company Through a Fake Bug Report. Air-Gapped Buys You Half the Fix.</a>
+          </h2>
           <p class="blog-card-excerpt">One fake Sentry error report hijacked coding agents at a $250 billion company and 100-plus others, and air-gapped hardware only closes half of it.</p>
-          <a href="blog/agentjacking-fake-bug-report.html" class="blog-card-read" aria-label="Read Agentjacking Hit a $250B Company Through a Fake Bug Report">Read &rarr;</a>
         </div>
 
         <!-- Article: AI Search Visibility Consultant -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">June 21, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
           </div>
-          <h2><a href="blog/ai-search-visibility-consultant.html">AI Search Visibility in 2026: What Three Years of Production AI Taught Me That Most Consultants Haven't Learned Yet</a></h2>
+          <h2>
+            <a href="blog/ai-search-visibility-consultant.html" class="blog-card-art">
+              <img src="/images/social/blog-ai-search-visibility-consultant-v2.jpg"
+                   srcset="/images/sized/blog-ai-search-visibility-consultant-v2-480.webp 480w, /images/sized/blog-ai-search-visibility-consultant-v2-800.webp 800w, /images/social/blog-ai-search-visibility-consultant-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="AI Search Visibility in 2026: What Three Years of Production AI Taught Me That Most Consultants Haven&#x27;t Learned Yet" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/ai-search-visibility-consultant.html" class="blog-card-title">AI Search Visibility in 2026: What Three Years of Production AI Taught Me That Most Consultants Haven't Learned Yet</a>
+          </h2>
           <p class="blog-card-excerpt">Answer engines decide who gets found now, and watching text go into a model shows why a clean entity definition gets cited and adjectives don't.</p>
-          <a href="blog/ai-search-visibility-consultant.html" class="blog-card-read" aria-label="Read AI Search Visibility in 2026: What Production AI Taught Me">Read &rarr;</a>
         </div>
 
         <!-- Article: The Sovereign Edge On-Device LLMs -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">June 14, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
           </div>
-          <h2><a href="blog/on-device-llm-sovereign-edge.html">The Sovereign Edge: On-Device LLMs and the Coming Micro-Scale Inference Revolution</a></h2>
+          <h2>
+            <a href="blog/on-device-llm-sovereign-edge.html" class="blog-card-art">
+              <img src="/images/social/blog-on-device-llm-sovereign-edge-v2.jpg"
+                   srcset="/images/sized/blog-on-device-llm-sovereign-edge-v2-480.webp 480w, /images/sized/blog-on-device-llm-sovereign-edge-v2-800.webp 800w, /images/social/blog-on-device-llm-sovereign-edge-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Sovereign Edge: On-Device LLMs and the Coming Micro-Scale Inference Revolution" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/on-device-llm-sovereign-edge.html" class="blog-card-title">The Sovereign Edge: On-Device LLMs and the Coming Micro-Scale Inference Revolution</a>
+          </h2>
           <p class="blog-card-excerpt">Put your phone in airplane mode and the model keeps answering, which is the rack-scale sovereignty argument playing out in your pocket.</p>
-          <a href="blog/on-device-llm-sovereign-edge.html" class="blog-card-read" aria-label="Read On-Device LLMs: The Sovereign Edge of Micro-Scale AI">Read &rarr;</a>
         </div>
 
         <!-- Article: EU CADA AI Sovereignty -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">June 5, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/eu-cada-ai-sovereignty-us-regulated-industries.html">Europe Just Defined AI Sovereignty. The U.S. Is Still Pretending It Does Not Apply to Us.</a></h2>
+          <h2>
+            <a href="blog/eu-cada-ai-sovereignty-us-regulated-industries.html" class="blog-card-art">
+              <img src="/images/social/blog-eu-cada-ai-sovereignty-us-regulated-industries-v2.jpg"
+                   srcset="/images/sized/blog-eu-cada-ai-sovereignty-us-regulated-industries-v2-480.webp 480w, /images/sized/blog-eu-cada-ai-sovereignty-us-regulated-industries-v2-800.webp 800w, /images/social/blog-eu-cada-ai-sovereignty-us-regulated-industries-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Europe Just Defined AI Sovereignty. The U.S. Is Still Pretending It Does Not Apply to Us." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/eu-cada-ai-sovereignty-us-regulated-industries.html" class="blog-card-title">Europe Just Defined AI Sovereignty. The U.S. Is Still Pretending It Does Not Apply to Us.</a>
+          </h2>
           <p class="blog-card-excerpt">Europe's proposed CADA shuts any CLOUD Act-reachable provider out of its top sovereignty tier, and American regulated industries carry the same exposure without the vocabulary.</p>
-          <a href="blog/eu-cada-ai-sovereignty-us-regulated-industries.html" class="blog-card-read" aria-label="Read Europe Just Defined AI Sovereignty. The U.S. Hasn't.">Read &rarr;</a>
         </div>
 
         <!-- Article: Tribal Sovereignty Data Centers -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">May 29, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
           </div>
-          <h2><a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html">Landlord or Owner: Tribal Nations, Data Centers, and the Sovereignty Question Nobody's Asking</a></h2>
+          <h2>
+            <a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html" class="blog-card-art">
+              <img src="/images/social/blog-tribal-sovereignty-data-centers-landlord-or-owner-v2.jpg"
+                   srcset="/images/sized/blog-tribal-sovereignty-data-centers-landlord-or-owner-v2-480.webp 480w, /images/sized/blog-tribal-sovereignty-data-centers-landlord-or-owner-v2-800.webp 800w, /images/social/blog-tribal-sovereignty-data-centers-landlord-or-owner-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Landlord or Owner: Tribal Nations, Data Centers, and the Sovereignty Question Nobody&#x27;s Asking" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html" class="blog-card-title">Landlord or Owner: Tribal Nations, Data Centers, and the Sovereignty Question Nobody's Asking</a>
+          </h2>
           <p class="blog-card-excerpt">Over 100 hyperscale data center projects have been proposed on or near tribal lands, and only the owner's seat at that table compounds.</p>
-          <a href="blog/tribal-sovereignty-data-centers-landlord-or-owner.html" class="blog-card-read" aria-label="Read Tribal Sovereignty and Data Centers: Landlord or Owner?">Read &rarr;</a>
         </div>
 
         <!-- Article: 50K Month Cloud AI Replacement -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">May 29, 2026</span>
             <span class="blog-card-tag tag-technical">Hardware notes, dated</span>
             <span class="blog-card-tag tag-financial">Financial</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/50k-month-cloud-ai-local-llm-replacement.html">$50K a Month on Cloud AI Is a Hardware Problem, Not a Budget Problem</a></h2>
+          <h2>
+            <a href="blog/50k-month-cloud-ai-local-llm-replacement.html" class="blog-card-art">
+              <img src="/images/social/blog-50k-month-cloud-ai-local-llm-replacement-v2.jpg"
+                   srcset="/images/sized/blog-50k-month-cloud-ai-local-llm-replacement-v2-480.webp 480w, /images/sized/blog-50k-month-cloud-ai-local-llm-replacement-v2-800.webp 800w, /images/social/blog-50k-month-cloud-ai-local-llm-replacement-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="$50K a Month on Cloud AI Is a Hardware Problem, Not a Budget Problem" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/50k-month-cloud-ai-local-llm-replacement.html" class="blog-card-title">$50K a Month on Cloud AI Is a Hardware Problem, Not a Budget Problem</a>
+          </h2>
           <p class="blog-card-excerpt">A $50,000-a-month cloud AI invoice is rent, all of it, and pricing the replacement by the card instead of the work is the usual mistake.</p>
-          <a href="blog/50k-month-cloud-ai-local-llm-replacement.html" class="blog-card-read" aria-label="Read $50K/Month on Cloud AI? The Math on Local LLM Hardware">Read &rarr;</a>
         </div>
 
         <!-- Article: Grid Screaming Aquifers -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">May 14, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/grid-screaming-aquifers-on-premises-llm.html">The Grid Is Screaming As Our Aquifers Are Sucked Dry; The Answer Is On-Premises LLM Servers</a></h2>
+          <h2>
+            <a href="blog/grid-screaming-aquifers-on-premises-llm.html" class="blog-card-art">
+              <img src="/images/social/blog-grid-screaming-aquifers-on-premises-llm-v2.jpg"
+                   srcset="/images/sized/blog-grid-screaming-aquifers-on-premises-llm-v2-480.webp 480w, /images/sized/blog-grid-screaming-aquifers-on-premises-llm-v2-800.webp 800w, /images/social/blog-grid-screaming-aquifers-on-premises-llm-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Grid Is Screaming As Our Aquifers Are Sucked Dry; The Answer Is On-Premises LLM Servers" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/grid-screaming-aquifers-on-premises-llm.html" class="blog-card-title">The Grid Is Screaming As Our Aquifers Are Sucked Dry; The Answer Is On-Premises LLM Servers</a>
+          </h2>
           <p class="blog-card-excerpt">NERC named data centers in a Level 3 grid alert, and a box sized to your work needs neither the gigawatt build-out nor the aquifer.</p>
-          <a href="blog/grid-screaming-aquifers-on-premises-llm.html" class="blog-card-read" aria-label="Read The Grid Is Screaming and Aquifers Are Running Dry">Read &rarr;</a>
         </div>
 
 
 
         <!-- Article: Local LLM vs Cloud AI Hardware Gap -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">May 10, 2026</span>
             <span class="blog-card-tag tag-technical">Hardware notes, dated</span>
             <span class="blog-card-tag tag-technical">Technical</span>
           </div>
-          <h2><a href="blog/local-llm-vs-cloud-ai-hardware-gap.html">Local LLM vs Cloud AI: Every Con on the List Has a Hardware Fix</a></h2>
+          <h2>
+            <a href="blog/local-llm-vs-cloud-ai-hardware-gap.html" class="blog-card-art">
+              <img src="/images/social/blog-local-llm-vs-cloud-ai-hardware-gap-v2.jpg"
+                   srcset="/images/sized/blog-local-llm-vs-cloud-ai-hardware-gap-v2-480.webp 480w, /images/sized/blog-local-llm-vs-cloud-ai-hardware-gap-v2-800.webp 800w, /images/social/blog-local-llm-vs-cloud-ai-hardware-gap-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Local LLM vs Cloud AI: Every Con on the List Has a Hardware Fix" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/local-llm-vs-cloud-ai-hardware-gap.html" class="blog-card-title">Local LLM vs Cloud AI: Every Con on the List Has a Hardware Fix</a>
+          </h2>
           <p class="blog-card-excerpt">A developer logged every con of running a local model on a laptop, and each one is a laptop constraint that dedicated hardware closes.</p>
-          <a href="blog/local-llm-vs-cloud-ai-hardware-gap.html" class="blog-card-read" aria-label="Read Local LLM vs Cloud AI: Every Con Has a Hardware Fix">Read &rarr;</a>
         </div>
         <!-- Article: Second Revolution Local AI -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">May 10, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/second-revolution-local-ai.html">The Second Revolution of AI Is Local. The Industry Just Admitted It.</a></h2>
+          <h2>
+            <a href="blog/second-revolution-local-ai.html" class="blog-card-art">
+              <img src="/images/social/blog-second-revolution-local-ai-v2.jpg"
+                   srcset="/images/sized/blog-second-revolution-local-ai-v2-480.webp 480w, /images/sized/blog-second-revolution-local-ai-v2-800.webp 800w, /images/social/blog-second-revolution-local-ai-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The Second Revolution of AI Is Local. The Industry Just Admitted It." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/second-revolution-local-ai.html" class="blog-card-title">The Second Revolution of AI Is Local. The Industry Just Admitted It.</a>
+          </h2>
           <p class="blog-card-excerpt">Hugging Face's CEO ran a 27B model on an offline laptop and called it AI's second revolution, which settles the cloud argument for regulated work.</p>
-          <a href="blog/second-revolution-local-ai.html" class="blog-card-read" aria-label="Read The Second Revolution of AI: Local Inference Wins">Read &rarr;</a>
         </div>
         <!-- Article: AI Sovereignty Framework -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">May 9, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
             <span class="blog-card-tag tag-white-paper">White Paper</span>
           </div>
-          <h2><a href="blog/ai-sovereignty-framework-tribal-nations.html">AI Sovereignty Framework for Tribal Nations: Why On-Premise AI Servers Are a Perfect Match for Tribal Governments</a></h2>
+          <h2>
+            <a href="blog/ai-sovereignty-framework-tribal-nations.html" class="blog-card-art">
+              <img src="/images/social/blog-ai-sovereignty-framework-tribal-nations-v2.jpg"
+                   srcset="/images/sized/blog-ai-sovereignty-framework-tribal-nations-v2-480.webp 480w, /images/sized/blog-ai-sovereignty-framework-tribal-nations-v2-800.webp 800w, /images/social/blog-ai-sovereignty-framework-tribal-nations-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="AI Sovereignty Framework for Tribal Nations: Why On-Premise AI Servers Are a Perfect Match for Tribal Governments" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/ai-sovereignty-framework-tribal-nations.html" class="blog-card-title">AI Sovereignty Framework for Tribal Nations: Why On-Premise AI Servers Are a Perfect Match for Tribal Governments</a>
+          </h2>
           <p class="blog-card-excerpt">A CLOUD Act warrant reaches tribal data through the cloud vendor without telling the tribe, so the infrastructure belongs under tribal control.</p>
-          <a href="blog/ai-sovereignty-framework-tribal-nations.html" class="blog-card-read" aria-label="Read AI Sovereignty and Infrastructure for Tribal Nations">Read &rarr;</a>
         </div>
 
         <!-- Article: MSP Model -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">May 5, 2026</span>
             <span class="blog-card-tag tag-strategy">Strategy</span>
           </div>
-          <h2><a href="blog/msp-model-accountability-ticket-queue.html">The MSP Model Sold You Accountability. What You Got Was a Ticket Queue.</a></h2>
+          <h2>
+            <a href="blog/msp-model-accountability-ticket-queue.html" class="blog-card-art">
+              <img src="/images/social/blog-msp-model-accountability-ticket-queue-v2.jpg"
+                   srcset="/images/sized/blog-msp-model-accountability-ticket-queue-v2-480.webp 480w, /images/sized/blog-msp-model-accountability-ticket-queue-v2-800.webp 800w, /images/social/blog-msp-model-accountability-ticket-queue-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="The MSP Model Sold You Accountability. What You Got Was a Ticket Queue." loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/msp-model-accountability-ticket-queue.html" class="blog-card-title">The MSP Model Sold You Accountability. What You Got Was a Ticket Queue.</a>
+          </h2>
           <p class="blog-card-excerpt">The MSP model sold you somebody to blame instead of service, and cloud AI subscriptions run the same play line for line.</p>
-          <a href="blog/msp-model-accountability-ticket-queue.html" class="blog-card-read" aria-label="Read The MSP Model Sold Accountability, Not Real Service">Read &rarr;</a>
         </div>
 
         <!-- Article 1 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">April 30, 2026</span>
             <span class="blog-card-tag tag-technical">Hardware notes, dated</span>
             <span class="blog-card-tag tag-technical">Technical</span>
           </div>
-          <h2><a href="blog/deepseek-v4-flash-local-deployment.html">DeepSeek V4-Flash Just Changed the Game for Local AI</a></h2>
+          <h2>
+            <a href="blog/deepseek-v4-flash-local-deployment.html" class="blog-card-art">
+              <img src="/images/social/blog-deepseek-v4-flash-local-deployment-v2.jpg"
+                   srcset="/images/sized/blog-deepseek-v4-flash-local-deployment-v2-480.webp 480w, /images/sized/blog-deepseek-v4-flash-local-deployment-v2-800.webp 800w, /images/social/blog-deepseek-v4-flash-local-deployment-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="DeepSeek V4-Flash Just Changed the Game for Local AI" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/deepseek-v4-flash-local-deployment.html" class="blog-card-title">DeepSeek V4-Flash Just Changed the Game for Local AI</a>
+          </h2>
           <p class="blog-card-excerpt">DeepSeek V4-Flash fires 13 billion of its 284 billion parameters per token, and bandwidth divided by active weight bytes sizes it on any card.</p>
-          <a href="blog/deepseek-v4-flash-local-deployment.html" class="blog-card-read" aria-label="Read DeepSeek V4-Flash: A Local AI Deployment Milestone">Read &rarr;</a>
         </div>
 
         <!-- Article 2 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">April 23, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
           </div>
-          <h2><a href="blog/attorney-client-privilege-cloud-ai.html">Attorney-Client Privilege and Cloud AI: The Structural Problem Law Firms Can't Negotiate Away</a></h2>
+          <h2>
+            <a href="blog/attorney-client-privilege-cloud-ai.html" class="blog-card-art">
+              <img src="/images/social/blog-attorney-client-privilege-cloud-ai-v2.jpg"
+                   srcset="/images/sized/blog-attorney-client-privilege-cloud-ai-v2-480.webp 480w, /images/sized/blog-attorney-client-privilege-cloud-ai-v2-800.webp 800w, /images/social/blog-attorney-client-privilege-cloud-ai-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Attorney-Client Privilege and Cloud AI: The Structural Problem Law Firms Can&#x27;t Negotiate Away" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/attorney-client-privilege-cloud-ai.html" class="blog-card-title">Attorney-Client Privilege and Cloud AI: The Structural Problem Law Firms Can't Negotiate Away</a>
+          </h2>
           <p class="blog-card-excerpt">Privilege is a rule of evidence and an NDA is a contract, so your cloud AI vendor's terms can't restore what disclosure may waive.</p>
-          <a href="blog/attorney-client-privilege-cloud-ai.html" class="blog-card-read" aria-label="Read Attorney-Client Privilege at Risk with Cloud AI Use">Read &rarr;</a>
         </div>
 
         <!-- Article 3 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">April 16, 2026</span>
             <span class="blog-card-tag tag-technical">Hardware notes, dated</span>
             <span class="blog-card-tag tag-technical">Technical</span>
           </div>
-          <h2><a href="blog/h100-vs-h200-inference-comparison.html">RTX PRO 6000 Blackwell vs. H100: What the Specs Mean for Your Workload</a></h2>
+          <h2>
+            <a href="blog/h100-vs-h200-inference-comparison.html" class="blog-card-art">
+              <img src="/images/social/blog-h100-vs-h200-inference-comparison-v2.jpg"
+                   srcset="/images/sized/blog-h100-vs-h200-inference-comparison-v2-480.webp 480w, /images/sized/blog-h100-vs-h200-inference-comparison-v2-800.webp 800w, /images/social/blog-h100-vs-h200-inference-comparison-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="RTX PRO 6000 Blackwell vs. H100: What the Specs Mean for Your Workload" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/h100-vs-h200-inference-comparison.html" class="blog-card-title">RTX PRO 6000 Blackwell vs. H100: What the Specs Mean for Your Workload</a>
+          </h2>
           <p class="blog-card-excerpt">The H100 keeps a 25 percent bandwidth edge and still loses on cost per token; the decode roofline sizes any card before the parts list.</p>
-          <a href="blog/h100-vs-h200-inference-comparison.html" class="blog-card-read" aria-label="Read RTX PRO 6000 Blackwell vs. H100 Hopper for On-Premises AI">Read &rarr;</a>
         </div>
 
         <!-- Article 4 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">April 9, 2026</span>
             <span class="blog-card-tag tag-financial">Financial</span>
           </div>
-          <h2><a href="blog/cloud-ai-vs-local-hardware-tco.html">Cloud AI vs. Local Hardware: Building the Honest Five-Year TCO</a></h2>
+          <h2>
+            <a href="blog/cloud-ai-vs-local-hardware-tco.html" class="blog-card-art">
+              <img src="/images/social/blog-cloud-ai-vs-local-hardware-tco-v2.jpg"
+                   srcset="/images/sized/blog-cloud-ai-vs-local-hardware-tco-v2-480.webp 480w, /images/sized/blog-cloud-ai-vs-local-hardware-tco-v2-800.webp 800w, /images/social/blog-cloud-ai-vs-local-hardware-tco-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Cloud AI vs. Local Hardware: Building the Honest Five-Year TCO" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/cloud-ai-vs-local-hardware-tco.html" class="blog-card-title">Cloud AI vs. Local Hardware: Building the Honest Five-Year TCO</a>
+          </h2>
           <p class="blog-card-excerpt">A $500 cloud AI bill doesn't stay $500, and the five-year number has to carry escalation, overage, compliance and the cost of leaving.</p>
-          <a href="blog/cloud-ai-vs-local-hardware-tco.html" class="blog-card-read" aria-label="Read Cloud AI vs. Local Hardware: 5-Year TCO Comparison">Read &rarr;</a>
         </div>
 
         <!-- Article 5 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">April 2, 2026</span>
             <span class="blog-card-tag tag-how-to">How-To</span>
           </div>
-          <h2><a href="blog/openwebui-admin-setup-guide.html">OpenWebUI for Administrators: Multi-User Access, Permissions, and Conversation Controls</a></h2>
+          <h2>
+            <a href="blog/openwebui-admin-setup-guide.html" class="blog-card-art">
+              <img src="/images/social/blog-openwebui-admin-setup-guide-v2.jpg"
+                   srcset="/images/sized/blog-openwebui-admin-setup-guide-v2-480.webp 480w, /images/sized/blog-openwebui-admin-setup-guide-v2-800.webp 800w, /images/social/blog-openwebui-admin-setup-guide-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="OpenWebUI for Administrators: Multi-User Access, Permissions, and Conversation Controls" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/openwebui-admin-setup-guide.html" class="blog-card-title">OpenWebUI for Administrators: Multi-User Access, Permissions, and Conversation Controls</a>
+          </h2>
           <p class="blog-card-excerpt">An on-premise AI system without an admin plan is a compliance problem, so set roles, model access, retention, a VPN and local backups first.</p>
-          <a href="blog/openwebui-admin-setup-guide.html" class="blog-card-read" aria-label="Read OpenWebUI Admin Guide: Users, Permissions &amp; Access">Read &rarr;</a>
         </div>
 
         <!-- Article 6 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">March 26, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/tribal-data-sovereignty-ai-infrastructure.html">Tribal Data Sovereignty and the Cloud AI Problem: Why Sovereign Jurisdictions Need Sovereign Infrastructure</a></h2>
+          <h2>
+            <a href="blog/tribal-data-sovereignty-ai-infrastructure.html" class="blog-card-art">
+              <img src="/images/social/blog-tribal-data-sovereignty-ai-infrastructure-v2.jpg"
+                   srcset="/images/sized/blog-tribal-data-sovereignty-ai-infrastructure-v2-480.webp 480w, /images/sized/blog-tribal-data-sovereignty-ai-infrastructure-v2-800.webp 800w, /images/social/blog-tribal-data-sovereignty-ai-infrastructure-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="Tribal Data Sovereignty and the Cloud AI Problem: Why Sovereign Jurisdictions Need Sovereign Infrastructure" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/tribal-data-sovereignty-ai-infrastructure.html" class="blog-card-title">Tribal Data Sovereignty and the Cloud AI Problem: Why Sovereign Jurisdictions Need Sovereign Infrastructure</a>
+          </h2>
           <p class="blog-card-excerpt">Possession is the OCAP principle cloud AI can't satisfy, because it's a physical fact about where the data sits that no contract changes.</p>
-          <a href="blog/tribal-data-sovereignty-ai-infrastructure.html" class="blog-card-read" aria-label="Read Tribal Sovereignty: Why Cloud AI Falls Short on Data">Read &rarr;</a>
         </div>
 
         <!-- Article 7 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">March 12, 2026</span>
             <span class="blog-card-tag tag-industry">Industry</span>
           </div>
-          <h2><a href="blog/ocap-cloud-act-guide.html">OCAP Principles and the CLOUD Act: Why Tribal Data Requires Local AI Infrastructure</a></h2>
+          <h2>
+            <a href="blog/ocap-cloud-act-guide.html" class="blog-card-art">
+              <img src="/images/social/blog-ocap-cloud-act-guide-v2.jpg"
+                   srcset="/images/sized/blog-ocap-cloud-act-guide-v2-480.webp 480w, /images/sized/blog-ocap-cloud-act-guide-v2-800.webp 800w, /images/social/blog-ocap-cloud-act-guide-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="OCAP Principles and the CLOUD Act: Why Tribal Data Requires Local AI Infrastructure" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/ocap-cloud-act-guide.html" class="blog-card-title">OCAP Principles and the CLOUD Act: Why Tribal Data Requires Local AI Infrastructure</a>
+          </h2>
           <p class="blog-card-excerpt">A federal order reaches tribal data through the U.S. provider holding it, wherever it's stored, so OCAP's Possession principle only survives on tribal hardware.</p>
-          <a href="blog/ocap-cloud-act-guide.html" class="blog-card-read" aria-label="Read OCAP Principles &amp; the CLOUD Act: Local AI for Tribes">Read &rarr;</a>
         </div>
 
         <!-- Article 8 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">March 5, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
           </div>
-          <h2><a href="blog/itar-dfars-ai-self-assessment.html">ITAR and DFARS AI Self-Assessment: Can Your AI Infrastructure Pass an Audit?</a></h2>
+          <h2>
+            <a href="blog/itar-dfars-ai-self-assessment.html" class="blog-card-art">
+              <img src="/images/social/blog-itar-dfars-ai-self-assessment-v2.jpg"
+                   srcset="/images/sized/blog-itar-dfars-ai-self-assessment-v2-480.webp 480w, /images/sized/blog-itar-dfars-ai-self-assessment-v2-800.webp 800w, /images/social/blog-itar-dfars-ai-self-assessment-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="ITAR and DFARS AI Self-Assessment: Can Your AI Infrastructure Pass an Audit?" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/itar-dfars-ai-self-assessment.html" class="blog-card-title">ITAR and DFARS AI Self-Assessment: Can Your AI Infrastructure Pass an Audit?</a>
+          </h2>
           <p class="blog-card-excerpt">One paste into ChatGPT puts CUI outside your CMMC boundary, and with Phase 2 suspended, the self-assessment and DFARS duties still bind.</p>
-          <a href="blog/itar-dfars-ai-self-assessment.html" class="blog-card-read" aria-label="Read ITAR &amp; DFARS AI Self-Assessment for Infrastructure">Read &rarr;</a>
         </div>
 
         <!-- Article 9 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">February 26, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
           </div>
-          <h2><a href="blog/openai-discovery-risk-law-firms.html">OpenAI Discovery Risk: Why Law Firms Face Subpoena Exposure with Cloud AI</a></h2>
+          <h2>
+            <a href="blog/openai-discovery-risk-law-firms.html" class="blog-card-art">
+              <img src="/images/social/blog-openai-discovery-risk-law-firms-v2.jpg"
+                   srcset="/images/sized/blog-openai-discovery-risk-law-firms-v2-480.webp 480w, /images/sized/blog-openai-discovery-risk-law-firms-v2-800.webp 800w, /images/social/blog-openai-discovery-risk-law-firms-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="OpenAI Discovery Risk: Why Law Firms Face Subpoena Exposure with Cloud AI" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/openai-discovery-risk-law-firms.html" class="blog-card-title">OpenAI Discovery Risk: Why Law Firms Face Subpoena Exposure with Cloud AI</a>
+          </h2>
           <p class="blog-card-excerpt">What your attorneys type into cloud AI is discoverable, retained on the vendor's docket and, after Heppner, not privileged.</p>
-          <a href="blog/openai-discovery-risk-law-firms.html" class="blog-card-read" aria-label="Read OpenAI Discovery Risk: Subpoena Exposure for Firms">Read &rarr;</a>
         </div>
 
         <!-- Article 10 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">February 19, 2026</span>
             <span class="blog-card-tag tag-compliance">Compliance</span>
           </div>
-          <h2><a href="blog/hipaa-technical-checklist.html">HIPAA Technical Safeguards Checklist for Local AI Deployment</a></h2>
+          <h2>
+            <a href="blog/hipaa-technical-checklist.html" class="blog-card-art">
+              <img src="/images/social/blog-hipaa-technical-checklist-v2.jpg"
+                   srcset="/images/sized/blog-hipaa-technical-checklist-v2-480.webp 480w, /images/sized/blog-hipaa-technical-checklist-v2-800.webp 800w, /images/social/blog-hipaa-technical-checklist-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="HIPAA Technical Safeguards Checklist for Local AI Deployment" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/hipaa-technical-checklist.html" class="blog-card-title">HIPAA Technical Safeguards Checklist for Local AI Deployment</a>
+          </h2>
           <p class="blog-card-excerpt">OCR fines the practices that didn't know to try, and all ten 164.312 safeguards are easier to prove when AI runs on hardware you own.</p>
-          <a href="blog/hipaa-technical-checklist.html" class="blog-card-read" aria-label="Read HIPAA Technical Safeguards for Local AI Deployment">Read &rarr;</a>
         </div>
 
         <!-- Article 11 -->
-        <div class="blog-card beam-card">
+        <div class="blog-card beam-card blog-card--cover">
           <div class="blog-card-meta">
             <span class="blog-card-date">February 12, 2026</span>
             <span class="blog-card-tag tag-technical">Technical</span>
           </div>
-          <h2><a href="blog/on-prem-vs-colo-vs-cloud.html">On-Premise vs. Colocation vs. Cloud: A Decision Framework for Regulated Industries</a></h2>
+          <h2>
+            <a href="blog/on-prem-vs-colo-vs-cloud.html" class="blog-card-art">
+              <img src="/images/social/blog-on-prem-vs-colo-vs-cloud-v2.jpg"
+                   srcset="/images/sized/blog-on-prem-vs-colo-vs-cloud-v2-480.webp 480w, /images/sized/blog-on-prem-vs-colo-vs-cloud-v2-800.webp 800w, /images/social/blog-on-prem-vs-colo-vs-cloud-v2.jpg 1200w"
+                   sizes="(max-width: 480px) calc(100vw - 32px), (max-width: 768px) calc(100vw - 48px), (max-width: 1200px) calc(50vw - 38px), 562px"
+                   width="1200" height="630" alt="On-Premise vs. Colocation vs. Cloud: A Decision Framework for Regulated Industries" loading="lazy" fetchpriority="low" decoding="async">
+            </a>
+            <a href="blog/on-prem-vs-colo-vs-cloud.html" class="blog-card-title">On-Premise vs. Colocation vs. Cloud: A Decision Framework for Regulated Industries</a>
+          </h2>
           <p class="blog-card-excerpt">Classify the data before you pick on-premises, colocation or cloud, because the wrong decision is the wrong framework, not the wrong vendor.</p>
-          <a href="blog/on-prem-vs-colo-vs-cloud.html" class="blog-card-read" aria-label="Read On-Prem vs. Colocation vs. Cloud: AI Decision Guide">Read &rarr;</a>
         </div>
 
       </div>
