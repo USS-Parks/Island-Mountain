@@ -153,12 +153,13 @@ body.careers-page .navbar {
   inset-inline: var(--float-gutter);
   height: var(--float-height);
   border-radius: calc(var(--float-height) / 2);
-  background-color: rgb(10 24 43 / 92%);
-  -webkit-backdrop-filter: blur(18px) saturate(134%);
-  backdrop-filter: blur(18px) saturate(134%);
+  /* Keep the page visible around the pill, including above it while scrolling. */
+  background: #0c1c31;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: inset 0 0 0 1px rgb(204 224 246 / 24%),
               inset 0 1px 0 rgb(255 255 255 / 10%),
-              0 3px 9px rgb(0 8 20 / 16%), 0 15px 36px rgb(0 9 23 / 34%);
+              0 2px 4px rgb(1 8 19 / 22%), 0 10px 22px -8px rgb(0 7 18 / 45%);
 }
 body .navbar > .container { padding-inline: 11px 15px; }
 body .navbar .site-identity .site-emblem { width: 50px; height: 50px; }
@@ -176,38 +177,29 @@ body.careers-page .navbar .audience-nav[open] summary,
 body.careers-page .navbar .audience-nav summary:hover { color: var(--copper-light); }
 body.careers-page .navbar .hamburger span { background: #f8fafc; }
 
-/* Match the homepage picture's crop. Articles already use body::before.
-   The mask keeps passing text out of the gap without blocking links. */
-@supports (mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent)) {
-  body:has(> .navbar)::after {
-    --coast-strip: linear-gradient(90deg, rgb(4 19 33 / 32%), transparent 65%),
-                   url("../images/night-watch/responsive/coast-1839.avif");
-    content: "";
-    position: fixed;
-    inset: 0 0 auto;
-    height: 100svh;
-    z-index: 990;
-    background: 78% 50% / cover no-repeat;
-    background-image: var(--coast-strip);
-    -webkit-mask-image: linear-gradient(black 0 35px, transparent calc(var(--float-height) + var(--float-top) + 8px));
-    mask-image: linear-gradient(black 0 35px, transparent calc(var(--float-height) + var(--float-top) + 8px));
-    pointer-events: none;
+/* Match the navbar's safe-area offset on phones with an inset display. */
+@media (max-width: 999px), (max-aspect-ratio: 6/5) {
+  .storm > .night-wrap { padding-top: env(safe-area-inset-top, 0px); }
+}
+
+/* Let the homepage copy pass behind the bar without painting over the coast. */
+@supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
+  .storm-copy {
+    --pill-center: calc(var(--float-top) + var(--float-height) / 2 + env(safe-area-inset-top, 0px));
+    animation: pass-behind-nav linear both;
+    animation-timeline: view(block var(--pill-center) 0px);
+    animation-range: exit-crossing 0% exit-crossing 100%;
   }
-  @media (max-width: 999px), (max-aspect-ratio: 6/5) {
-    body:has(> .navbar)::after { background-position: 79% 50%; }
-  }
-  @media (max-aspect-ratio: 2/3) and (min-height: 520px) {
-    body:has(> .navbar)::after {
-      --coast-strip: linear-gradient(90deg, rgb(4 19 33 / 22%), transparent 67%),
-                     url("../images/night-watch/responsive/coast-684.avif");
-    }
+  @keyframes pass-behind-nav {
+    from { clip-path: inset(0 -12px -12px); }
+    to { clip-path: inset(100% -12px -12px); }
   }
 }
+
 @media (max-width: 1320px) {
   :root { --float-gutter: clamp(12px,3vw,28px); --float-top: 13px; --float-height: 68px; }
   body .navbar > .container { padding-inline: 10px 14px; }
   body .navbar .site-identity .site-emblem { width: 48px; height: 48px; }
-  body:has(.mobile-sidebar.open)::after { opacity: 0; }
 }
 @media (max-width: 520px) {
   :root { --float-gutter: 12px; --float-top: 12px; --float-height: 62px; }
