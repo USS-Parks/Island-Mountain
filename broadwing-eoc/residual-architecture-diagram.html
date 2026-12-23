@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="googlebot" content="noindex, nofollow" />
+<title>Broadwing EOC Architecture: Box &amp; Lines Diagram</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --panel: #f1f5f9; --fg: #0f172a; --muted: #475569;
+    --border: #cbd5e1; --accent: #0f766e; --accent-fg: #ffffff;
+    --err: #dc2626; --warn: #d97706; --ok: #16a34a;
+    --c1: #2563eb; --c2: #9333ea; --c3: #0891b2; --c4: #ea580c; --c5: #db2777; --c6: #4f46e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120; --card: #111827; --panel: #1e293b; --fg: #f1f5f9; --muted: #94a3b8;
+      --border: #334155; --accent: #14b8a6; --accent-fg: #042f2e;
+      --err: #ef4444; --warn: #f59e0b; --ok: #22c55e;
+      --c1: #60a5fa; --c2: #c084fc; --c3: #22d3ee; --c4: #fb923c; --c5: #f472b6; --c6: #818cf8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px; font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 13px; background: var(--bg); color: var(--fg); }
+  .wrap { width: 100%; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  h1 { margin: 0 0 4px; font-size: 19px; }
+  h2 { margin: 0; font-size: 14px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 3px; }
+  button { font: inherit; font-size: 12px; cursor: pointer; border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; background: var(--card); color: var(--fg); }
+  .seg button { border-color: transparent; background: transparent; color: var(--muted); }
+  button:hover { background: var(--panel); color: var(--fg); }
+  button.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; color: var(--muted); }
+  .swatch-line { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; }
+  .line-base { border-top: 2px solid var(--muted); }
+  .line-seam { border-top: 2.5px solid var(--ok); }
+  .line-decouple { border-top: 2.5px dashed var(--err); }
+  .line-merge { border-top: 2.5px dashed var(--c2); }
+  .stage { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); padding: 8px; }
+  #diagram { width: 100%; height: auto; min-width: 960px; display: block; }
+  .res-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .res-btn { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; padding: 4px 8px; background: var(--bg); }
+  .res-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
+  .insp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .insp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; font-size: 12px; }
+  .insp-grid h3 { margin: 0 0 6px; font-size: 12px; color: var(--fg); }
+  .insp-grid ul { margin: 0; padding-left: 16px; line-height: 1.55; color: var(--muted); }
+  .insp-grid p { margin: 0; line-height: 1.5; color: var(--muted); }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 5px; background: var(--panel); border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  .hidden { display: none; }
+  .svg-box { cursor: pointer; transition: opacity 140ms ease; }
+  .svg-edge { transition: opacity 140ms ease; }
+  .dim { opacity: 0.16; }
+  .zone-frame { fill: var(--card); fill-opacity: 0.55; stroke: var(--border); stroke-dasharray: 6 4; stroke-width: 1.25; }
+  .box-rect { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+  .box-selected { stroke: var(--accent); stroke-width: 2.75; }
+  .box-res-hit { stroke: var(--ok); stroke-width: 2.5; }
+  .edge-base { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .edge-seam { stroke: var(--ok); stroke-width: 2.25; fill: none; }
+  .edge-decouple { stroke: var(--err); stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }
+  .edge-merge { stroke: var(--c2); stroke-width: 2.5; stroke-dasharray: 4 3; fill: none; }
+  .pill-bg { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Broadwing EOC Architecture: Box &amp; Lines</h1>
+      <div id="subtitle" class="muted"></div>
+    </div>
+    <div class="controls">
+      <div class="seg">
+        <button id="tab-system">System (N=18)</button>
+        <button id="tab-c06">C06 Keys Zoom-In (N=10)</button>
+      </div>
+      <div class="seg">
+        <button id="mode-residual">Residual Seams</button>
+        <button id="mode-cliques">Naive Jaccard Cliques</button>
+      </div>
+      <button id="btn-reset" class="hidden">Clear Selection</button>
+      <button id="btn-export">Download SVG</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <div id="legend" class="legend"></div>
+      <span class="muted">Click any box or residue button to trace connections and repo code paths.</span>
+    </div>
+    <div class="stage">
+      <svg id="diagram" role="img" aria-label="Broadwing Architecture Box and Lines Diagram"></svg>
+    </div>
+    <div class="res-strip">
+      <span class="muted"><strong>Highlight Residue:</strong></span>
+      <div id="residue-bar" class="controls"></div>
+    </div>
+  </div>
+
+  <div id="inspector" class="card"></div>
+</div>
+
+<script>
+const SYSTEM_MODEL = {
+  title: "Broadwing EOC Full System (v4.4.0 / ADR-0018) - 18 Coarse Components & 11 Structural Residues. Static noindex/nofollow diagram with zero external links.",
+  viewBox: "0 0 1200 710",
+  zones: [
+    { id: "z-edge", label: "HUMAN & CLIENT EDGE  (Station Command Capsule RES-1 | Training Mode Wall RES-9)", x: 16, y: 16, w: 1168, h: 132 },
+    { id: "z-domain", label: "DOMAIN, REAL-TIME SYNC & GEOSPATIAL SERVICES", x: 16, y: 184, w: 1168, h: 132 },
+    { id: "z-host", label: "LOCAL HOST SPINE & PERSISTENCE  (Decoupled Lifecycle & 500 MB Bulkhead RES-2)", x: 16, y: 352, w: 1168, h: 132 },
+    { id: "z-sec", label: "SECURITY, CRYPTO & AUDIT SPINE", x: 16, y: 520, w: 572, h: 136 },
+    { id: "z-ext", label: "EXTERNAL BOUNDARIES, FEDERATION & AIRLOCKS", x: 612, y: 520, w: 572, h: 136 }
+  ],
+  nodes: [
+    { id: "C18", title: "Human / Ops", sub: "Mode Wall & Paper", layer: "human", x: 38, y: 56, w: 254, h: 72,
+      full: "Operational Mode, Human & Paper Boundary",
+      refs: ["docs/guides/DISASTER-RECOVERY.md", "docs/guides/OPERATOR-QUICKSTART.md", "docs/guides/UNIFIED-COMMAND.md"] },
+    { id: "C17", title: "Web UI", sub: "React + Static Host", layer: "client", x: 328, y: 56, w: 254, h: 72,
+      full: "Browser Web Client & Static Host",
+      refs: ["web/src/main.tsx", "runtime/lib/static-host.mjs", "web/src/capsule/station-capsule.ts", "web/src/components/training-mode-wall.ts"] },
+    { id: "C16", title: "App Shells", sub: "Electron / WinUI", layer: "client", x: 618, y: 56, w: 254, h: 72,
+      full: "Desktop & Native App Shells (Electron/WinUI)",
+      refs: ["desktop/main.mjs", "native/windows/src/OpenEoc.App/Shell/ShellView.xaml.cs", "docs/adr/ADR-0011-desktop-app-shell.md"] },
+    { id: "C15", title: "Rust Core", sub: "native/core C ABI", layer: "client", x: 908, y: 56, w: 254, h: 72,
+      full: "Native Shared Core (native/core Rust)",
+      refs: ["native/core/src/lib.rs", "native/core/capi", "native/core/src/residual_capsule.rs"] },
+
+    { id: "C10", title: "Msg / JIC", sub: "CUI & Redaction Fence", layer: "domain", x: 38, y: 224, w: 254, h: 72,
+      full: "Messaging, JIC Fence & Privacy/CUI Boundary",
+      refs: ["server/src/messaging", "server/src/jic", "server/src/sharing"] },
+    { id: "C07", title: "Yjs / Bus", sub: "CRDT Sync & Valkey", layer: "sync", x: 328, y: 224, w: 254, h: 72,
+      full: "Real-Time Sync & Coordination Bus (Yjs/Valkey)",
+      refs: ["server/src/sync", "server/src/coord", "docs/adr/ADR-0003-sync-architecture.md"] },
+    { id: "C08", title: "Maps / 3D", sub: "Signed Packets & 2D", layer: "geo", x: 618, y: 224, w: 254, h: 72,
+      full: "Map Data, Signed Packets & 3D Terrain",
+      refs: ["server/src/packets", "server/src/geo", "native/windows/src/OpenEoc.Map", "web/src/map/fallback-2d/schematic-2d.ts"] },
+    { id: "C14", title: "TS Rules", sub: "Shared Schemas", layer: "domain", x: 908, y: 224, w: 254, h: 72,
+      full: "Shared Domain Rules & Schemas (TS)",
+      refs: ["shared/src/index.ts", "shared/src/api/contract-version.ts", "conformance/contracts/residual-vectors.json"] },
+
+    { id: "C01", title: "Runtime", sub: "Lifecycle & Bulkhead", layer: "host", x: 38, y: 392, w: 254, h: 72,
+      full: "Local Runtime & Lifecycle Host",
+      refs: ["runtime/runtime.mjs", "runtime/control.mjs", "runtime/lib/disk-bulkhead.mjs"] },
+    { id: "C04", title: "API Server", sub: "Node HTTP & Guards", layer: "server", x: 328, y: 392, w: 254, h: 72,
+      full: "Core API Server & Concurrency Control",
+      refs: ["server/src/main.ts", "server/src/app.ts", "server/src/security", "server/src/write-guards.ts"] },
+    { id: "C02", title: "Postgres", sub: "PostGIS + RLS Store", layer: "data", x: 618, y: 392, w: 254, h: 72,
+      full: "Primary Relational & Spatial Store (Postgres/PostGIS)",
+      refs: ["server/migrations", "docs/SCHEMA-MAP.md", "server/migrations/0009_residual_airlock_and_dek.sql"] },
+    { id: "C03", title: "Blobs / FS", sub: "DEK Files & .bwcap", layer: "data", x: 908, y: 392, w: 254, h: 72,
+      full: "Blob & Local Filesystem Storage",
+      refs: ["runtime/lib/capsule-evac.mjs", "server/src/files/content-guard.ts", "docs/guides/DISASTER-RECOVERY.md"] },
+
+    { id: "C05", title: "Auth/MFA", sub: "Sessions & Vouchers", layer: "security", x: 32, y: 562, w: 170, h: 74,
+      full: "Identity, Auth & Ephemeral Credentialling",
+      refs: ["server/src/auth", "shared/src/auth/fresh-proof.ts", "server/src/auth/residual-continuity.ts"] },
+    { id: "C06", title: "Keys/P-384", sub: "Keystore & 2-of-3", layer: "security", x: 217, y: 562, w: 170, h: 74,
+      full: "Secrets, Keystore & Cryptographic Root (zoomable in C06 tab)",
+      refs: ["server/src/secrets", "runtime/lib/threshold-custody.mjs", "server/src/secrets/object-dek.ts", "server/src/packets/trust-rollover.ts"] },
+    { id: "C09", title: "Audit", sub: "Hash Chain & Logs", layer: "security", x: 402, y: 562, w: 170, h: 74,
+      full: "Audit Trail & Telemetry Pipeline",
+      refs: ["server/src/audit", "server/src/telemetry", "server/src/legal-hold"] },
+
+    { id: "C12", title: "Airlock", sub: "Mobile & Field Intake", layer: "field", x: 628, y: 562, w: 170, h: 74,
+      full: "Mobile Mission Packs & Field Intake Airlock",
+      refs: ["server/src/field-intake", "server/src/field-intake/unified-airlock.ts", "shared/src/clock/hlc.ts"] },
+    { id: "C11", title: "Federate", sub: "Peers & Joint Ops", layer: "interop", x: 813, y: 562, w: 170, h: 74,
+      full: "Federation & Unified Command Engine",
+      refs: ["server/src/federation", "server/src/joint", "docs/adr/ADR-0006-federation-trust.md"] },
+    { id: "C13", title: "Ext/IPAWS", sub: "CAP, CoT & Feeds", layer: "interop", x: 998, y: 562, w: 170, h: 74,
+      full: "External Alerting, Feeds & Bridges",
+      refs: ["server/src/ipaws", "server/src/cap", "server/src/cot", "server/src/data-packs/signed-taxonomy.ts"] }
+  ],
+  edges: [
+    { from: "C18", to: "C17", kind: "base", label: "Mode UI", d: "M 292 92 L 328 92" },
+    { from: "C17", to: "C16", kind: "base", label: "Hosts", d: "M 582 92 L 618 92" },
+    { from: "C16", to: "C15", kind: "base", label: "C ABI", d: "M 872 92 L 908 92" },
+    { from: "C17", to: "C07", kind: "base", label: "WS Sync", d: "M 455 128 L 455 224" },
+    { from: "C16", to: "C08", kind: "base", label: "Map View", d: "M 745 128 L 745 224" },
+    { from: "C15", to: "C14", kind: "seam", label: "RES-7 Vectors", d: "M 1035 128 L 1035 224" },
+    { from: "C16", to: "C01", kind: "seam", label: "RES-2 IPC", d: "M 690 128 L 690 166 L 310 166 L 310 340 L 165 340 L 165 392" },
+    { from: "C10", to: "C04", kind: "base", label: "CUI API", d: "M 165 296 L 165 328 L 405 328 L 405 392" },
+    { from: "C07", to: "C04", kind: "base", label: "Auth/Persist", d: "M 455 296 L 455 392" },
+    { from: "C08", to: "C02", kind: "base", label: "PostGIS", d: "M 745 296 L 745 392" },
+    { from: "C14", to: "C04", kind: "base", label: "Schemas", d: "M 1035 296 L 1035 328 L 510 328 L 510 392" },
+    { from: "C01", to: "C04", kind: "base", label: "Supervises", d: "M 292 428 L 328 428" },
+    { from: "C04", to: "C02", kind: "base", label: "SQL/RLS", d: "M 582 428 L 618 428" },
+    { from: "C02", to: "C03", kind: "seam", label: "RES-3 .bwcap", d: "M 872 428 L 908 428" },
+    { from: "C04", to: "C03", kind: "seam", label: "RES-10 DEK", d: "M 545 392 L 545 342 L 1035 342 L 1035 392" },
+    { from: "C04", to: "C05", kind: "base", label: "Auth", d: "M 380 464 L 380 498 L 117 498 L 117 562" },
+    { from: "C04", to: "C06", kind: "base", label: "Crypto", d: "M 420 464 L 420 508 L 302 508 L 302 562" },
+    { from: "C04", to: "C09", kind: "base", label: "Audit", d: "M 487 464 L 487 562" },
+    { from: "C12", to: "C04", kind: "seam", label: "RES-5 Airlock", d: "M 713 562 L 713 508 L 540 508 L 540 464" },
+    { from: "C11", to: "C12", kind: "seam", label: "Quarantine", d: "M 813 599 L 798 599" },
+    { from: "C13", to: "C04", kind: "base", label: "Feeds/CAP", d: "M 1083 562 L 1083 496 L 560 496 L 560 464" }
+  ],
+  cliqueEdges: [
+    { from: "C04", to: "C16", kind: "decouple", label: "DECOUPLE J=0.69 (9/13)", d: "M 490 392 Q 595 250 725 128" },
+    { from: "C04", to: "C07", kind: "decouple", label: "DECOUPLE J=0.67 (8/12)", d: "M 425 392 L 425 296" },
+    { from: "C04", to: "C17", kind: "decouple", label: "DECOUPLE J=0.59 (10/17)", d: "M 365 392 Q 290 250 385 128" },
+    { from: "C01", to: "C16", kind: "decouple", label: "DECOUPLE J=0.58 (7/12)", d: "M 165 392 Q 370 185 645 128" },
+    { from: "C01", to: "C02", kind: "merge", label: "MERGE BOX J=0.64 (7/11)", d: "M 225 464 Q 465 510 680 464" },
+    { from: "C01", to: "C04", kind: "merge", label: "MERGE BOX J=0.58 (7/12)", d: "M 292 444 L 328 444" }
+  ],
+  residues: [
+    { id: "RES-1", name: "Station Command Capsule", maturity: "helper_tested", targets: ["C15","C16","C17","C18"],
+      desc: "Local IndexedDB/OPFS + native SQLite mirror of active SitRep, IAP, boards, and signed offline scratch journal." },
+    { id: "RES-2", name: "Decoupled Host, IPC & Disk Bulkhead", maturity: "reachable", targets: ["C01","C02","C03","C04","C16"],
+      desc: "Window close never kills LAN host; Named Pipe/UDS fallback; 500 MB emergency disk bulkhead; read-only recovery shell." },
+    { id: "RES-3", name: "Atomic .bwcap & 2-of-3 Custody", maturity: "helper_tested", targets: ["C02","C03","C06","C18"],
+      desc: "Single atomic encrypted pg_dump + encrypted blobs + manifest capsule wrapped with Shamir 2-of-3 key shares." },
+    { id: "RES-4", name: "Desk Handoff, Safe MFA & Vouchers", maturity: "helper_tested", targets: ["C05","C06","C09","C13","C18"],
+      desc: "One-click read-only handoff lock, sealed physical safe backup MFA codes, and offline Door-Issued surge vouchers." },
+    { id: "RES-5", name: "Unified Airlock & Canonical Truth", maturity: "helper_tested", targets: ["C08","C10","C11","C12","C13","C14"],
+      desc: "Routes mobile field captures and high-impact federation artifacts through one quarantine + redaction pipeline." },
+    { id: "RES-6", name: "Offline Trust Rollover & 2D Fallback", maturity: "reachable", targets: ["C06","C08","C15","C16","C17"],
+      desc: "Pinned offline P-384 root key rollover for map packets plus zero-GPU CPU 2D schematic map fallback." },
+    { id: "RES-7", name: "TS <-> Rust Golden Contract Bridge", maturity: "reachable", targets: ["C04","C07","C14","C15","C16","C17"],
+      desc: "x-broadwing-contract-version negotiation degrades skewed clients cleanly to validated REST writes." },
+    { id: "RES-8", name: "Monotonic Clock & Lease Soft-Lock", maturity: "helper_tested", targets: ["C05","C06","C09","C12","C15","C18"],
+      desc: "Monotonic uptime + HLC ordering; soft-locks device vault behind PIN on clock jump instead of wiping drafts." },
+    { id: "RES-9", name: "Unmistakable Training Mode Wall", maturity: "reachable", targets: ["C05","C09","C16","C17","C18"],
+      desc: "Persistent high-contrast TRAINING banner, print watermarks, [TRAINING] titles, and active-operational switch prompt." },
+    { id: "RES-10", name: "Content Guard & Per-Object DEKs", maturity: "reachable", targets: ["C03","C04","C09","C10","C11"],
+      desc: "Internal upload PII/ePHI guard and BWENC1 per-file AES-256-GCM DEKs for legal crypto-shredding without breaking audit hash chain." },
+    { id: "RES-11", name: "P-384 Signed Taxonomy Packs", maturity: "helper_tested", targets: ["C06","C13","C14","C15"],
+      desc: "Decouples volatile CAP/IPAWS/NIMS vocabularies into signed runtime-loadable JSON packs." }
+  ]
+};
+
+const C06_MODEL = {
+  title: "C06 Keys, Crypto & Cadence Zoom-In (v4.4.0) - 10 Sub-Components & 6 Cadence Residues. Static noindex/nofollow diagram with zero external links.",
+  viewBox: "0 0 1200 570",
+  zones: [
+    { id: "zk-custody", label: "HOST, RECOVERY & PHYSICAL SAFE CUSTODY  (CRES-5 Epoch Stamping | CRES-6 Cross-OS Custody)", x: 16, y: 16, w: 1168, h: 142 },
+    { id: "zk-data", label: "DATA CRYPTO PLANE  (Merged M01: DataRing | CRES-1 KEK Ring, CRES-2 Online Re-Wrap)", x: 16, y: 194, w: 572, h: 142 },
+    { id: "zk-net", label: "TRANSPORT & PEER TRUST  (CRES-4 Dual-Root Overlap)", x: 612, y: 194, w: 572, h: 142 },
+    { id: "zk-supply", label: "SUPPLY-CHAIN TRUST PLANE  (Merged M02: SupTrust, J=0.71 | CRES-3 N-Key Ring)", x: 16, y: 372, w: 774, h: 144 },
+    { id: "zk-edge", label: "EDGE STATION CUSTODY", x: 814, y: 372, w: 370, h: 144 }
+  ],
+  nodes: [
+    { id: "K01", title: "OS Seal", sub: "DPAPI / Keychain / creds", layer: "host-custody", x: 46, y: 60, w: 320, h: 74,
+      full: "OS Keystore & Sealed Host Secrets (DPAPI / Keychain / systemd-creds)",
+      refs: ["runtime/lib/keystore.mjs", "runtime/lib/keystore-linux.mjs", "runtime/lib/keystore-macos.mjs"] },
+    { id: "K04", title: "Backup / 2-of-3", sub: ".bwcap HKDF + Shamir", layer: "recovery-custody", x: 440, y: 60, w: 320, h: 74,
+      full: "Backup / .bwcap HKDF Seal & Shamir 2-of-3 Custody",
+      refs: ["runtime/lib/backup-seal.mjs", "runtime/lib/capsule-evac.mjs", "runtime/lib/threshold-custody.mjs"] },
+    { id: "K10", title: "MFA / Safe", sub: "WebAuthn & Safe Codes", layer: "human-auth", x: 834, y: 60, w: 320, h: 74,
+      full: "Operator MFA, WebAuthn & Sealed Physical Safe Recovery Codes",
+      refs: ["server/src/auth/mfa.ts", "server/src/auth/webauthn.ts", "server/src/auth/residual-continuity.ts"] },
+
+    { id: "K02", title: "DB KEK", sub: "Envelope & Bulk Rotate", layer: "data-crypto", x: 40, y: 238, w: 248, h: 74,
+      full: "Database Envelope KEK & Bulk Secret Rotation",
+      refs: ["server/src/secrets/envelope.ts", "server/src/secrets/rotate.ts"] },
+    { id: "K03", title: "Obj DEK", sub: "Per-File DEK & Shred", layer: "data-crypto", x: 320, y: 238, w: 248, h: 74,
+      full: "Per-Object File DEKs, Legal Seal & Crypto-Shredding",
+      refs: ["server/src/secrets/object-dek.ts", "server/migrations/0009_residual_airlock_and_dek.sql"] },
+
+    { id: "K05", title: "LAN TLS", sub: "P-384 Host Authority", layer: "transport-trust", x: 636, y: 238, w: 248, h: 74,
+      full: "LAN Host Name-Constrained P-384 TLS Authority",
+      refs: ["runtime/lib/host-authority.mjs", "server/src/security/tls-policy.ts"] },
+    { id: "K06", title: "Fed Keys", sub: "Peer P-384 & 30d Token", layer: "peer-trust", x: 916, y: 238, w: 248, h: 74,
+      full: "Federation Peer P-384 Identity & 30-Day Token Rotation",
+      refs: ["server/src/federation/identity.ts", "server/src/federation/rotation.ts"] },
+
+    { id: "K07", title: "Rel Sign", sub: "Installer & SBOM P-384", layer: "supply-chain", x: 46, y: 416, w: 328, h: 74,
+      full: "Release, Installer/Container & SBOM P-384 Signing",
+      refs: ["deploy/windows/release/release-manifest.mjs", "deploy/windows/release/sbom.mjs", "deploy/windows/release/build-status.mjs"] },
+    { id: "K08", title: "Pack Trust", sub: "status.json & Packs", layer: "supply-chain", x: 432, y: 416, w: 328, h: 74,
+      full: "Offline Packet, status.json & Taxonomy Trust Chain",
+      refs: ["server/src/packets/packet.ts", "server/src/packets/trust-rollover.ts", "server/src/data-packs/signed-taxonomy.ts"] },
+
+    { id: "K09", title: "Dev Keys", sub: "Station P-384 & Capsule", layer: "edge-station", x: 844, y: 416, w: 310, h: 74,
+      full: "Station Device P-384 Keys & Offline Capsule Signing",
+      refs: ["web/src/app/auth/device-key.ts", "web/src/capsule/station-capsule.ts", "native/core/src/residual_capsule.rs"] }
+  ],
+  edges: [
+    { from: "K01", to: "K04", kind: "seam", label: "Share 1/3", d: "M 366 97 L 440 97" },
+    { from: "K10", to: "K04", kind: "seam", label: "Safe Share (CRES-5)", d: "M 834 97 L 760 97" },
+    { from: "K01", to: "K02", kind: "seam", label: "CRES-1 KEK Ring", d: "M 164 134 L 164 238" },
+    { from: "K02", to: "K03", kind: "seam", label: "CRES-2 Re-Wrap", d: "M 288 275 L 320 275" },
+    { from: "K02", to: "K04", kind: "base", label: "HKDF Seal", d: "M 240 238 L 240 182 L 540 182 L 540 134" },
+    { from: "K06", to: "K02", kind: "base", label: "KEK Wrap", d: "M 1040 238 L 1040 168 L 210 168 L 210 238" },
+    { from: "K05", to: "K09", kind: "seam", label: "CRES-4 Dual-Root", d: "M 760 312 L 760 360 L 960 360 L 960 416" },
+    { from: "K07", to: "K08", kind: "seam", label: "CRES-3 N-Key Ring", d: "M 374 453 L 432 453" },
+    { from: "K08", to: "K09", kind: "base", label: "Verify Packs", d: "M 760 453 L 844 453" },
+    { from: "K06", to: "K08", kind: "base", label: "Trust Rollover", d: "M 1040 312 L 1040 346 L 600 346 L 600 416" }
+  ],
+  cliqueEdges: [
+    { from: "K07", to: "K08", kind: "merge", label: "MERGE BOX M02: J=0.71 (5/7)", d: "M 374 470 L 432 470" },
+    { from: "K02", to: "K03", kind: "merge", label: "INTENTIONAL M01: DataRing", d: "M 288 292 L 320 292" }
+  ],
+  residues: [
+    { id: "CRES-1", name: "Versioned KEK Keyring + Migration Gate", maturity: "partial", targets: ["K02","K03","K04"],
+      desc: "Tags envelopes and backups with key_id; retains read-only retired KEK ring; CI checks all wrapped_dek columns in rotate.ts." },
+    { id: "CRES-2", name: "Chunked Online Re-Wrap + Churn Guard", maturity: "proposed", targets: ["K02","K03","K06","K10"],
+      desc: "Replaces full-table lock in rotateSecretKey with idempotent chunked dual-read re-wrap plus rotation cooldown." },
+    { id: "CRES-3", name: "Bounded N-Key Ring + Sequence Floor", maturity: "proposed", targets: ["K06","K07","K08"],
+      desc: "Expands rollover beyond active+1 key, enforces env-scoped monotonic sequence floors, checks offline revocation, bans 1-key prod." },
+    { id: "CRES-4", name: "Dual-Root LAN TLS + Mount Guard", maturity: "proposed", targets: ["K05","K09"],
+      desc: "Publishes upcoming P-384 root ahead of leaf cutover for zero-drop overlap; fails closed if authority volume is ephemeral." },
+    { id: "CRES-5", name: "Epoch-Stamped Safe Custody", maturity: "proposed", targets: ["K04","K10"],
+      desc: "Stamps Shamir paper shares and MFA envelopes with PROD/TRAINING, generation_id, fingerprint, and check digits." },
+    { id: "CRES-6", name: "Cross-OS Custody + Cadence CI Drill", maturity: "proposed", targets: ["K01","K04","K07","K09"],
+      desc: "Keeps .bwcap recovery OS-agnostic, jitters peer token waves, caches SBOM inputs, and runs 2x repeat-rotation CI drills." }
+  ]
+};
+
+const state = { tab: "system", mode: "residual", selNode: null, selRes: null };
+const activeModel = () => state.tab === "system" ? SYSTEM_MODEL : C06_MODEL;
+
+function layerColor(layer) {
+  const map = {
+    human: "var(--c5)", client: "var(--c1)", domain: "var(--c3)",
+    sync: "var(--c2)", geo: "var(--c4)", host: "var(--c6)",
+    server: "var(--accent)", data: "var(--c2)", security: "var(--warn)",
+    field: "var(--ok)", interop: "var(--c4)",
+    "host-custody": "var(--c6)", "recovery-custody": "var(--ok)",
+    "human-auth": "var(--c5)", "data-crypto": "var(--c2)",
+    "transport-trust": "var(--c1)", "peer-trust": "var(--c4)",
+    "supply-chain": "var(--warn)", "edge-station": "var(--c3)"
+  };
+  return map[layer] || "var(--accent)";
+}
+
+function edgeMidpoint(d) {
+  const pts = [];
+  const nums = d.match(/-?\d+(\.\d+)?/g)?.map(Number) || [];
+  for (let i = 0; i + 1 < nums.length; i += 2) pts.push([nums[i], nums[i + 1]]);
+  if (pts.length === 2) return [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+  if (d.includes("Q") && pts.length >= 3) {
+    const [p0, p1, p2] = pts;
+    return [0.25 * p0[0] + 0.5 * p1[0] + 0.25 * p2[0], 0.25 * p0[1] + 0.5 * p1[1] + 0.25 * p2[1]];
+  }
+  let best = [pts[0], pts[1]], bestLen = -1;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const len = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    if (len > bestLen) { bestLen = len; best = [pts[i], pts[i + 1]]; }
+  }
+  return [(best[0][0] + best[1][0]) / 2, (best[0][1] + best[1][1]) / 2];
+}
+
+function render() {
+  const M = activeModel();
+  document.getElementById("subtitle").textContent = M.title;
+
+  document.getElementById("tab-system").className = state.tab === "system" ? "active" : "";
+  document.getElementById("tab-c06").className = state.tab === "c06" ? "active" : "";
+  document.getElementById("mode-residual").className = state.mode === "residual" ? "active" : "";
+  document.getElementById("mode-cliques").className = state.mode === "cliques" ? "active" : "";
+  document.getElementById("btn-reset").classList.toggle("hidden", !state.selNode && !state.selRes);
+
+  document.getElementById("legend").innerHTML = state.mode === "residual"
+    ? `<span><i class="swatch-line line-base"></i>Runtime / Data Flow</span>
+       <span><i class="swatch-line line-seam"></i>Residual Decoupling Seam</span>`
+    : `<span><i class="swatch-line line-decouple"></i>DECOUPLE (Accidental Jaccard Clique)</span>
+       <span><i class="swatch-line line-merge"></i>MERGE BOX (Intentional Shared Domain)</span>`;
+
+  const edges = state.mode === "residual" ? M.edges : [...M.edges, ...M.cliqueEdges];
+  let hiNodes = null;
+  if (state.selNode) {
+    hiNodes = new Set([state.selNode]);
+    edges.forEach(e => { if (e.from === state.selNode) hiNodes.add(e.to); if (e.to === state.selNode) hiNodes.add(e.from); });
+  } else if (state.selRes) {
+    const hiRes = M.residues.find(r => r.id === state.selRes);
+    hiNodes = new Set(hiRes ? hiRes.targets : []);
+  }
+
+  const svg = document.getElementById("diagram");
+  svg.setAttribute("viewBox", M.viewBox);
+  const defs = `
+    <defs>
+      <marker id="arr-base" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--muted)" />
+      </marker>
+      <marker id="arr-seam" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ok)" />
+      </marker>
+      <marker id="arr-decouple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--err)" />
+      </marker>
+      <marker id="arr-merge" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--c2)" />
+      </marker>
+    </defs>`;
+
+  const zonesSvg = M.zones.map(z => `
+    <g>
+      <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" class="zone-frame" />
+      <text x="${z.x + 12}" y="${z.y + 22}" font-size="12" font-weight="600" letter-spacing="0.03em" fill="var(--muted)">${z.label}</text>
+    </g>`).join("");
+
+  const edgesSvg = edges.map(e => {
+    const isCliqueOverlay = e.kind === "decouple" || e.kind === "merge";
+    let dim = false;
+    if (state.mode === "cliques" && !isCliqueOverlay && !state.selNode && !state.selRes) dim = true;
+    if (state.selNode && e.from !== state.selNode && e.to !== state.selNode) dim = true;
+    if (state.selRes && hiNodes && (!hiNodes.has(e.from) || !hiNodes.has(e.to))) dim = true;
+    const cls = e.kind === "seam" ? "edge-seam" : e.kind === "decouple" ? "edge-decouple" : e.kind === "merge" ? "edge-merge" : "edge-base";
+    const marker = e.kind === "seam" ? "url(#arr-seam)" : e.kind === "decouple" ? "url(#arr-decouple)" : e.kind === "merge" ? "url(#arr-merge)" : "url(#arr-base)";
+    const [mx, my] = edgeMidpoint(e.d);
+    const showLabel = (state.mode === "cliques" && isCliqueOverlay) || (state.selNode && !dim) || (e.kind === "seam" && !dim);
+    const pillW = Math.max(66, e.label.length * 7.2 + 14);
+    const labelColor = e.kind === "decouple" ? "var(--err)" : e.kind === "merge" ? "var(--c2)" : e.kind === "seam" ? "var(--ok)" : "var(--fg)";
+    const labelSvg = showLabel ? `
+      <rect x="${(mx - pillW / 2).toFixed(1)}" y="${(my - 11).toFixed(1)}" width="${pillW.toFixed(1)}" height="20" rx="5" class="pill-bg" />
+      <text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="${labelColor}">${e.label}</text>` : "";
+    return `<g class="svg-edge ${dim ? 'dim' : ''}">
+      <path d="${e.d}" class="${cls}" marker-end="${marker}" />
+      ${labelSvg}
+    </g>`;
+  }).join("");
+
+  const nodesSvg = M.nodes.map(n => {
+    const dim = hiNodes && !hiNodes.has(n.id);
+    const isSel = state.selNode === n.id;
+    const isResHit = state.selRes && hiNodes && hiNodes.has(n.id);
+    const rectCls = isSel ? "box-rect box-selected" : isResHit ? "box-rect box-res-hit" : "box-rect";
+    const accent = layerColor(n.layer);
+    const resCount = M.residues.filter(r => r.targets.includes(n.id)).length;
+    return `
+      <g data-node="${n.id}" class="svg-box ${dim ? 'dim' : ''}">
+        <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" class="${rectCls}" />
+        <rect x="${n.x}" y="${n.y}" width="6" height="${n.h}" rx="3" fill="${accent}" />
+        <text x="${n.x + 14}" y="${n.y + 26}" font-size="13" font-weight="700" fill="var(--fg)">${n.id}  ${n.title}</text>
+        <text x="${n.x + 14}" y="${n.y + 46}" font-size="12" fill="var(--muted)">${n.sub}</text>
+        <text x="${n.x + n.w - 10}" y="${n.y + 24}" text-anchor="end" font-size="12" font-weight="600" fill="var(--muted)">${resCount}R</text>
+      </g>`;
+  }).join("");
+
+  svg.innerHTML = defs + zonesSvg + edgesSvg + nodesSvg;
+  svg.querySelectorAll("[data-node]").forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.node;
+      state.selRes = null;
+      state.selNode = state.selNode === id ? null : id;
+      render();
+    };
+  });
+
+  const rBar = document.getElementById("residue-bar");
+  rBar.innerHTML = M.residues.map(r =>
+    `<button data-res="${r.id}" class="res-btn ${state.selRes === r.id ? 'active' : ''}" title="${r.name}">${r.id}</button>`
+  ).join("");
+  rBar.querySelectorAll("[data-res]").forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.res;
+      state.selNode = null;
+      state.selRes = state.selRes === id ? null : id;
+      render();
+    };
+  });
+
+  renderInspector(M, edges);
+}
+
+function renderInspector(M, edges) {
+  const el = document.getElementById("inspector");
+  if (state.selNode) {
+    const n = M.nodes.find(x => x.id === state.selNode);
+    const relRes = M.residues.filter(r => r.targets.includes(n.id));
+    const conns = edges.filter(e => e.from === n.id || e.to === n.id);
+    el.innerHTML = `
+      <div class="insp-head">
+        <div><strong class="mono" style="color:var(--accent)">${n.id}</strong> <strong>${n.full}</strong></div>
+        <span class="tag mono">layer: ${n.layer}</span>
+      </div>
+      <div class="insp-grid">
+        <div>
+          <h3>Connected Lines (${conns.length})</h3>
+          <ul class="mono">${conns.map(c => `<li>${c.from} &rarr; ${c.to}: <strong style="color:var(--fg)">${c.label}</strong></li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3>Protecting Residues (${relRes.length})</h3>
+          <ul>${relRes.map(r => `<li><strong class="mono" style="color:var(--fg)">${r.id}</strong> (${r.maturity}): ${r.name}</li>`).join("") || "<li>None</li>"}</ul>
+        </div>
+        <div>
+          <h3>Repo Code Paths</h3>
+          <ul class="mono" style="word-break:break-all">${n.refs.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      </div>`;
+  } else if (state.selRes) {
+    const r = M.residues.find(x => x.id === state.selRes);
+    el.innerHTML = `
+      <div class="insp-head">
+        <div><strong class="mono" style="color:var(--ok)">${r.id}</strong> <strong>${r.name}</strong></div>
+        <span class="tag mono">status: ${r.maturity}</span>
+      </div>
+      <p class="muted" style="margin:10px 0 6px;line-height:1.5">${r.desc}</p>
+      <div class="muted"><strong style="color:var(--fg)">Spans components:</strong> <span class="mono" style="color:var(--fg)">${r.targets.join(", ")}</span></div>`;
+  } else {
+    el.innerHTML = `
+      <div class="insp-grid" style="margin-top:0">
+        <div>
+          <h3>1. Architectural Boundaries</h3>
+          <p>Boxes map 1:1 to the Broadwing residual models (<span class="mono">C01..C18</span> full system, <span class="mono">K01..K10</span> C06 crypto zoom-in). Each <span class="mono">nR</span> badge shows how many residues protect that box.</p>
+        </div>
+        <div>
+          <h3>2. Residual Seams vs. Jaccard Cliques</h3>
+          <p>Switch to <strong>Naive Jaccard Cliques</strong> above to overlay hyperliminal failure couplings (<span class="mono">DECOUPLE</span> in red, intentional <span class="mono">MERGE BOX</span> in purple) directly onto the architecture.</p>
+        </div>
+        <div>
+          <h3>3. Inspect &amp; Export</h3>
+          <p>Click any box or <span class="mono">RES</span>/<span class="mono">CRES</span> button to highlight its connections and code paths, or click <strong>Download SVG</strong> for a vector copy.</p>
+        </div>
+      </div>`;
+  }
+}
+
+function downloadSvg() {
+  const svg = document.getElementById("diagram");
+  const ns = svg.namespaceURI;
+  const clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns", ns);
+  const cs = getComputedStyle(document.documentElement);
+  const v = name => cs.getPropertyValue(name).trim() || "#64748b";
+  const style = document.createElementNS(ns, "style");
+  style.textContent = `
+    text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    .dim { opacity: 0.16; }
+    .zone-frame { fill: ${v("--card")}; fill-opacity: 0.55; stroke: ${v("--border")}; stroke-dasharray: 6 4; stroke-width: 1.25; }
+    .box-rect { fill: ${v("--card")}; stroke: ${v("--border")}; stroke-width: 1.5; }
+    .box-selected { stroke: ${v("--accent")}; stroke-width: 2.75; }
+    .box-res-hit { stroke: ${v("--ok")}; stroke-width: 2.5; }
+    .edge-base { stroke: ${v("--muted")}; stroke-width: 1.5; fill: none; }
+    .edge-seam { stroke: ${v("--ok")}; stroke-width: 2.25; fill: none; }
+    .edge-decouple { stroke: ${v("--err")}; stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }
+    .edge-merge { stroke: ${v("--c2")}; stroke-width: 2.5; stroke-dasharray: 4 3; fill: none; }
+    .pill-bg { fill: ${v("--bg")}; stroke: ${v("--border")}; stroke-width: 1; }
+  `;
+  const bg = document.createElementNS(ns, "rect");
+  bg.setAttribute("width", "100%");
+  bg.setAttribute("height", "100%");
+  bg.setAttribute("fill", v("--bg"));
+  clone.insertBefore(bg, clone.firstChild);
+  clone.insertBefore(style, clone.firstChild);
+  let xml = new XMLSerializer().serializeToString(clone);
+  xml = xml.replace(/var\((--[a-z0-9-]+)\)/g, (_, name) => v(name));
+  const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `broadwing-${state.tab}-${state.mode}.svg`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+document.getElementById("tab-system").onclick = () => { state.tab = "system"; state.selNode = null; state.selRes = null; render(); };
+document.getElementById("tab-c06").onclick = () => { state.tab = "c06"; state.selNode = null; state.selRes = null; render(); };
+document.getElementById("mode-residual").onclick = () => { state.mode = "residual"; render(); };
+document.getElementById("mode-cliques").onclick = () => { state.mode = "cliques"; render(); };
+document.getElementById("btn-reset").onclick = () => { state.selNode = null; state.selRes = null; render(); };
+document.getElementById("btn-export").onclick = downloadSvg;
+render();
+</script>
+</body>
+</html>
