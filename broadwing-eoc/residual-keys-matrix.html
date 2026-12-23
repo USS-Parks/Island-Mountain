@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="description" content="Interactive Broadwing model comparing key storage, signing, rotation and custody decisions across components.">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
@@ -43,8 +42,9 @@
   #tbl { table-layout: fixed; width: 100%; font-size: 11px; }
   #tbl th, #tbl td { padding: 3px 2px; }
   #tbl th.sticky, #tbl td.sticky { width: clamp(180px, 19vw, 340px); text-align: left; padding: 3px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--card); }
+  #tbl.j-tbl th.sticky, #tbl.j-tbl td.sticky { width: clamp(145px, 15vw, 240px); }
   #tbl th.col-comp { line-height: 1.15; overflow: hidden; }
-  #tbl th.col-comp .c-short { color:var(--fg); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tbl th.col-comp .c-short { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #tbl th.col-sum, #tbl th.col-surv { width: 40px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .h-low { background: color-mix(in srgb, var(--c3) 18%, transparent); }
@@ -55,6 +55,12 @@
   .hit-a { background: color-mix(in srgb, var(--c1) 44%, transparent); font-weight: 700; }
   .diff-rm { background: color-mix(in srgb, var(--ok) 38%, transparent); font-weight: 700; }
   .diff-keep { background: color-mix(in srgb, var(--err) 46%, transparent); font-weight: 700; }
+  .j-diag { background: var(--panel); color: var(--muted); font-size: 10px; }
+  .j-low { background: color-mix(in srgb, var(--c3) 14%, transparent); }
+  .j-mid { background: color-mix(in srgb, var(--warn) 24%, transparent); }
+  .j-hit { background: color-mix(in srgb, var(--c1) 36%, transparent); font-weight: 700; }
+  .j-merge { background: color-mix(in srgb, var(--ok) 32%, transparent); font-weight: 700; }
+  .j-decouple { background: color-mix(in srgb, var(--err) 38%, transparent); font-weight: 700; }
   .empty { background: color-mix(in srgb, var(--border) 16%, transparent); color: var(--muted); }
   .cl-0 { outline: 2px solid var(--c1); outline-offset: -2px; }
   .cl-1 { outline: 2px solid var(--c2); outline-offset: -2px; }
@@ -71,10 +77,28 @@
   .tag-decouple { background: color-mix(in srgb, var(--err) 22%, transparent); border-color: var(--err); }
   .proto-tbl th, .proto-tbl td { text-align: left; padding: 6px 8px; }
   .proto-active { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 600; }
+  .guide summary { cursor: pointer; font-weight: 700; font-size: 13px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+  .guide-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; line-height: 1.45; }
+  .guide-box h3 { margin: 0 0 4px; font-size: 12px; color: var(--fg); }
+  .formula { display: inline-block; padding: 2px 6px; border-radius: 5px; background: var(--card); border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; margin: 2px 0; }
+  .demo-bar { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); font-size: 12px; line-height: 1.45; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-size: 11px; color: var(--muted); }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border); vertical-align: -2px; margin-right: 4px; }
+  .j-bar-wrap { position: relative; height: 10px; border-radius: 99px; background: var(--panel); border: 1px solid var(--border); margin: 8px 0 4px; overflow: visible; }
+  .j-bar-fill { height: 100%; border-radius: 99px; background: var(--c1); }
+  .j-bar-fill.merge { background: var(--ok); }
+  .j-bar-fill.decouple { background: var(--err); }
+  .j-bar-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); }
+  .j-buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .j-bucket { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .insp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 </style>
 </head>
 <body>
-<div class="wrap" role="main">
+<div class="wrap">
   <div class="top">
     <div>
       <h1>Broadwing C06 Keys, Crypto & Cadence Residual Model (v4.4.0)</h1>
@@ -84,26 +108,72 @@
       <div class="seg" id="ds-seg"></div>
       <select id="arch-sel" aria-label="Architecture prototype"></select>
       <button id="btn-diff">Diff vs Naive</button>
-      <button id="btn-sort">Sort: ID Order</button>
+      <select id="sort-sel" aria-label="Matrix ordering">
+        <option value="id">Order: ID</option>
+        <option value="cluster">Order: Clique Clusters</option>
+        <option value="heat">Order: Hottest Top-Left</option>
+      </select>
       <button id="btn-clear" style="display:none">Clear Highlight</button>
     </div>
   </div>
   <div id="kpis" class="kpis"></div>
+  <details class="card guide" open>
+    <summary>
+      <span>How to Read This Matrix: Incidence, Jaccard Index (J), and Cliques</span>
+      <span class="muted">Click to collapse / expand</span>
+    </summary>
+    <div class="guide-grid">
+      <div class="guide-box">
+        <h3>1. Incidence Matrix (Rows &times; Columns)</h3>
+        <div class="muted">Rows are failure <strong>stressors</strong>; columns are <strong>components</strong>. <span class="formula">1</span> means that shock breaks or degrades that component; <span class="formula">.</span> means unaffected. <strong>Sum</strong> is blast radius; <strong>Surv</strong> (<span class="ok">1</span>/<span class="bad">0</span>) is whether operations survive.</div>
+      </div>
+      <div class="guide-box">
+        <h3>2. Coupling Density (K) &amp; Blind RI</h3>
+        <div class="muted"><span class="formula">K = hits / (rows &times; cols)</span> measures systemic coupling (target &le; 0.22). <span class="formula">RI = (Surv - Surv_naive) / rows</span> measures survival gain on <strong>Blind Red</strong> shocks never used during design.</div>
+      </div>
+      <div class="guide-box">
+        <h3>3. Jaccard Similarity Index (J)</h3>
+        <div class="muted"><span class="formula">J(A, B) = |A &cap; B| / |A &cup; B|</span> compares failure sets from <strong>0.00</strong> (no overlap) to <strong>1.00</strong> (identical failure shape). Use the <strong>Jaccard Matrix</strong> buttons below to see every pair live, and click any cell for the exact intersection and union math.</div>
+      </div>
+      <div class="guide-box">
+        <h3>4. Cliques: One Residue vs Merge / Decouple</h3>
+        <div class="muted"><strong>Attractor Cliques (Rows, J &ge; 0.60):</strong> distinct shocks hitting the same components, so one structural residue covers the whole clique.<br><strong>Coupled Box Cliques (Cols, J &ge; 0.55):</strong> co-failing components flagged <span class="tag tag-decouple">DECOUPLE</span> (accidental coupling) or <span class="tag tag-merge">MERGE BOX</span> (intentional shared domain).</div>
+      </div>
+    </div>
+    <div class="demo-bar">
+      <strong>30-Second Walkthrough:</strong>
+      (1) Stay on <strong>Naive</strong>, switch to <strong>Jaccard: Components</strong> with <strong>Order: Clique Clusters</strong> to see tightly coupled blocks light up;
+      (2) click any highlighted cell to see its <span class="mono">|A &cap; B| / |A &cup; B|</span> breakdown;
+      (3) click <strong>Round-2</strong> (or <strong>Refactored</strong>) in the Wave table below and toggle <strong>Diff vs Naive</strong> to watch removed hits turn green and coupled cliques vanish;
+      (4) switch to <strong>Blind Red-1 / Red-2</strong> at the top to test against unseen shocks.
+    </div>
+  </details>
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
       <h2>Composable Prototype Wave Comparison (click any row to load prototype)</h2>
       <span class="muted">All prototypes evaluated dynamically from plugged-in residues + recursive merges</span>
     </div>
     <div class="scroll"><table id="proto-tbl" class="proto-tbl"></table></div>
   </div>
-  <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-    <div class="controls">
-      <span class="muted"><strong>Hotspot Lens:</strong></span>
-      <button data-lens="heat">Row &amp; Column Heat</button>
-      <button data-lens="rows">Attractor Cliques (Rows)</button>
-      <button data-lens="cols">Coupled Box Cliques (Columns)</button>
+  <div class="card" style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+      <div class="controls">
+        <span class="muted"><strong>View:</strong></span>
+        <div class="seg" id="view-seg">
+          <button data-view="incidence">Incidence Matrix</button>
+          <button data-view="jcols">Jaccard: Components (N&times;N)</button>
+          <button data-view="jrows">Jaccard: Stressors (M&times;M)</button>
+        </div>
+        <span id="lens-wrap" class="controls">
+          <span class="muted"><strong>Lens:</strong></span>
+          <button data-lens="heat">Row &amp; Column Heat</button>
+          <button data-lens="rows">Attractor Cliques (Rows)</button>
+          <button data-lens="cols">Coupled Box Cliques (Cols)</button>
+        </span>
+      </div>
+      <div id="arch-desc" class="muted"></div>
     </div>
-    <div id="arch-desc" class="muted"></div>
+    <div id="view-legend" class="legend-row"></div>
   </div>
   <div class="main-grid">
     <div class="card scroll"><table id="tbl"></table></div>
@@ -122,7 +192,8 @@ const RES_MAP = Object.fromEntries(MODEL.residues.map(r => [r.id, r]));
 const ARCH_MAP = Object.fromEntries(MODEL.architectures.map(a => [a.id, a]));
 const TH = MODEL.metadata.thresholds;
 const INTENT = new Set((TH.intentional_col_pairs || []).map(p => [...p].sort().join(":")));
-const state = { ds: "design", arch: "naive", diff: false, lens: "heat", sortHeat: false, hRows: null, hCols: null, sel: { type: "overview" } };
+const state = { ds: "design", arch: "naive", diff: false, view: "incidence", lens: "heat", sortMode: "id", hRows: null, hCols: null, sel: { type: "overview" } };
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function effectiveComponents(arch) {
   const merges = arch.component_merges || [];
@@ -160,27 +231,45 @@ function evalStressor(s, arch, remap) {
   return { survives: surv, hits: mapped, residues: [...new Set(applied)].sort(), note: notes.at(-1) || s.naive.notes || "" };
 }
 
-function jaccard(a, b) { let i = 0; for (const x of a) if (b.has(x)) i++; const u = a.size + b.size - i; return u ? { j: i/u, inter: i, uni: u } : { j: 0, inter: 0, uni: 0 }; }
+function jaccard(a, b) {
+  let i = 0;
+  for (const x of a) if (b.has(x)) i++;
+  const u = a.size + b.size - i;
+  return u ? { j: i / u, inter: i, uni: u } : { j: 0, inter: 0, uni: 0 };
+}
+function fmtJ(j, compact) {
+  if (j <= 0) return ".";
+  if (j >= 0.995) return "1.0";
+  const s = j.toFixed(2);
+  return compact ? s.slice(1) : s;
+}
+function fmtDelta(d, compact) {
+  const sign = d > 0 ? "+" : "-";
+  const abs = Math.abs(d);
+  const s = abs >= 0.995 ? "1.0" : (compact ? abs.toFixed(2).slice(1) : abs.toFixed(2));
+  return sign + s;
+}
 function heatCls(v, mx) { if (!v) return ""; const r = mx ? v / mx : 0; return r >= 0.92 ? "h-max" : r >= 0.65 ? "h-high" : r >= 0.40 ? "h-med" : "h-low"; }
 
 function buildCliques(pairs, setsMap) {
   const adj = {};
   pairs.forEach(p => { (adj[p.a] = adj[p.a] || new Set()).add(p.b); (adj[p.b] = adj[p.b] || new Set()).add(p.a); });
-  const seen = new Set(), cliques = [], clsMap = {};
-  let cIdx = 0;
+  const seen = new Set(), cliques = [], clsMap = {}, idxMap = {};
   for (const k of Object.keys(adj).sort()) {
     if (seen.has(k)) continue;
     const mem = [], q = [k]; seen.add(k);
     while (q.length) { const cur = q.shift(); mem.push(cur); for (const n of adj[cur]) if (!seen.has(n)) { seen.add(n); q.push(n); } }
     mem.sort();
-    const cls = "cl-" + (cIdx++ % 3);
-    mem.forEach(m => clsMap[m] = cls);
     const core = [...setsMap[mem[0]]].filter(x => mem.every(m => setsMap[m].has(x)));
     const edges = pairs.filter(p => mem.includes(p.a) && mem.includes(p.b));
-    cliques.push({ members: mem, size: mem.length, core, minJ: Math.min(...edges.map(e => e.j)), maxJ: Math.max(...edges.map(e => e.j)), cls });
+    cliques.push({ members: mem, size: mem.length, core, minJ: Math.min(...edges.map(e => e.j)), maxJ: Math.max(...edges.map(e => e.j)), cls: "" });
   }
-  cliques.sort((a, b) => b.size - a.size || b.maxJ - a.maxJ);
-  return { cliques, clsMap };
+  cliques.sort((a, b) => b.size - a.size || b.maxJ - a.maxJ || a.members[0].localeCompare(b.members[0]));
+  cliques.forEach((cl, i) => {
+    cl.cls = "cl-" + (i % 3);
+    cl.members.forEach(m => { clsMap[m] = cl.cls; idxMap[m] = i; });
+  });
+  return { cliques, clsMap, idxMap };
 }
 
 function evalArchDs(archId, dsKey) {
@@ -188,6 +277,7 @@ function evalArchDs(archId, dsKey) {
   const { comps, remap } = effectiveComponents(arch);
   const compMap = Object.fromEntries(comps.map(c => [c.id, c]));
   const list = MODEL.datasets[dsKey].stressors;
+  const sMap = Object.fromEntries(list.map(s => [s.id, s]));
   const rSets = {}, cSets = {}, evMap = {};
   comps.forEach(c => cSets[c.id] = new Set());
   let hits = 0, surv = 0;
@@ -218,60 +308,48 @@ function evalArchDs(archId, dsKey) {
   cPairs.sort((x, y) => y.j - x.j || y.inter - x.inter);
   const rCl = buildCliques(rPairs, rSets), cCl = buildCliques(cPairs, cSets);
   const cells = list.length * comps.length;
-  return { arch, comps, compMap, remap, list, evMap, rSets, cSets, rSums, cSums, maxR, maxC, hits, surv, cells, density: hits/cells, blast: hits/list.length, rPairs, cPairs, rCliques: rCl.cliques, rClMap: rCl.clsMap, cCliques: cCl.cliques, cClMap: cCl.clsMap };
+  return {
+    arch, comps, compMap, remap, list, sMap, evMap, rSets, cSets, rSums, cSums, maxR, maxC,
+    hits, surv, cells, density: hits / cells, blast: hits / list.length, rPairs, cPairs,
+    rCliques: rCl.cliques, rClMap: rCl.clsMap, rClIdx: rCl.idxMap,
+    cCliques: cCl.cliques, cClMap: cCl.clsMap, cClIdx: cCl.idxMap
+  };
 }
 
-function render() {
-  document.getElementById("ds-seg").innerHTML = Object.entries(MODEL.datasets).map(([k, v]) => `<button data-ds="${k}" class="${state.ds===k?'active':''}">${v.label}</button>`).join("");
-  document.querySelectorAll("[data-ds]").forEach(b => b.onclick = () => { state.ds = b.dataset.ds; state.hRows = null; state.hCols = null; state.sel = { type: "overview" }; render(); });
-
-  const sel = document.getElementById("arch-sel");
-  sel.innerHTML = MODEL.architectures.map(a => `<option value="${a.id}" ${a.id===state.arch?'selected':''}>${a.label} (${a.residues.length} res)</option>`).join("");
-  sel.onchange = () => { state.arch = sel.value; state.hRows = null; state.hCols = null; render(); };
-
-  document.getElementById("btn-diff").className = state.diff ? "active" : "";
-  document.getElementById("btn-sort").textContent = state.sortHeat ? "Sort: Hottest Top-Left" : "Sort: ID Order";
-  document.getElementById("btn-clear").style.display = (state.hRows || state.hCols) ? "inline-block" : "none";
-  document.querySelectorAll("[data-lens]").forEach(b => b.className = b.dataset.lens === state.lens ? "active" : "");
-
-  const m = evalArchDs(state.arch, state.ds);
-  const mn = evalArchDs("naive", state.ds);
-  document.getElementById("arch-desc").textContent = `${m.arch.description} [Residues: ${m.arch.residues.join(", ") || "none"}]`;
-
-  const ri = ((m.surv - mn.surv) / m.list.length);
-  const topR = [...m.list].sort((a, b) => m.rSums[b.id] - m.rSums[a.id])[0];
-  const topC = [...m.comps].sort((a, b) => m.cSums[b.id] - m.cSums[a.id])[0];
-  document.getElementById("kpis").innerHTML = [
-    ["Components (N)", `${m.comps.length}`, m.arch.component_merges.length ? "Refactored N (merged host boxes)" : "Standard coarse boundary"],
-    ["Matrix Density (K)", m.density.toFixed(3), `${m.hits}/${m.cells} cells (${(m.density*100).toFixed(1)}%)`],
-    ["Mean Blast Radius", m.blast.toFixed(2), "components / stressor"],
-    ["Hottest Row", `${topR.id} (${m.rSums[topR.id]}/${m.comps.length})`, topR.title],
-    ["Hottest Column", `${topC.id} (${m.cSums[topC.id]}/${m.list.length})`, `${topC.short} (${topC.layer})`],
-    ["Survival / Strict RI", `${m.surv}/${m.list.length}`, state.arch === "naive" ? "Baseline" : `RI = ${ri >= 0 ? '+' : ''}${ri.toFixed(3)} vs Naive`]
-  ].map(([l, v, s]) => `<div class="card"><div class="muted">${l}</div><div class="kpi-val">${v}</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${s}">${s}</div></div>`).join("");
-
-  // Prototype wave comparison table
-  const nD = evalArchDs("naive", "design"), n1 = evalArchDs("naive", "red_round1"), n2 = evalArchDs("naive", "red_round2");
-  document.getElementById("proto-tbl").innerHTML = `<thead><tr><th>Prototype</th><th>N</th><th>Residues</th><th>Design K (Surv)</th><th>Red-1 K / RI</th><th>Red-2 K / RI (Blind)</th></tr></thead><tbody>` +
-    MODEL.architectures.map(a => {
-      const ed = evalArchDs(a.id, "design"), e1 = evalArchDs(a.id, "red_round1"), e2 = evalArchDs(a.id, "red_round2");
-      const r1 = (e1.surv - n1.surv) / e1.list.length, r2 = (e2.surv - n2.surv) / e2.list.length;
-      return `<tr data-pick-arch="${a.id}" class="${a.id===state.arch?'proto-active':''}" style="cursor:pointer">
-        <td>${a.label}</td><td class="mono">${ed.comps.length}</td><td class="mono muted">${a.residues.length}</td>
-        <td class="mono">${ed.density.toFixed(3)} (${ed.surv}/${ed.list.length})</td>
-        <td class="mono">${e1.density.toFixed(3)} (${r1>=0?'+':''}${r1.toFixed(3)})</td>
-        <td class="mono">${e2.density.toFixed(3)} (<strong>${r2>=0?'+':''}${r2.toFixed(3)}</strong>)</td>
-      </tr>`;
-    }).join("") + `</tbody>`;
-  document.querySelectorAll("[data-pick-arch]").forEach(tr => tr.onclick = () => { state.arch = tr.dataset.pickArch; state.hRows = null; state.hCols = null; render(); });
-
-  let rows = [...m.list], cols = [...m.comps];
-  if (state.sortHeat) {
-    rows.sort((a, b) => m.rSums[b.id] - m.rSums[a.id] || a.id.localeCompare(b.id));
-    cols.sort((a, b) => m.cSums[b.id] - m.cSums[a.id] || a.id.localeCompare(b.id));
+function orderItems(items, sums, clIdxMap) {
+  const out = [...items];
+  if (state.sortMode === "heat") {
+    out.sort((a, b) => sums[b.id] - sums[a.id] || a.id.localeCompare(b.id));
+  } else if (state.sortMode === "cluster") {
+    out.sort((a, b) => {
+      const ca = clIdxMap[a.id] ?? 9999, cb = clIdxMap[b.id] ?? 9999;
+      return ca - cb || sums[b.id] - sums[a.id] || a.id.localeCompare(b.id);
+    });
   }
+  return out;
+}
 
-  const tbl = document.getElementById("tbl");
+function renderLegend() {
+  const el = document.getElementById("view-legend");
+  if (state.view === "incidence") {
+    el.innerHTML = state.diff && state.arch !== "naive"
+      ? `<span><i class="swatch diff-rm"></i>Removed hit (-) vs Naive</span><span><i class="swatch diff-keep"></i>Remaining hit (1)</span><span>Click any row, column, or cell to inspect details.</span>`
+      : `<span><i class="swatch ${state.arch === "naive" ? "hit-n" : "hit-a"}"></i>Component hit (1)</span><span><i class="swatch cl-0"></i>Clique 1</span><span><i class="swatch cl-1"></i>Clique 2</span><span><i class="swatch cl-2"></i>Clique 3</span><span>Click any row, column, or cell to inspect details.</span>`;
+  } else if (state.view === "jcols") {
+    el.innerHTML = state.diff && state.arch !== "naive"
+      ? `<span><i class="swatch diff-rm"></i>Coupling reduced vs Naive (&Delta;J &lt; 0)</span><span><i class="swatch diff-keep"></i>Coupling rose (&Delta;J &gt; 0)</span><span><i class="swatch j-diag"></i>Diagonal (self)</span><span>Click any pair cell for exact |A &cap; B| / |A &cup; B| breakdown.</span>`
+      : `<span><i class="swatch j-decouple"></i>DECOUPLE (J &ge; ${TH.col_nfr_jaccard.toFixed(2)})</span><span><i class="swatch j-merge"></i>MERGE BOX (intentional, J &ge; ${TH.col_nfr_jaccard.toFixed(2)})</span><span><i class="swatch j-mid"></i>Moderate overlap</span><span><i class="swatch j-low"></i>Low overlap</span><span><i class="swatch j-diag"></i>Diagonal (self)</span><span>Click any pair cell for exact math.</span>`;
+  } else {
+    el.innerHTML = state.diff && state.arch !== "naive"
+      ? `<span><i class="swatch diff-rm"></i>Overlap reduced vs Naive (&Delta;J &lt; 0)</span><span><i class="swatch diff-keep"></i>Overlap rose (&Delta;J &gt; 0)</span><span><i class="swatch j-diag"></i>Diagonal (self)</span><span>Click any stressor pair for shared components.</span>`
+      : `<span><i class="swatch j-hit cl-0"></i>Attractor Clique (J &ge; ${TH.row_attractor_jaccard.toFixed(2)})</span><span><i class="swatch j-mid"></i>Moderate overlap</span><span><i class="swatch j-low"></i>Low overlap</span><span><i class="swatch j-diag"></i>Diagonal (self)</span><span>Click any stressor pair for exact |A &cap; B| / |A &cup; B| math.</span>`;
+  }
+}
+
+function renderIncidenceTable(m, tbl) {
+  tbl.classList.remove("j-tbl");
+  const rows = orderItems(m.list, m.rSums, m.rClIdx);
+  const cols = orderItems(m.comps, m.cSums, m.cClIdx);
   tbl.innerHTML = `<thead><tr><th class="sticky">Stressor \\ Comp</th>` +
     cols.map(c => {
       const cnt = m.cSums[c.id];
@@ -297,12 +375,144 @@ function render() {
         return `<td data-cell="${s.id}:${c.id}" class="mono ${cls} ${rDim || cDim}" style="cursor:pointer">${ch}</td>`;
       }).join("");
       const sv = m.evMap[s.id].survives;
-      return `<tr><td data-row="${s.id}" class="sticky ${rCls} ${rDim}" style="cursor:pointer" title="${s.title}"><span class="mono"><strong>${s.id}</strong></span> ${s.title}</td>${cells}<td data-row="${s.id}" class="mono ${rCls} ${rDim}" style="cursor:pointer"><strong>${cnt}</strong></td><td class="mono ${sv?'ok':'bad'} ${rDim}">${sv}</td></tr>`;
+      return `<tr><td data-row="${s.id}" class="sticky ${rCls} ${rDim}" style="cursor:pointer" title="${s.title}"><span class="mono"><strong>${s.id}</strong></span> ${s.title}</td>${cells}<td data-row="${s.id}" class="mono ${rCls} ${rDim}" style="cursor:pointer"><strong>${cnt}</strong></td><td class="mono ${sv ? 'ok' : 'bad'} ${rDim}">${sv}</td></tr>`;
     }).join("") + `</tbody>`;
 
   tbl.querySelectorAll("[data-row]").forEach(el => el.onclick = () => { const id = el.dataset.row; state.hRows = new Set([id]); state.hCols = new Set(m.rSets[id]); state.sel = { type: "row", id }; render(); });
   tbl.querySelectorAll("[data-col]").forEach(el => el.onclick = () => { const id = el.dataset.col; state.hCols = new Set([id]); state.hRows = new Set(m.cSets[id]); state.sel = { type: "col", id }; render(); });
   tbl.querySelectorAll("[data-cell]").forEach(el => el.onclick = () => { const [sid, cid] = el.dataset.cell.split(":"); state.hRows = new Set([sid]); state.hCols = new Set([cid]); state.sel = { type: "cell", sid, cid }; render(); });
+}
+
+function renderJaccardTable(m, mn, axis, tbl) {
+  tbl.classList.add("j-tbl");
+  const isCol = axis === "col";
+  const items = orderItems(isCol ? m.comps : m.list, isCol ? m.cSums : m.rSums, isCol ? m.cClIdx : m.rClIdx);
+  const sets = isCol ? m.cSets : m.rSets;
+  const naiveSets = isCol ? mn.cSets : mn.rSets;
+  const clMap = isCol ? m.cClMap : m.rClMap;
+  const clIdx = isCol ? m.cClIdx : m.rClIdx;
+  const th = isCol ? TH.col_nfr_jaccard : TH.row_attractor_jaccard;
+  const compact = items.length > 18;
+  const corner = isCol ? "Comp \\ Comp (J)" : "Stressor \\ Stressor (J)";
+
+  tbl.innerHTML = `<thead><tr><th class="sticky">${corner}</th>` +
+    items.map(it => {
+      const cl = clMap[it.id] || "";
+      const dim = state.hCols && !state.hCols.has(it.id) ? "dim" : "";
+      const label = isCol ? `<div class="muted c-short">${it.short}</div>` : "";
+      const tip = isCol ? `${it.id}: ${it.name} (${sets[it.id].size} hits)` : `${it.id}: ${it.title} (${sets[it.id].size} hits)`;
+      return `<th data-jhead="${it.id}" class="col-comp ${cl} ${dim}" style="cursor:pointer" title="${esc(tip)}"><div class="mono"><strong>${it.id}</strong></div>${label}</th>`;
+    }).join("") + `</tr></thead><tbody>` +
+    items.map(ra => {
+      const rCl = clMap[ra.id] || "";
+      const rDim = state.hRows && !state.hRows.has(ra.id) ? "dim" : "";
+      const rowLabel = isCol ? `${ra.short}` : `${ra.title}`;
+      const rTip = isCol ? `${ra.id}: ${ra.name}` : `${ra.id}: ${ra.title}`;
+      const cells = items.map(cb => {
+        const cDim = state.hCols && !state.hCols.has(cb.id) ? "dim" : "";
+        const dim = rDim || cDim;
+        if (ra.id === cb.id) {
+          return `<td data-jhead="${ra.id}" class="mono j-diag ${dim}" style="cursor:pointer" title="${esc(ra.id + ' self (' + sets[ra.id].size + ' hits)')}">${sets[ra.id].size}</td>`;
+        }
+        const r = jaccard(sets[ra.id], sets[cb.id]);
+        let cls = "empty", txt = ".";
+        let tip = `${ra.id} vs ${cb.id}: J=${r.j.toFixed(3)} (${r.inter}/${r.uni})`;
+        if (state.diff && state.arch !== "naive" && naiveSets[ra.id] && naiveSets[cb.id]) {
+          const rn = jaccard(naiveSets[ra.id], naiveSets[cb.id]);
+          const d = r.j - rn.j;
+          tip += ` | Naive J=${rn.j.toFixed(3)} (delta ${d >= 0 ? "+" : ""}${d.toFixed(3)})`;
+          if (d < -0.005) { cls = "diff-rm"; txt = fmtDelta(d, compact); }
+          else if (d > 0.005) { cls = "diff-keep"; txt = fmtDelta(d, compact); }
+          else if (r.j > 0) { cls = "j-low"; txt = fmtJ(r.j, compact); }
+        } else if (r.j > 0) {
+          txt = fmtJ(r.j, compact);
+          if (r.j >= th) {
+            if (isCol) {
+              const isIntent = INTENT.has([ra.id, cb.id].sort().join(":"));
+              cls = isIntent ? "j-merge" : "j-decouple";
+              tip += isIntent ? " [MERGE BOX]" : " [DECOUPLE]";
+            } else {
+              const sameCl = clIdx[ra.id] !== undefined && clIdx[ra.id] === clIdx[cb.id];
+              cls = "j-hit" + (sameCl ? " " + clMap[ra.id] : "");
+              tip += " [ATTRACTOR CLIQUE]";
+            }
+          } else if (r.j >= th * 0.6) {
+            cls = "j-mid";
+          } else {
+            cls = "j-low";
+          }
+        }
+        return `<td data-jpair="${ra.id}:${cb.id}" class="mono ${cls} ${dim}" style="cursor:pointer" title="${esc(tip)}">${txt}</td>`;
+      }).join("");
+      return `<tr><td data-jhead="${ra.id}" class="sticky ${rCl} ${rDim}" style="cursor:pointer" title="${esc(rTip)}"><span class="mono"><strong>${ra.id}</strong></span> ${esc(rowLabel)}</td>${cells}</tr>`;
+    }).join("") + `</tbody>`;
+
+  tbl.querySelectorAll("[data-jpair]").forEach(el => el.onclick = () => {
+    const [a, b] = el.dataset.jpair.split(":");
+    state.hRows = new Set([a, b]);
+    state.hCols = new Set([a, b]);
+    state.sel = { type: "jpair", axis, a, b };
+    render();
+  });
+  tbl.querySelectorAll("[data-jhead]").forEach(el => el.onclick = () => {
+    const id = el.dataset.jhead;
+    const neighbors = items.filter(x => x.id === id || jaccard(sets[id], sets[x.id]).j >= th).map(x => x.id);
+    state.hRows = new Set(neighbors);
+    state.hCols = new Set(neighbors);
+    state.sel = { type: isCol ? "col" : "row", id };
+    render();
+  });
+}
+
+function render() {
+  document.getElementById("ds-seg").innerHTML = Object.entries(MODEL.datasets).map(([k, v]) => `<button data-ds="${k}" class="${state.ds === k ? 'active' : ''}">${v.label}</button>`).join("");
+  document.querySelectorAll("[data-ds]").forEach(b => b.onclick = () => { state.ds = b.dataset.ds; state.hRows = null; state.hCols = null; state.sel = { type: "overview" }; render(); });
+
+  const sel = document.getElementById("arch-sel");
+  sel.innerHTML = MODEL.architectures.map(a => `<option value="${a.id}" ${a.id === state.arch ? 'selected' : ''}>${a.label} (${a.residues.length} res)</option>`).join("");
+  sel.onchange = () => { state.arch = sel.value; state.hRows = null; state.hCols = null; render(); };
+
+  document.getElementById("btn-diff").className = state.diff ? "active" : "";
+  document.getElementById("sort-sel").value = state.sortMode;
+  document.getElementById("btn-clear").style.display = (state.hRows || state.hCols) ? "inline-block" : "none";
+  document.querySelectorAll("[data-view]").forEach(b => b.className = b.dataset.view === state.view ? "active" : "");
+  document.getElementById("lens-wrap").style.display = state.view === "incidence" ? "inline-flex" : "none";
+  document.querySelectorAll("[data-lens]").forEach(b => b.className = b.dataset.lens === state.lens ? "active" : "");
+
+  const m = evalArchDs(state.arch, state.ds);
+  const mn = evalArchDs("naive", state.ds);
+  document.getElementById("arch-desc").textContent = `${m.arch.description} [Residues: ${m.arch.residues.join(", ") || "none"}]`;
+
+  const ri = (m.surv - mn.surv) / m.list.length;
+  const topR = [...m.list].sort((a, b) => m.rSums[b.id] - m.rSums[a.id])[0];
+  const topC = [...m.comps].sort((a, b) => m.cSums[b.id] - m.cSums[a.id])[0];
+  document.getElementById("kpis").innerHTML = [
+    ["Components (N)", `${m.comps.length}`, m.arch.component_merges.length ? "Refactored N (merged host boxes)" : "Standard coarse boundary"],
+    ["Matrix Density (K)", m.density.toFixed(3), `${m.hits}/${m.cells} cells (${(m.density * 100).toFixed(1)}%)`],
+    ["Mean Blast Radius", m.blast.toFixed(2), "components / stressor"],
+    ["Hottest Row", `${topR.id} (${m.rSums[topR.id]}/${m.comps.length})`, topR.title],
+    ["Hottest Column", `${topC.id} (${m.cSums[topC.id]}/${m.list.length})`, `${topC.short} (${topC.layer})`],
+    ["Survival / Strict RI", `${m.surv}/${m.list.length}`, state.arch === "naive" ? "Baseline" : `RI = ${ri >= 0 ? '+' : ''}${ri.toFixed(3)} vs Naive`]
+  ].map(([l, v, s]) => `<div class="card"><div class="muted">${l}</div><div class="kpi-val">${v}</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${s}">${s}</div></div>`).join("");
+
+  const n1 = evalArchDs("naive", "red_round1"), n2 = evalArchDs("naive", "red_round2");
+  document.getElementById("proto-tbl").innerHTML = `<thead><tr><th>Prototype</th><th>N</th><th>Residues</th><th>Design K (Surv)</th><th>Red-1 K / RI</th><th>Red-2 K / RI (Blind)</th></tr></thead><tbody>` +
+    MODEL.architectures.map(a => {
+      const ed = evalArchDs(a.id, "design"), e1 = evalArchDs(a.id, "red_round1"), e2 = evalArchDs(a.id, "red_round2");
+      const r1 = (e1.surv - n1.surv) / e1.list.length, r2 = (e2.surv - n2.surv) / e2.list.length;
+      return `<tr data-pick-arch="${a.id}" class="${a.id === state.arch ? 'proto-active' : ''}" style="cursor:pointer">
+        <td>${a.label}</td><td class="mono">${ed.comps.length}</td><td class="mono muted">${a.residues.length}</td>
+        <td class="mono">${ed.density.toFixed(3)} (${ed.surv}/${ed.list.length})</td>
+        <td class="mono">${e1.density.toFixed(3)} (${r1 >= 0 ? '+' : ''}${r1.toFixed(3)})</td>
+        <td class="mono">${e2.density.toFixed(3)} (<strong>${r2 >= 0 ? '+' : ''}${r2.toFixed(3)}</strong>)</td>
+      </tr>`;
+    }).join("") + `</tbody>`;
+  document.querySelectorAll("[data-pick-arch]").forEach(tr => tr.onclick = () => { state.arch = tr.dataset.pickArch; state.hRows = null; state.hCols = null; render(); });
+
+  renderLegend();
+  const tbl = document.getElementById("tbl");
+  if (state.view === "incidence") renderIncidenceTable(m, tbl);
+  else renderJaccardTable(m, mn, state.view === "jcols" ? "col" : "row", tbl);
 
   document.getElementById("hot-rows").innerHTML = [...m.list].sort((a, b) => m.rSums[b.id] - m.rSums[a.id]).slice(0, 7).map(s => `<button data-pr="${s.id}" class="row-btn ${heatCls(m.rSums[s.id], m.maxR)}"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong class="mono">${s.id}</strong> ${s.title}</span><strong class="mono">${m.rSums[s.id]}/${m.comps.length}</strong></button>`).join("");
   document.getElementById("hot-cols").innerHTML = [...m.comps].sort((a, b) => m.cSums[b.id] - m.cSums[a.id]).slice(0, 7).map(c => `<button data-pc="${c.id}" class="row-btn ${heatCls(m.cSums[c.id], m.maxC)}"><span><strong class="mono">${c.id}</strong> ${c.name}</span><strong class="mono">${m.cSums[c.id]}/${m.list.length}</strong></button>`).join("");
@@ -311,35 +521,99 @@ function render() {
     <button data-rcl="${idx}" class="pair-btn">
       <div style="display:flex;justify-content:space-between;gap:6px"><strong class="mono">Attractor Clique (${cl.size}): ${cl.members.join(", ")}</strong><span class="tag mono">J=${cl.minJ.toFixed(2)}..${cl.maxJ.toFixed(2)}</span></div>
       <div class="muted mono">Core shared components (${cl.core.length}): ${cl.core.join(", ") || "overlap chain"}</div>
-    </button>`).join("") : `<div class="muted">No attractor cliques above J=${TH.row_attractor_jaccard}.</div>`;
+    </button>`).join("") : `<div class="muted">No attractor cliques above J=${TH.row_attractor_jaccard.toFixed(2)}.</div>`;
 
   document.getElementById("col-cliques").innerHTML = m.cPairs.length ? m.cPairs.slice(0, 8).map(p => `
     <button data-cp="${p.a},${p.b}" class="pair-btn">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
         <strong class="mono">${p.a} (${m.compMap[p.a].short}) ~ ${p.b} (${m.compMap[p.b].short})</strong>
-        <span><span class="tag mono">J=${p.j.toFixed(2)} (${p.inter}/${p.uni})</span> <span class="tag ${p.isIntent?'tag-merge':'tag-decouple'}">${p.isIntent?'MERGE BOX':'DECOUPLE'}</span></span>
+        <span><span class="tag mono">J=${p.j.toFixed(2)} (${p.inter}/${p.uni})</span> <span class="tag ${p.isIntent ? 'tag-merge' : 'tag-decouple'}">${p.isIntent ? 'MERGE BOX' : 'DECOUPLE'}</span></span>
       </div>
       <div class="muted mono">Shared stressors: ${p.shared.join(", ")}</div>
-    </button>`).join("") : `<div class="muted">No coupled column pairs above J=${TH.col_nfr_jaccard}.</div>`;
+    </button>`).join("") : `<div class="muted">No coupled column pairs above J=${TH.col_nfr_jaccard.toFixed(2)}.</div>`;
 
-  document.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => { const id = b.dataset.pr; state.hRows = new Set([id]); state.hCols = new Set(m.rSets[id]); state.sel = { type: "row", id }; render(); });
-  document.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const id = b.dataset.pc; state.hCols = new Set([id]); state.hRows = new Set(m.cSets[id]); state.sel = { type: "col", id }; render(); });
-  document.querySelectorAll("[data-rcl]").forEach(b => b.onclick = () => { const cl = m.rCliques[Number(b.dataset.rcl)]; state.hRows = new Set(cl.members); state.hCols = new Set(cl.core); state.lens = "rows"; state.sel = { type: "rclique", cl }; render(); });
-  document.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => { const [a, bId] = b.dataset.cp.split(","); state.hCols = new Set([a, bId]); state.hRows = new Set([...m.cSets[a]].filter(x => m.cSets[bId].has(x))); state.lens = "cols"; state.sel = { type: "colpair", a, b: bId }; render(); });
+  document.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => { const id = b.dataset.pr; state.view = "incidence"; state.hRows = new Set([id]); state.hCols = new Set(m.rSets[id]); state.sel = { type: "row", id }; render(); });
+  document.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { const id = b.dataset.pc; state.view = "incidence"; state.hCols = new Set([id]); state.hRows = new Set(m.cSets[id]); state.sel = { type: "col", id }; render(); });
+  document.querySelectorAll("[data-rcl]").forEach(b => b.onclick = () => {
+    const cl = m.rCliques[Number(b.dataset.rcl)];
+    if (state.view === "jrows") { state.hRows = new Set(cl.members); state.hCols = new Set(cl.members); }
+    else { state.view = "incidence"; state.hRows = new Set(cl.members); state.hCols = new Set(cl.core); state.lens = "rows"; }
+    state.sel = { type: "rclique", cl };
+    render();
+  });
+  document.querySelectorAll("[data-cp]").forEach(b => b.onclick = () => {
+    const [a, bId] = b.dataset.cp.split(",");
+    if (state.view === "jcols") { state.hRows = new Set([a, bId]); state.hCols = new Set([a, bId]); }
+    else { state.view = "incidence"; state.hCols = new Set([a, bId]); state.hRows = new Set([...m.cSets[a]].filter(x => m.cSets[bId].has(x))); state.lens = "cols"; }
+    state.sel = { type: "jpair", axis: "col", a, b: bId };
+    render();
+  });
 
   renderInspector(m);
+}
+
+function renderJaccardPairInspector(m, el, axis, aId, bId) {
+  const isCol = axis === "col";
+  const sets = isCol ? m.cSets : m.rSets;
+  const itemA = isCol ? m.compMap[aId] : m.sMap[aId];
+  const itemB = isCol ? m.compMap[bId] : m.sMap[bId];
+  if (!itemA || !itemB || !sets[aId] || !sets[bId]) { state.sel = { type: "overview" }; return renderInspector(m); }
+  const setA = sets[aId], setB = sets[bId];
+  const r = jaccard(setA, setB);
+  const th = isCol ? TH.col_nfr_jaccard : TH.row_attractor_jaccard;
+  const shared = [...setA].filter(x => setB.has(x)).sort();
+  const onlyA = [...setA].filter(x => !setB.has(x)).sort();
+  const onlyB = [...setB].filter(x => !setA.has(x)).sort();
+  const isIntent = isCol && INTENT.has([aId, bId].sort().join(":"));
+  const badge = r.j >= th
+    ? (isCol
+      ? `<span class="tag ${isIntent ? 'tag-merge' : 'tag-decouple'}">${isIntent ? 'MERGE BOX: Intentional shared failure domain' : 'DECOUPLE: Accidental hyperliminal coupling'}</span>`
+      : `<span class="tag">ATTRACTOR CLIQUE PAIR (J &ge; ${th.toFixed(2)})</span>`)
+    : `<span class="tag">Below threshold (J &lt; ${th.toFixed(2)})</span>`;
+  const fillCls = r.j >= th && isCol ? (isIntent ? "merge" : "decouple") : "";
+  const lookupTip = id => isCol ? (m.sMap[id]?.title || id) : `${id}: ${m.compMap[id]?.name || id}`;
+  const pills = ids => ids.length ? `<div class="pill-list">${ids.map(id => `<span class="tag mono" title="${esc(lookupTip(id))}">${id}</span>`).join("")}</div>` : `<div class="muted">None</div>`;
+  const targetView = isCol ? "jcols" : "jrows";
+  const jumpBtn = state.view === "incidence"
+    ? `<button id="insp-jump" data-jump="${targetView}">Open in Pairwise Jaccard</button>`
+    : `<button id="insp-jump" data-jump="incidence">Show on Incidence Matrix</button>`;
+
+  el.innerHTML = `<div class="insp-head"><h2 class="mono">${aId} ~ ${bId} &middot; J = ${r.j.toFixed(3)} (${r.inter}/${r.uni})</h2>${jumpBtn}</div>
+    <p style="margin:6px 0">${badge}</p>
+    <div class="muted"><strong>${aId}:</strong> ${isCol ? itemA.name : itemA.title}<br><strong>${bId}:</strong> ${isCol ? itemB.name : itemB.title}</div>
+    <div class="j-bar-wrap" title="Jaccard ${r.j.toFixed(3)} vs threshold ${th.toFixed(2)}"><div class="j-bar-fill ${fillCls}" style="width:${(r.j * 100).toFixed(1)}%"></div><div class="j-bar-mark" style="left:${(th * 100).toFixed(1)}%"></div></div>
+    <div class="muted mono">J(${aId}, ${bId}) = |A &cap; B| / |A &cup; B| = ${r.inter} / (${setA.size} + ${setB.size} - ${r.inter}) = ${r.inter}/${r.uni} = ${r.j.toFixed(3)} (threshold marker at ${th.toFixed(2)})</div>
+    <div class="j-buckets">
+      <div class="j-bucket"><strong>Shared A &cap; B (${shared.length})</strong>${pills(shared)}</div>
+      <div class="j-bucket"><strong>Only in ${aId} (${onlyA.length})</strong>${pills(onlyA)}</div>
+      <div class="j-bucket"><strong>Only in ${bId} (${onlyB.length})</strong>${pills(onlyB)}</div>
+    </div>`;
+
+  document.getElementById("insp-jump").onclick = e => {
+    const dest = e.currentTarget.dataset.jump;
+    state.view = dest;
+    if (dest === "incidence") {
+      if (isCol) { state.hCols = new Set([aId, bId]); state.hRows = new Set(shared.length ? shared : [...setA, ...setB]); state.lens = "cols"; }
+      else { state.hRows = new Set([aId, bId]); state.hCols = new Set(shared.length ? shared : [...setA, ...setB]); state.lens = "rows"; }
+    } else {
+      state.hRows = new Set([aId, bId]); state.hCols = new Set([aId, bId]);
+    }
+    render();
+  };
 }
 
 function renderInspector(m) {
   const el = document.getElementById("inspector");
   const sel = state.sel;
-  if (sel.type === "row") {
-    const s = m.list.find(x => x.id === sel.id);
+  if (sel.type === "jpair") {
+    return renderJaccardPairInspector(m, el, sel.axis, sel.a, sel.b);
+  } else if (sel.type === "row") {
+    const s = m.sMap[sel.id];
     if (!s) { state.sel = { type: "overview" }; return renderInspector(m); }
     const ev = m.evMap[s.id];
     const resHtml = ev.residues.map(r => `<div class="tag" style="display:block;margin-top:4px"><strong class="mono">${r}</strong>: ${RES_MAP[r].name}</div>`).join("");
     el.innerHTML = `<h2 class="mono">${s.id} (${s.category})</h2><p><strong>${s.title}</strong></p>
-      <div class="muted">Status under <strong>${m.arch.label}</strong>: <strong class="${ev.survives?'ok':'bad'}">${ev.survives?'SURVIVES':'FAILS'}</strong> (${ev.hits.length}/${m.comps.length} hits)</div>
+      <div class="muted">Status under <strong>${m.arch.label}</strong>: <strong class="${ev.survives ? 'ok' : 'bad'}">${ev.survives ? 'SURVIVES' : 'FAILS'}</strong> (${ev.hits.length}/${m.comps.length} hits)</div>
       <p class="muted">${ev.note}</p>
       <div><strong>Active residues on this stressor:</strong>${resHtml || '<div class="muted">None active in this prototype</div>'}</div>`;
   } else if (sel.type === "col") {
@@ -350,18 +624,23 @@ function renderInspector(m) {
       <p class="muted">Hit by <strong>${m.cSums[c.id]}/${m.list.length}</strong> stressors: <span class="mono">${[...m.cSets[c.id]].join(', ') || 'None'}</span></p>
       <div><strong>Verified repo code_refs:</strong>${c.code_refs.map(p => `<div class="mono muted">${p}</div>`).join('')}</div>`;
   } else if (sel.type === "rclique") {
-    const items = sel.cl.members.map(id => { const s = m.list.find(x => x.id === id); return `<li><strong class="mono">${id}</strong>: ${s.title}</li>`; }).join("");
-    el.innerHTML = `<h2>Attractor Clique (${sel.cl.size} stressors)</h2><p class="muted">Different triggers landing in the same failure shape (one residue covers the clique).</p><ul style="padding-left:16px">${items}</ul><div class="mono muted">Core components: ${sel.cl.core.join(', ')}</div>`;
-  } else if (sel.type === "colpair") {
-    const p = m.cPairs.find(x => x.a === sel.a && x.b === sel.b);
-    const ca = m.compMap[sel.a], cb = m.compMap[sel.b];
-    if (!p || !ca || !cb) { state.sel = { type: "overview" }; return renderInspector(m); }
-    el.innerHTML = `<h2 class="mono">${ca.id} ~ ${cb.id} (J=${p.j.toFixed(2)}, ${p.inter}/${p.uni})</h2>
-      <p><span class="tag ${p.isIntent?'tag-merge':'tag-decouple'}">${p.isIntent ? 'MERGE BOX: Intentional shared failure domain' : 'DECOUPLE: Accidental hyperliminal coupling'}</span></p>
-      <p class="muted"><strong>${ca.id}:</strong> ${ca.name}<br><strong>${cb.id}:</strong> ${cb.name}</p>
-      <div class="mono muted">Shared stressors: ${p.shared.join(', ')}</div>`;
+    const items = sel.cl.members.map(id => { const s = m.sMap[id]; return `<li><strong class="mono">${id}</strong>: ${s ? s.title : id}</li>`; }).join("");
+    const jump = state.view === "jrows"
+      ? `<button id="insp-cl-jump" data-jump="incidence">Show Clique on Incidence Matrix</button>`
+      : `<button id="insp-cl-jump" data-jump="jrows">Show Clique Block in Stressor Jaccard</button>`;
+    el.innerHTML = `<div class="insp-head"><h2>Attractor Clique (${sel.cl.size} stressors, J=${sel.cl.minJ.toFixed(2)}..${sel.cl.maxJ.toFixed(2)})</h2>${jump}</div>
+      <p class="muted">Different triggers landing in the same failure shape (one residue covers the clique).</p>
+      <ul style="padding-left:16px">${items}</ul>
+      <div class="mono muted">Core shared components: ${sel.cl.core.join(', ') || 'overlap chain'}</div>`;
+    document.getElementById("insp-cl-jump").onclick = e => {
+      const dest = e.currentTarget.dataset.jump;
+      state.view = dest;
+      if (dest === "jrows") { state.hRows = new Set(sel.cl.members); state.hCols = new Set(sel.cl.members); }
+      else { state.hRows = new Set(sel.cl.members); state.hCols = new Set(sel.cl.core); state.lens = "rows"; }
+      render();
+    };
   } else if (sel.type === "cell") {
-    const s = m.list.find(x => x.id === sel.sid), c = m.compMap[sel.cid];
+    const s = m.sMap[sel.sid], c = m.compMap[sel.cid];
     if (!s || !c) { state.sel = { type: "overview" }; return renderInspector(m); }
     const co = [...m.rSets[s.id]].filter(x => x !== c.id);
     el.innerHTML = `<h2 class="mono">${s.id} &times; ${c.id} (${c.short})</h2><p>${s.title}</p><p class="muted">Co-failing components on ${s.id}: <span class="mono">${co.join(', ') || 'None'}</span></p>`;
@@ -373,8 +652,14 @@ function renderInspector(m) {
 }
 
 document.getElementById("btn-diff").onclick = () => { state.diff = !state.diff; render(); };
-document.getElementById("btn-sort").onclick = () => { state.sortHeat = !state.sortHeat; render(); };
+document.getElementById("sort-sel").onchange = e => { state.sortMode = e.target.value; render(); };
 document.getElementById("btn-clear").onclick = () => { state.hRows = null; state.hCols = null; state.sel = { type: "overview" }; render(); };
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+  state.view = b.dataset.view;
+  state.hRows = null; state.hCols = null;
+  if (state.sel.type === "jpair") state.sel = { type: "overview" };
+  render();
+});
 document.querySelectorAll("[data-lens]").forEach(b => b.onclick = () => { state.lens = b.dataset.lens; render(); });
 render();
 </script>
